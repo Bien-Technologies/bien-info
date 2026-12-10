@@ -6,7 +6,7 @@ import { MagneticButton } from '@/components/MagneticButton';
 export const metadata: Metadata = {
   title: 'Accessibility statement (Draft, to be reviewed)',
   description:
-    'Draft accessibility statement for bientechnologies.com and Bien Labs products, targeting WCAG 2.1 AA.',
+    'Draft accessibility statement for bientechnologies.com and Bien Technologies products, targeting WCAG 2.1 AA.',
   alternates: { canonical: 'https://bientechnologies.com/accessibility/' },
 };
 
@@ -20,7 +20,7 @@ export default function AccessibilityPage() {
             Accessibility statement
           </h1>
           <p className="draft-banner">
-            <strong>Draft, to be reviewed:</strong> This accessibility statement is a plain placeholder prepared for review by Bien Labs.
+            <strong>Draft, to be reviewed:</strong> This accessibility statement is a plain placeholder prepared for review by Bien Technologies.
           </p>
         </div>
       </section>
@@ -29,7 +29,7 @@ export default function AccessibilityPage() {
         <div className="container-x prose-stack">
           <h2>Our target standard</h2>
           <p>
-            Bien Labs targets Web Content Accessibility Guidelines (WCAG) 2.1 Level AA across our products (Bien Skilluna, BienElevate and Bien Vitalis) and across this website.
+            Bien Technologies targets Web Content Accessibility Guidelines (WCAG) 2.1 Level AA across our products (Bien Skilluna, BienElevate and Bien Vitalis) and across this website.
           </p>
 
           <h2>Measures built into this site</h2>

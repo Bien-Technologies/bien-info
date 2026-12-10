@@ -6,7 +6,7 @@ import { MagneticButton } from '@/components/MagneticButton';
 export const metadata: Metadata = {
   title: 'Privacy policy (Draft, to be reviewed)',
   description:
-    'Draft privacy policy notice for bientechnologies.com, awaiting formal legal review by Bien Labs.',
+    'Draft privacy policy notice for bientechnologies.com, awaiting formal legal review by Bien Technologies.',
   alternates: { canonical: 'https://bientechnologies.com/privacy/' },
 };
 
@@ -20,7 +20,7 @@ export default function PrivacyPage() {
             Privacy policy
           </h1>
           <p className="draft-banner">
-            <strong>Draft, to be reviewed:</strong> This page is a plain placeholder prepared for legal review by Bien Labs before final sign-off.
+            <strong>Draft, to be reviewed:</strong> This page is a plain placeholder prepared for legal review by Bien Technologies before final sign-off.
           </p>
         </div>
       </section>
@@ -29,7 +29,7 @@ export default function PrivacyPage() {
         <div className="container-x prose-stack">
           <h2>What this website collects</h2>
           <p>
-            This informational website for Bien Labs does not run advertising trackers and does not use hidden lead-capture forms. When you choose to email {SITE.email} or call {SITE.phoneDisplay}, your message is handled directly by our team to respond to your enquiry.
+            This informational website for Bien Technologies does not run advertising trackers and does not use hidden lead-capture forms. When you choose to email {SITE.email} or call {SITE.phoneDisplay}, your message is handled directly by our team to respond to your enquiry.
           </p>
 
           <h2>Product workspaces</h2>
@@ -39,11 +39,11 @@ export default function PrivacyPage() {
 
           <h2>Contact for privacy questions</h2>
           <p>
-            Bien Labs, {SITE.addressFull}. Email {SITE.email} or telephone {SITE.phoneDisplay}.
+            Bien Technologies, {SITE.addressFull}. Email {SITE.email} or telephone {SITE.phoneDisplay}.
           </p>
 
           <div style={{ marginTop: '12px' }}>
-            <MagneticButton href="/contact/" label="Contact Bien Labs" />
+            <MagneticButton href="/contact/" label="Contact Bien Technologies" />
           </div>
         </div>
       </section>

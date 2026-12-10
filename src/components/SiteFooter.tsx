@@ -10,13 +10,13 @@ export function SiteFooter() {
       <div className="container-x footer-inner">
         <div className="footer-grid footer-grid-5">
           <div>
-            <Link href="/" aria-label="Bien Labs home">
+            <Link href="/" aria-label="Bien Technologies home">
               <img
                 className="footer-logo"
-                src="/brand/bien-labs-logo.png"
-                alt="Bien Labs"
-                width={143}
-                height={60}
+                src="/brand/bien-logo-dark.svg"
+                alt="Bien Technologies"
+                width={180}
+                height={38}
               />
             </Link>
             <p className="footer-desc">
@@ -75,7 +75,7 @@ export function SiteFooter() {
                 <Link href="/responsible-ai/">Responsible AI</Link>
               </li>
               <li>
-                <Link href="/company/">About Bien Labs</Link>
+                <Link href="/company/">About Bien Technologies</Link>
               </li>
               <li>
                 <Link href="/contact/">Contact</Link>

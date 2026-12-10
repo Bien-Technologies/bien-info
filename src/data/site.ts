@@ -1,5 +1,5 @@
 export const SITE = {
-  name: 'Bien Labs',
+  name: 'Bien Technologies',
   domain: 'https://bientechnologies.com',
   email: 'sales@bientechnologies.com',
   phoneDisplay: '+91-9615681568',

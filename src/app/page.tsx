@@ -19,9 +19,9 @@ import { ProductBrandLogo } from '@/components/ProductBrandLogo';
 import { ArrowRightIcon, ArrowUpRightIcon, PlayCircleIcon } from '@/components/Icons';
 
 export const metadata: Metadata = {
-  title: 'Bien Labs: Workforce Learning, AI Voice Roleplay & Practical AI',
+  title: 'Bien Technologies: Workforce Learning, AI Voice Roleplay & Practical AI',
   description:
-    'Bien Labs builds Bien Skilluna for verified skills and learning and BienElevate for out-loud AI voice roleplay across BFSI, insurance, automobile, education, aviation and enterprise teams.',
+    'Bien Technologies builds Bien Skilluna for verified skills and learning and BienElevate for out-loud AI voice roleplay across BFSI, insurance, automobile, education, aviation and enterprise teams.',
   alternates: { canonical: 'https://bientechnologies.com/' },
 };
 
@@ -76,7 +76,7 @@ export default function HomePage() {
             </h1>
 
             <p className="hero-lede">
-              Most training stops at slides and tick-boxes. Bien Labs pairs Bien Skilluna for structured learning and verified skills with BienElevate for out-loud AI voice rehearsal, so teams walk into customer calls, branches, showrooms and interviews genuinely ready.
+              Most training stops at slides and tick-boxes. Bien Technologies pairs Bien Skilluna for structured learning and verified skills with BienElevate for out-loud AI voice rehearsal, so teams walk into customer calls, branches, showrooms and interviews genuinely ready.
             </p>
 
             <div className="hero-actions">
@@ -400,7 +400,7 @@ export default function HomePage() {
                 Ready to see Bien on <span className="iris">your real scenarios?</span>
               </h2>
               <p className="contact-card-copy">
-                Write or call the people designing and building Bien Labs. We will walk you through Bien Skilluna, BienElevate or your industry use cases directly without a sales maze.
+                Write or call the people designing and building Bien Technologies. We will walk you through Bien Skilluna, BienElevate or your industry use cases directly without a sales maze.
               </p>
               <p className="contact-office-line">
                 <strong>Office:</strong> {SITE.addressFull}

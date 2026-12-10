@@ -9,38 +9,38 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
   title: {
-    default: 'Bien Labs: Workforce Learning, AI Voice Roleplay & Practical AI',
-    template: '%s | Bien Labs',
+    default: 'Bien Technologies: Workforce Learning, AI Voice Roleplay & Practical AI',
+    template: '%s | Bien Technologies',
   },
   description:
-    'Bien Labs builds Bien Skilluna for verified workforce skills and BienElevate for out-loud AI voice roleplay across BFSI, insurance, automobile, education, aviation and enterprise teams.',
+    'Bien Technologies builds Bien Skilluna for verified workforce skills and BienElevate for out-loud AI voice roleplay across BFSI, insurance, automobile, education, aviation and enterprise teams.',
   openGraph: {
     type: 'website',
     siteName: SITE.name,
     locale: 'en_GB',
     url: `${SITE.domain}/`,
-    title: 'Bien Labs: Workforce Learning, AI Voice Roleplay & Practical AI',
+    title: 'Bien Technologies: Workforce Learning, AI Voice Roleplay & Practical AI',
     description:
       'Build the skill. Rehearse the moment. Makers of Bien Skilluna, BienElevate and Bien Vitalis.',
     images: [
       {
-        url: '/og/bien-labs-og-1200x630.png',
+        url: '/og/bien-og-1200x630.png',
         width: 1200,
         height: 630,
-        alt: 'Bien Labs: Practical AI, thoughtfully built. Useful first. Impressive second.',
+        alt: 'Bien Technologies: Practical AI, thoughtfully built. Useful first. Impressive second.',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Bien Labs: Workforce Learning, AI Voice Roleplay & Practical AI',
+    title: 'Bien Technologies: Workforce Learning, AI Voice Roleplay & Practical AI',
     description:
       'Build the skill. Rehearse the moment. Makers of Bien Skilluna, BienElevate and Bien Vitalis.',
-    images: ['/og/bien-labs-og-1200x630.png'],
+    images: ['/og/bien-og-1200x630.png'],
   },
   icons: {
     icon: [
-      { url: '/brand/bien-labs-icon.png', type: 'image/png', sizes: '192x192' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
       { url: '/favicon.ico', sizes: 'any' },
     ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
@@ -55,7 +55,7 @@ const JSON_LD = {
       '@id': `${SITE.domain}/#organization`,
       name: SITE.name,
       url: `${SITE.domain}/`,
-      logo: `${SITE.domain}/brand/bien-labs-logo.png`,
+      logo: `${SITE.domain}/brand/bien-logo-vivid.svg`,
       email: SITE.email,
       telephone: SITE.phoneDisplay,
       address: {

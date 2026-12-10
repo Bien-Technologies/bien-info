@@ -116,7 +116,7 @@ export default function PlatformPage() {
                 Whether you need SSO setup guidance, Terraform details or an architecture walkthrough, write to us directly.
               </p>
             </div>
-            <CopyEmailAction subject="Bien Labs platform architecture" />
+            <CopyEmailAction subject="Bien Technologies platform architecture" />
           </div>
         </div>
       </section>

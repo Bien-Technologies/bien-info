@@ -9,9 +9,9 @@ import { ArrowRightIcon, ArrowUpRightIcon } from '@/components/Icons';
 import { ProductBrandLogo } from '@/components/ProductBrandLogo';
 
 export const metadata: Metadata = {
-  title: 'About Bien Labs',
+  title: 'About Bien Technologies',
   description:
-    'Bien Labs is a software product company in Delhi-NCR, India, building Bien Skilluna, BienElevate and Bien Vitalis on one shared engineering platform.',
+    'Bien Technologies is a software product company in Delhi-NCR, India, building Bien Skilluna, BienElevate and Bien Vitalis on one shared engineering platform.',
   alternates: { canonical: 'https://bientechnologies.com/company/' },
 };
 
@@ -21,7 +21,7 @@ export default function CompanyPage() {
       <section className="sub-hero" aria-labelledby="company-heading">
         <div className="container-x sub-hero-grid">
           <div>
-            <span className="line-eyebrow">About Bien Labs</span>
+            <span className="line-eyebrow">About Bien Technologies</span>
             <h1 id="company-heading" className="display sub-hero-title">
               Useful first. <span className="iris">Impressive second.</span>
             </h1>
@@ -39,7 +39,7 @@ export default function CompanyPage() {
           <div className="sub-hero-art">
             <img
               src="/art/light-neural-synapse-v2.jpg"
-              alt="Blown-glass sapphire and aqua 3D neural constellation representing Bien Labs"
+              alt="Blown-glass sapphire and aqua 3D neural constellation representing Bien Technologies"
               width={1024}
               height={1024}
               loading="eager"
@@ -113,7 +113,7 @@ export default function CompanyPage() {
                 Reach our team directly by email or telephone to discuss Bien Skilluna, Bien Vitalis or our shared platform.
               </p>
             </div>
-            <CopyEmailAction subject="Bien Labs enquiry" />
+            <CopyEmailAction subject="Bien Technologies enquiry" />
           </div>
         </div>
       </section>

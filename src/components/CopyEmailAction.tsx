@@ -10,7 +10,7 @@ interface CopyEmailActionProps {
 }
 
 export function CopyEmailAction({
-  subject = 'Bien Labs enquiry',
+  subject = 'Bien Technologies enquiry',
   compact = false,
 }: CopyEmailActionProps) {
   const [copied, setCopied] = useState(false);

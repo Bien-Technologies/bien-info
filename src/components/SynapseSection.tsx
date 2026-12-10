@@ -11,7 +11,7 @@ export function SynapseSection() {
     <section id="architecture" className="section section-soft" aria-labelledby="synapse-heading">
       <div className="container-x">
         <div className="section-head-center" data-reveal>
-          <span className="center-eyebrow">What is Bien Labs</span>
+          <span className="center-eyebrow">What is Bien Technologies</span>
           <h2 id="synapse-heading" className="display section-title">
             Intelligence that moves <span className="iris">business forward.</span>
           </h2>

@@ -81,12 +81,12 @@ export function SiteHeader() {
       className={`site-header${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' menu-open' : ''}`}
     >
       <div className="container-x nav-inner">
-        <Link className="brand-link" href="/" aria-label="Bien Labs home">
+        <Link className="brand-link" href="/" aria-label="Bien Technologies home">
           <img
-            src="/brand/bien-labs-logo.png"
-            alt="Bien Labs"
-            width={105}
-            height={44}
+            src="/brand/bien-logo-vivid.svg"
+            alt="Bien Technologies"
+            width={160}
+            height={34}
           />
         </Link>
 
@@ -406,7 +406,7 @@ export function SiteHeader() {
           </li>
           <li>
             <Link href="/company/" onClick={() => setMenuOpen(false)}>
-              About Bien Labs
+              About Bien Technologies
             </Link>
           </li>
           <li>

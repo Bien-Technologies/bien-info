@@ -32,7 +32,7 @@ export function ContactClient() {
         ? 'Bien Skilluna walkthrough'
         : isVitalis
           ? 'Bien Vitalis demo'
-          : 'Bien Labs enquiry';
+          : 'Bien Technologies enquiry';
 
   const contextHeading = industry
     ? `Book a ${industry.shortName} walkthrough`
@@ -52,7 +52,7 @@ export function ContactClient() {
         ? 'Send us an email about your learning programmes, skill mapping or certificate verification goals. We will arrange a focused walkthrough.'
         : isVitalis
           ? 'Send us an email with the websites, portals or certificates you want to monitor. We reply directly without routing you through a ticketing queue.'
-          : 'Write or call the people designing and building Bien Labs. No contact form that pretends to submit into a black box.';
+          : 'Write or call the people designing and building Bien Technologies. No contact form that pretends to submit into a black box.';
 
   const mailtoPrimary = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
 

@@ -24,7 +24,7 @@ export function EthosStage() {
         <div className="section-head-center" data-reveal>
           <span className="center-eyebrow">Product philosophy</span>
           <h2 id="clarity-heading" className="display section-title">
-            How Bien Labs <span className="iris">thinks and builds.</span>
+            How Bien Technologies <span className="iris">thinks and builds.</span>
           </h2>
           <p className="section-lede">
             &ldquo;Bien&rdquo; means good in French. Select any principle to see how we design practical AI software that leaders trust and teams genuinely enjoy using.

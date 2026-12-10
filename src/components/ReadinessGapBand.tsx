@@ -23,7 +23,7 @@ export function ReadinessGapBand() {
             Most software ticks a box. <span className="warm-accent">Bien builds readiness.</span>
           </h2>
           <p className="section-lede">
-            Training portals count clicks and generic AI tools promise shortcuts. Watch each conventional approach turn into the way Bien Labs builds.
+            Training portals count clicks and generic AI tools promise shortcuts. Watch each conventional approach turn into the way Bien Technologies builds.
           </p>
         </div>
 
@@ -43,11 +43,11 @@ export function ReadinessGapBand() {
               <div className="gap-brand-row">
                 {item.product === 'bien' ? (
                   <img
-                    className="logo-on-dark"
-                    src="/brand/bien-labs-logo.png"
-                    alt="Bien Labs"
-                    width={86}
-                    height={36}
+                    src="/brand/bien-logo-dark.svg"
+                    alt="Bien Technologies"
+                    width={118}
+                    height={26}
+                    style={{ height: '24px', width: 'auto' }}
                     loading="lazy"
                     decoding="async"
                   />

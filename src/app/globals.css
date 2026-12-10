@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Bien Labs Color-Theory & Behavioural Psychology Design System
+   Bien Technologies Color-Theory & Behavioural Psychology Design System
    60% Warm Editorial Alabaster (#FAF8F5) & Crisp White (#FFFFFF) -> Calm & Focus
    30% Sovereign Midnight Navy (#0D1B3E / #0A1328) & Slate Mist (#EDF2F8) -> Authority & Contrast
    10% Split-Complementary Signal Vermilion (#C2410C) -> High-Pop Primary Action CTA
@@ -724,14 +724,9 @@ address {
   position: relative;
 }
 
-.brand-link img {
-  height: 44px;
-  width: auto;
-}
-
 @media (min-width: 640px) {
   .brand-link img {
-    height: 52px;
+    height: 33px;
   }
 }
 
@@ -4219,19 +4214,8 @@ address {
 }
 
 .footer-logo {
-  height: 64px;
+  height: 36px;
   width: auto;
-  padding: 8px 12px;
-  border-radius: 12px;
-  background: #fff;
-}
-
-.logo-on-dark {
-  height: 38px;
-  width: auto;
-  padding: 4px 8px;
-  border-radius: 8px;
-  background: #fff;
 }
 
 .footer-desc {

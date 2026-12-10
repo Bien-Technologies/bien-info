@@ -457,7 +457,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
         a: 'Yes. Bien Skilluna provides manager views showing role capability, active development plans and verified certificate status across distributed station teams.',
       },
       {
-        q: 'Does Bien Labs also support critical customer-facing portals and booking websites?',
+        q: 'Does Bien Technologies also support critical customer-facing portals and booking websites?',
         a: 'Yes. Engineering and operations teams can pair Bien Vitalis to monitor passenger portals, APIs, domains and security certificates from multiple locations.',
       },
     ],
@@ -665,7 +665,7 @@ export const HOME_FAQS = [
     a: 'Bien Skilluna builds structured capability through courses, skill-gap views, development plans, assessments, community and verifiable certificates. BienElevate adds out-loud AI voice rehearsal with Lumora so people practise applying that knowledge in real conversations before stepping in front of customers or panels.',
   },
   {
-    q: 'Which industries is Bien Labs built for?',
+    q: 'Which industries is Bien Technologies built for?',
     a: 'Our solutions support Banking and Financial Services (BFSI), Insurance, Automobile dealerships, Education and Universities, Aviation, and cross-industry enterprise teams across sales, customer support, retail, healthcare, hospitality and people management.',
   },
   {
@@ -673,7 +673,7 @@ export const HOME_FAQS = [
     a: 'Yes. Organisations can structure their own courses, role skills and instructor-led sessions in Bien Skilluna, and turn real internal sales, service or policy guidelines into tailored spoken practice sessions on BienElevate.',
   },
   {
-    q: 'How does Bien Labs keep AI accountable and people in control?',
+    q: 'How does Bien Technologies keep AI accountable and people in control?',
     a: 'Every product is built around human judgement. AI surfaces skill gaps, recommends learning and offers concrete phrasing notes, while learners, managers and leaders make every hiring, promotion, assessment and customer decision inside private customer workspaces.',
   },
   {

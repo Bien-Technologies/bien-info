@@ -27,7 +27,7 @@ const SOLUTIONS_JSON_LD = {
     },
     {
       '@type': 'ItemList',
-      name: 'Bien Labs Industry Solutions',
+      name: 'Bien Technologies Industry Solutions',
       itemListElement: INDUSTRY_SOLUTIONS.map((ind, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,

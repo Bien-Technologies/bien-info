@@ -50,7 +50,7 @@ export function SuiteHighlight() {
         </div>
 
         <div className="highlight-shell" data-reveal>
-          <div className="highlight-tabs" role="tablist" aria-label="Bien Labs suite pillars">
+          <div className="highlight-tabs" role="tablist" aria-label="Bien Technologies suite pillars">
             {SUITE_HIGHLIGHT_TABS.map((tab, i) => {
               const active = i === activeIdx;
               return (

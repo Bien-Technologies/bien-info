@@ -16,7 +16,7 @@ const ROW_PRODUCT_ID: Record<string, ProductId> = {
 export const metadata: Metadata = {
   title: 'Responsible AI and engineering trust',
   description:
-    'How Bien Labs builds Responsible AI across Bien Skilluna, BienElevate and Bien Vitalis: human judgement in front, isolated workspaces, verifiable outputs and honest scope.',
+    'How Bien Technologies builds Responsible AI across Bien Skilluna, BienElevate and Bien Vitalis: human judgement in front, isolated workspaces, verifiable outputs and honest scope.',
   alternates: { canonical: 'https://bientechnologies.com/responsible-ai/' },
 };
 
@@ -31,7 +31,7 @@ export default function ResponsibleAIPage() {
               AI at the core, <span className="iris">people in control.</span>
             </h1>
             <p className="sub-hero-lede">
-              Technology that supports human judgement requires architectural discipline, not slogans. Here are the concrete principles and technical safeguards that govern every Bien Labs product.
+              Technology that supports human judgement requires architectural discipline, not slogans. Here are the concrete principles and technical safeguards that govern every Bien Technologies product.
             </p>
             <div className="hero-actions">
               <MagneticButton href="/contact/" label="Request an architecture review" />
