@@ -41,8 +41,6 @@ public/
   og/            Social share images
   _redirects     Redirect rules for Netlify / Cloudflare Pages
 nginx-redirects.conf   The same redirects for Nginx
-index*.html      Earlier static design prototypes, not part of the build
-generated_art/   Images used by those prototypes
 ```
 
 ## Pages
