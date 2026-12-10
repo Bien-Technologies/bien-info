@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+out/
+*.tsbuildinfo
+
+# Environment files and keys
+.env*
+!.env.example
+*.pem
+*.key
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local editor and AI tool settings
+.vscode/
+.idea/
+.claude/
+.agents/
+
+# Large design source files, kept outside the repo
+brand_assets/
+social_banners/

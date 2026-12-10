@@ -1,0 +1,3240 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bien Technologies: Practical AI, thoughtfully built</title>
+  <meta name="description" content="Bien Technologies designs and architects software platforms in New Delhi, India: BienElevate, an AI roleplay coach, and Bien Vitalis, website, SSL, domain and uptime monitoring.">
+  <link rel="canonical" href="https://bientechnologies.com/">
+
+  <!-- Official Bien Technologies favicons -->
+  <link rel="icon" type="image/svg+xml" href="brand_assets/01_BIEN_Technologies/04_Web_Favicon/favicon.svg">
+  <link rel="icon" href="brand_assets/01_BIEN_Technologies/04_Web_Favicon/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="brand_assets/01_BIEN_Technologies/04_Web_Favicon/apple/apple-touch-icon-180x180.png">
+
+  <!-- Open Graph & Twitter (official poster artwork, social use only) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bien Technologies">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Bien Technologies: Practical AI, thoughtfully built">
+  <meta property="og:description" content="Useful first. Impressive second. Makers of BienElevate and Bien Vitalis in New Delhi, India.">
+  <meta property="og:url" content="https://bientechnologies.com/">
+  <meta property="og:image" content="https://bientechnologies.com/social_banners/BIEN_Technologies/poster/1x/BIEN_Technologies_poster_social_post_1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bien Technologies: Practical AI, thoughtfully built. Useful first. Impressive second.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bien Technologies: Practical AI, thoughtfully built">
+  <meta name="twitter:description" content="Useful first. Impressive second. Makers of BienElevate and Bien Vitalis in New Delhi, India.">
+  <meta name="twitter:image" content="https://bientechnologies.com/social_banners/BIEN_Technologies/poster/1x/BIEN_Technologies_poster_social_post_1200x630.png">
+
+  <!-- Shared Bien family typography: Bricolage Grotesque + Geist + Geist Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap">
+
+  <!-- Structured Data: Organization and SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://bientechnologies.com/#organization",
+        "name": "Bien Technologies",
+        "url": "https://bientechnologies.com/",
+        "logo": "https://bientechnologies.com/brand_assets/01_BIEN_Technologies/00_Vector_Master/SVG/BIEN_Technologies_Logo_No_tagline_vivid.svg",
+        "email": "sales@bientechnologies.com",
+        "telephone": "+91-9615681568",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "New Delhi",
+          "addressCountry": "IN"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "BienElevate",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://bienelevate.com/",
+        "description": "An AI roleplay coach you talk to out loud. Practise the conversations your work depends on with a voice partner that pushes back, then get specific coaching in seconds.",
+        "publisher": {
+          "@id": "https://bientechnologies.com/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Bien Vitalis",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "url": "https://bientechnologies.com/vitalis/",
+        "description": "Website, portal, SSL/TLS, domain and uptime monitoring from multiple locations, with alerting, on-call, incidents, maintenance, status pages and SLOs in one place.",
+        "publisher": {
+          "@id": "https://bientechnologies.com/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Bien Technologies Parent Identity (Same Family Touch, Distinct Architecture)
+       Shared DNA with BienElevate: Bricolage Grotesque + Geist + Geist Mono,
+       Snow (#f8fbff), Veil (#eef5fe), Ink (#111b49), Brand Blue (#0a6cd8)
+       Distinct Parent Signature: Asymmetric Split Hero, Interactive Architecture
+       Workbench, Horizontal Product Showcases, Bento Manifesto, Dark Navy Footer
+       ========================================================================== */
+    :root {
+      --snow: #f8fbff;
+      --veil: #eef5fe;
+      --mist: #dbe9fb;
+      --white: #ffffff;
+
+      --ink: #111b49;
+      --slate: #4e5878;
+      --haze: #565f7d;
+      --line: rgba(17, 27, 73, 0.09);
+      --line-strong: rgba(17, 27, 73, 0.16);
+
+      --brand: #0a6cd8;
+      --brand-bright: #0a70dc;
+      --brand-deep: #0a4fa6;
+      --brand-soft: #86bdf6;
+      --aqua: #16b9e8;
+      --mint: #0a7d5c;
+
+      --navy-deep: #091432;
+      --navy-panel: #0d1d46;
+      --vitalis-dark: #063153;
+      --dark-muted: #b9c7e4;
+
+      --font-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+      --font-sans: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+      /* Crisper architectural radii (22px-26px) differentiating parent studio from bubbly product cards */
+      --radius-frame: 24px;
+      --radius-well: 18px;
+      --radius-tile: 14px;
+
+      --panel-shadow: 0 1px 2px rgba(17, 27, 73, 0.05), 0 20px 52px -30px rgba(10, 79, 166, 0.22);
+      --panel-shadow-hover: 0 1px 2px rgba(17, 27, 73, 0.06), 0 28px 60px -28px rgba(10, 79, 166, 0.32);
+      --btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 10px 28px -10px rgba(10, 108, 216, 0.72);
+      --btn-primary-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 16px 38px -10px rgba(10, 108, 216, 0.88);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--snow);
+      color: var(--ink);
+      color-scheme: light;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--snow);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-variant-numeric: tabular-nums;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: var(--brand);
+      color: var(--white);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .on-dark :focus-visible {
+      outline-color: var(--brand-soft);
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    ul, ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    h1, h2, h3, h4, p, figure {
+      margin: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 200;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 500;
+      transition: top 0.25s var(--ease-out-expo);
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .container-x {
+      width: 100%;
+      max-width: 1248px;
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container-x {
+        padding-inline: 32px;
+      }
+    }
+
+    /* ==========================================================================
+       Shared Bien Family Primitives
+       ========================================================================== */
+    .display {
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.03;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    .iris {
+      color: transparent;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      background: linear-gradient(100deg, #0a4fa6 0%, #0a6cd8 35%, #0a70dc 65%, #0a8fd0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 13px 6px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--mist);
+      background: var(--white);
+      color: var(--brand-deep);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      box-shadow: 0 1px 2px rgba(17, 27, 73, 0.04);
+    }
+
+    .eyebrow-symbol {
+      width: 20px;
+      height: 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--veil);
+      padding: 3px;
+    }
+
+    .eyebrow-mono {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-deep);
+    }
+
+    .eyebrow-mono::before {
+      content: "";
+      width: 18px;
+      height: 1.5px;
+      background: var(--brand);
+      border-radius: 2px;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-frame);
+      box-shadow: var(--panel-shadow);
+    }
+
+    /* Subtle architectural hairline grid (distinct from BienElevate's radial dots) */
+    .arch-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(10, 108, 216, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(10, 108, 216, 0.055) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse at 65% 28%, #000 18%, transparent 74%);
+      mask-image: radial-gradient(ellipse at 65% 28%, #000 18%, transparent 74%);
+    }
+
+    .aurora {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(76px);
+      opacity: 0.44;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer-bar {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      60%, 100% { transform: translateX(340%) skewX(-20deg); }
+    }
+
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .reveal-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+    }
+
+    .reveal-ready [data-reveal].is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ==========================================================================
+       Buttons (Exact Bien tactile finish; strictly ONE .btn-primary on the page)
+       ========================================================================== */
+    .btn-primary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      height: 56px;
+      padding: 0 7px 0 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0a70dc, #0a6cd8 45%, #0a5cc0);
+      color: var(--white);
+      font-size: 15.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      overflow: hidden;
+      box-shadow: var(--btn-primary-shadow);
+      transition: box-shadow 0.4s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--btn-primary-shadow-hover);
+    }
+
+    .btn-primary .shimmer {
+      position: absolute;
+      inset-block: 0;
+      left: 0;
+      width: 34%;
+      background: rgba(255, 255, 255, 0.32);
+      filter: blur(12px);
+      pointer-events: none;
+      animation: shimmer-bar 3.8s ease-in-out infinite;
+    }
+
+    .btn-primary .btn-circle {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--brand);
+      flex-shrink: 0;
+      transition: transform 0.42s var(--ease-out-expo);
+    }
+
+    .btn-primary:hover .btn-circle {
+      transform: rotate(-45deg);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 56px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 500;
+      transition: border-color 0.25s, background-color 0.25s, transform 0.3s var(--ease-out-expo);
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(10, 108, 216, 0.45);
+      background: var(--veil);
+      transform: translateY(-1px);
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      height: 38px;
+      padding: 0 6px 0 15px;
+      border-radius: 999px;
+      border: 1px solid var(--mist);
+      background: var(--white);
+      color: var(--brand-deep);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: border-color 0.25s, box-shadow 0.3s var(--ease-out-expo), transform 0.25s;
+    }
+
+    .btn-nav:hover {
+      border-color: rgba(10, 108, 216, 0.45);
+      box-shadow: 0 10px 24px -14px rgba(10, 108, 216, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .btn-nav .btn-circle {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: var(--white);
+      transition: transform 0.4s var(--ease-out-expo);
+    }
+
+    .btn-nav:hover .btn-circle {
+      transform: rotate(-45deg);
+    }
+
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      min-height: 56px;
+      padding: 6px 7px 6px 22px;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--brand-deep);
+      font-size: 15px;
+      font-weight: 500;
+      box-shadow: 0 14px 32px -14px rgba(9, 20, 50, 0.6);
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo);
+    }
+
+    .btn-light:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px -14px rgba(9, 20, 50, 0.72);
+    }
+
+    .btn-light .btn-circle {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: var(--white);
+      flex-shrink: 0;
+      transition: transform 0.42s var(--ease-out-expo);
+    }
+
+    .btn-light:hover .btn-circle {
+      transform: rotate(-45deg);
+    }
+
+    .btn-ghost-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+
+    .btn-ghost-dark:hover {
+      background: rgba(255, 255, 255, 0.19);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-ghost-dark[aria-pressed="true"] {
+      background: var(--white);
+      color: var(--brand-deep);
+      border-color: var(--white);
+    }
+
+    .inline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--brand-deep);
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(10, 108, 216, 0.28);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .inline-link:hover {
+      color: var(--brand);
+      border-color: var(--brand);
+    }
+
+    .inline-link svg {
+      transition: transform 0.32s var(--ease-out-expo);
+    }
+
+    .inline-link:hover svg {
+      transform: translate(2px, -2px);
+    }
+
+    .inline-link.arrow-right:hover svg {
+      transform: translateX(3px);
+    }
+
+    /* ==========================================================================
+       Header: Full-Width Architectural Top Bar + Scroll Progress Hairline
+       (Distinct silhouette from BienElevate's floating pill header)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(248, 251, 255, 0.86);
+      border-bottom: 1px solid var(--line);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      backdrop-filter: blur(16px) saturate(160%);
+      transition: background-color 0.35s, box-shadow 0.35s;
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 10px 34px -22px rgba(10, 79, 166, 0.24);
+    }
+
+    .scroll-rail {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      pointer-events: none;
+    }
+
+    .scroll-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand-deep), var(--brand), var(--aqua));
+      transition: width 0.08s linear;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 68px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-link img {
+      height: 30px;
+      width: auto;
+    }
+
+    @media (min-width: 640px) {
+      .brand-link img {
+        height: 34px;
+      }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width: 1024px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 450;
+      color: var(--slate);
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-link:hover {
+      background: var(--veil);
+      color: var(--ink);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-cta-wrap {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .nav-cta-wrap {
+        display: block;
+      }
+    }
+
+    .menu-toggle {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+      transition: border-color 0.2s;
+    }
+
+    @media (min-width: 1024px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    .menu-bars {
+      position: relative;
+      display: block;
+      width: 16px;
+      height: 10px;
+    }
+
+    .menu-bars span {
+      position: absolute;
+      left: 0;
+      width: 16px;
+      height: 1.7px;
+      border-radius: 2px;
+      background: var(--ink);
+      transition: transform 0.3s var(--ease-out-expo), top 0.3s var(--ease-out-expo);
+    }
+
+    .menu-bars span:first-child { top: 1px; }
+    .menu-bars span:last-child { top: 8px; }
+
+    .menu-toggle[aria-expanded="true"] .menu-bars span:first-child {
+      top: 4.5px;
+      transform: rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-bars span:last-child {
+      top: 4.5px;
+      transform: rotate(-45deg);
+    }
+
+    .mobile-drawer {
+      border-top: 1px solid var(--line);
+      background: var(--white);
+      padding: 14px 20px 20px;
+    }
+
+    .mobile-drawer[hidden] {
+      display: none;
+    }
+
+    .mobile-drawer ul {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 12px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .mobile-drawer a:hover {
+      background: var(--veil);
+    }
+
+    /* ==========================================================================
+       Hero: Asymmetric Studio Split + Upright Architectural Frame
+       (Distinct from BienElevate's centered headline & tilted floating cards)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 56px 0 72px;
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        padding: 84px 0 96px;
+      }
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+
+    .hero-glow-1 {
+      z-index: -1;
+      right: 4%;
+      top: 20px;
+      width: 28rem;
+      height: 28rem;
+      background: var(--brand-soft);
+    }
+
+    .hero-glow-2 {
+      z-index: -1;
+      left: 38%;
+      bottom: -80px;
+      width: 22rem;
+      height: 22rem;
+      background: rgba(22, 185, 232, 0.55);
+    }
+
+    .hero-split {
+      display: grid;
+      gap: 44px;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-split {
+        grid-template-columns: 1.06fr 0.94fr;
+        gap: 52px;
+      }
+    }
+
+    .hero-title {
+      margin-top: 22px;
+      font-size: clamp(2.8rem, 5.7vw, 4.95rem);
+      line-height: 0.99;
+      letter-spacing: -0.036em;
+    }
+
+    .hero-lede {
+      margin-top: 22px;
+      max-width: 550px;
+      font-size: clamp(16.5px, 1.35vw, 18.5px);
+      line-height: 1.62;
+      color: var(--slate);
+      text-wrap: pretty;
+    }
+
+    .hero-actions {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Editorial hairline pillar strip at base of left column */
+    .hero-pillars {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 18px;
+    }
+
+    @media (min-width: 600px) {
+      .hero-pillars {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    .hero-pillar-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-deep);
+    }
+
+    .hero-pillar-text {
+      margin-top: 5px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--slate);
+    }
+
+    /* Right Column: Upright Architectural Blueprint Frame */
+    .hero-frame {
+      overflow: hidden;
+      padding: 12px;
+      border-radius: 26px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: 0 1px 2px rgba(17, 27, 73, 0.05), 0 34px 72px -34px rgba(10, 79, 166, 0.34);
+    }
+
+    .blueprint-visual {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--navy-panel);
+      color: var(--white);
+      padding: 22px;
+      min-height: 246px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .blueprint-art {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Pure left-half crop of BIEN_Technologies circuit banner (0-48.5% art only) */
+    .blueprint-art img {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 208%;
+      max-width: none;
+      height: auto;
+      min-height: 100%;
+      transform: translateY(-50%);
+      opacity: 0.45;
+    }
+
+    .blueprint-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(155deg, rgba(9, 20, 50, 0.88) 0%, rgba(10, 79, 166, 0.78) 65%, rgba(6, 49, 83, 0.9) 100%);
+      pointer-events: none;
+    }
+
+    .blueprint-top,
+    .blueprint-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .blueprint-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #d0e6ff;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #42e3b4;
+      box-shadow: 0 0 0 4px rgba(66, 227, 180, 0.2);
+      animation: pulse-soft 2.2s ease-in-out infinite;
+    }
+
+    /* Single light-switch focus toggle inside the hero blueprint */
+    .bp-focus-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--white);
+      font-size: 11.5px;
+      font-weight: 500;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .bp-focus-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .blueprint-headline {
+      margin-top: 24px;
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--white);
+    }
+
+    .blueprint-sub {
+      margin-top: 8px;
+      max-width: 420px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .blueprint-tags {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .blueprint-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(9, 20, 50, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--white);
+    }
+
+    /* Docked Two-Product Strip directly beneath the blueprint */
+    .hero-dock {
+      margin-top: 10px;
+      display: grid;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .hero-dock {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .dock-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--snow);
+      transition: border-color 0.25s, background-color 0.25s, box-shadow 0.3s var(--ease-out-expo);
+    }
+
+    .dock-card:hover,
+    .dock-card.is-active {
+      border-color: rgba(10, 108, 216, 0.42);
+      background: var(--white);
+      box-shadow: 0 12px 26px -18px rgba(10, 79, 166, 0.45);
+    }
+
+    .dock-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dock-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--veil);
+      color: var(--brand-deep);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .status-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--brand);
+    }
+
+    .status-pill.mint-pill {
+      background: #e8f7f1;
+      color: var(--mint);
+    }
+
+    .status-pill.mint-pill .dot {
+      background: var(--mint);
+    }
+
+    .dock-desc {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--slate);
+    }
+
+    .dock-link {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--brand-deep);
+    }
+
+    .dock-link:hover {
+      color: var(--brand);
+    }
+
+    .hero-core-bar {
+      margin-top: 10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--veil);
+      border: 1px solid var(--mist);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.25s, background-color 0.25s;
+    }
+
+    .hero-core-bar.is-active {
+      border-color: var(--brand);
+      background: #e4f0fd;
+    }
+
+    .core-bar-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-deep);
+    }
+
+    .core-bar-stack {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       Section Rhythm
+       ========================================================================== */
+    .section {
+      position: relative;
+      padding: 80px 0;
+      scroll-margin-top: 84px;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 112px 0;
+      }
+    }
+
+    .section-veil {
+      background: var(--veil);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-top {
+      display: grid;
+      gap: 18px;
+      align-items: end;
+    }
+
+    @media (min-width: 900px) {
+      .section-top {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+    }
+
+    .section-title {
+      margin-top: 14px;
+      font-size: clamp(2.1rem, 4.4vw, 3.55rem);
+      line-height: 1.03;
+    }
+
+    .section-lede {
+      font-size: clamp(16px, 1.35vw, 17.5px);
+      line-height: 1.62;
+      color: var(--slate);
+      text-wrap: pretty;
+    }
+
+    /* ==========================================================================
+       Section 1: Interactive Systems Architecture Workbench
+       (Distinct parent-company interactive inspector replacing 3D flip cards)
+       ========================================================================== */
+    .workbench {
+      margin-top: 44px;
+      display: grid;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 960px) {
+      .workbench {
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 24px;
+      }
+    }
+
+    .layer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .layer-btn {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      padding: 20px 22px 20px 26px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      transition: border-color 0.3s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), transform 0.3s var(--ease-out-expo);
+    }
+
+    .layer-btn::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background: transparent;
+      transition: background-color 0.3s var(--ease-out-expo);
+    }
+
+    .layer-btn:hover {
+      border-color: rgba(10, 108, 216, 0.3);
+      transform: translateX(2px);
+    }
+
+    .layer-btn[aria-selected="true"] {
+      border-color: rgba(10, 108, 216, 0.42);
+      box-shadow: 0 18px 40px -26px rgba(10, 79, 166, 0.44);
+    }
+
+    .layer-btn[aria-selected="true"]::before {
+      background: var(--brand);
+    }
+
+    .layer-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .layer-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--brand);
+    }
+
+    .layer-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--veil);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--brand-deep);
+    }
+
+    .layer-title {
+      margin-top: 8px;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .layer-summary {
+      margin-top: 5px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--slate);
+    }
+
+    /* Right Pane: Live Architecture Blueprint Stage */
+    .inspector-stage {
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      border-radius: 26px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: var(--panel-shadow);
+    }
+
+    .inspector-visual {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--navy-panel);
+      color: var(--white);
+      min-height: 256px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .inspector-art {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .inspector-art img.crop-left {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 208%;
+      max-width: none;
+      height: auto;
+      min-height: 100%;
+      transform: translateY(-50%);
+      opacity: 0.44;
+      transition: opacity 0.3s;
+    }
+
+    .inspector-art img.crop-full {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.56;
+      transition: opacity 0.3s;
+    }
+
+    .inspector-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(155deg, rgba(9, 20, 50, 0.86) 0%, rgba(10, 79, 166, 0.72) 60%, rgba(6, 49, 83, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    .inspector-vis-top,
+    .inspector-vis-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .inspector-vis-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .inspector-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #c8e2ff;
+    }
+
+    .inspector-proof {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    .inspector-heading {
+      margin-top: 28px;
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--white);
+    }
+
+    .inspector-desc {
+      margin-top: 10px;
+      max-width: 520px;
+      font-size: 14.5px;
+      line-height: 1.56;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Crisp Spec Cells beneath the visual inside the inspector */
+    .inspector-specs {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+      flex: 1;
+    }
+
+    @media (min-width: 580px) {
+      .inspector-specs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .spec-box {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--snow);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .spec-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--brand-deep);
+    }
+
+    .spec-value {
+      margin-top: 7px;
+      font-size: 14px;
+      line-height: 1.52;
+      color: var(--ink);
+    }
+
+    .spec-pills {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--veil);
+      border: 1px solid var(--mist);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spec-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       Section 2: Alternating Horizontal Product Showcase Rows
+       (Balanced, concise, visually distinct from stacked/twin cards)
+       ========================================================================== */
+    .showcase-stack {
+      margin-top: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .product-row {
+      display: grid;
+      gap: 28px;
+      padding: 24px;
+      align-items: center;
+      transition: box-shadow 0.4s var(--ease-out-expo);
+    }
+
+    @media (min-width: 640px) {
+      .product-row {
+        padding: 34px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .product-row {
+        grid-template-columns: 1fr 1.06fr;
+        gap: 44px;
+        padding: 40px;
+      }
+
+      .product-row.is-reversed .product-visual-col {
+        order: -1;
+      }
+    }
+
+    .product-row:hover {
+      box-shadow: var(--panel-shadow-hover);
+    }
+
+    .product-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-logo {
+      height: 34px;
+      width: auto;
+    }
+
+    .product-tagline {
+      margin-top: 20px;
+      font-size: clamp(1.7rem, 2.7vw, 2.35rem);
+      line-height: 1.07;
+    }
+
+    .product-desc {
+      margin-top: 12px;
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--slate);
+    }
+
+    .product-beats {
+      margin-top: 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .product-beats li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--slate);
+    }
+
+    .product-beats strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .beat-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--brand);
+    }
+
+    .scope-note {
+      margin-top: 16px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: var(--snow);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--slate);
+    }
+
+    .product-links {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 22px;
+    }
+
+    /* Right Visual Stage: BienElevate Preview Well */
+    .product-well {
+      border-radius: 20px;
+      background: var(--snow);
+      border: 1px solid var(--line);
+      padding: 18px;
+    }
+
+    .elevate-stage {
+      display: grid;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .elevate-stage {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
+    .persona-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .persona-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .persona-photo {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: 50% 20%;
+      background: var(--mist);
+      flex-shrink: 0;
+    }
+
+    .persona-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .persona-role {
+      font-size: 12px;
+      color: var(--haze);
+    }
+
+    .persona-quote {
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--slate);
+    }
+
+    .illustrative-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--veil);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-deep);
+    }
+
+    .debrief-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .score-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .say-better {
+      flex: 1;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--veil);
+    }
+
+    .say-better-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-deep);
+    }
+
+    .say-better-copy {
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.46;
+      color: var(--ink);
+    }
+
+    /* Visual Stage: Bien Vitalis Dark Teal Frame with Single Light-Switch Toggle */
+    .vitalis-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--vitalis-dark);
+      min-height: 268px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      color: var(--white);
+    }
+
+    .vitalis-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+    }
+
+    .vitalis-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(6, 49, 83, 0.94) 0%, rgba(6, 49, 83, 0.78) 46%, rgba(6, 49, 83, 0.16) 100%);
+      pointer-events: none;
+    }
+
+    .vitalis-top,
+    .vitalis-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .vitalis-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .vitalis-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 500;
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+
+    .vitalis-toggle:hover {
+      background: rgba(255, 255, 255, 0.26);
+      border-color: rgba(255, 255, 255, 0.58);
+    }
+
+    .vitalis-copy-wrap {
+      max-width: 260px;
+      margin-top: 28px;
+    }
+
+    .vitalis-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8fe8cf;
+    }
+
+    .vitalis-view-title {
+      margin-top: 6px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--white);
+    }
+
+    .vitalis-view-desc {
+      margin-top: 7px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .products-footnote {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 14.5px;
+      color: var(--slate);
+    }
+
+    /* ==========================================================================
+       Section 3: Bento Principles & Company Ethos (Replaces FAQ Accordion)
+       ========================================================================== */
+    .manifesto-grid {
+      margin-top: 44px;
+      display: grid;
+      gap: 20px;
+    }
+
+    @media (min-width: 1024px) {
+      .manifesto-grid {
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 24px;
+      }
+    }
+
+    .manifesto-anchor {
+      position: relative;
+      border-radius: var(--radius-frame);
+      overflow: hidden;
+      background: var(--navy-panel);
+      color: var(--white);
+      padding: 32px 28px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 32px 68px -34px rgba(10, 79, 166, 0.56);
+    }
+
+    .manifesto-anchor img {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 208%;
+      max-width: none;
+      height: auto;
+      min-height: 100%;
+      transform: translateY(-50%);
+      opacity: 0.44;
+    }
+
+    .manifesto-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(165deg, rgba(9, 20, 50, 0.72) 0%, rgba(10, 79, 166, 0.78) 55%, rgba(9, 20, 50, 0.94) 100%);
+      pointer-events: none;
+    }
+
+    .manifesto-anchor-top,
+    .manifesto-anchor-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .manifesto-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+
+    .manifesto-note {
+      margin-top: 14px;
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .principles-tiles {
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .principles-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .principle-tile {
+      position: relative;
+      overflow: hidden;
+      padding: 24px 24px 26px;
+      border-radius: 22px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: var(--panel-shadow);
+      transition: border-color 0.3s, transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo);
+    }
+
+    .principle-tile::after {
+      content: "";
+      position: absolute;
+      inset-inline: 24px;
+      top: 0;
+      height: 2.5px;
+      border-radius: 0 0 4px 4px;
+      background: linear-gradient(90deg, var(--brand), var(--aqua));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .principle-tile:hover {
+      border-color: rgba(10, 108, 216, 0.34);
+      transform: translateY(-2px);
+      box-shadow: var(--panel-shadow-hover);
+    }
+
+    .principle-tile:hover::after {
+      opacity: 1;
+    }
+
+    .principle-idx {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--brand);
+    }
+
+    .principle-title {
+      margin-top: 10px;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .principle-body {
+      margin-top: 9px;
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--slate);
+    }
+
+    /* ==========================================================================
+       Section 4: Split Architectural Contact Panel
+       (Distinct from BienElevate's centered blue box with 4 corner bubbles)
+       ========================================================================== */
+    .contact-band {
+      padding: 20px 0 88px;
+    }
+
+    @media (min-width: 768px) {
+      .contact-band {
+        padding: 28px 0 112px;
+      }
+    }
+
+    .contact-shell {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      background: linear-gradient(125deg, #0b1c48 0%, #0a4fa6 56%, #0a6cd8 100%);
+      color: var(--white);
+      padding: 36px 24px;
+      box-shadow: 0 44px 90px -44px rgba(10, 79, 166, 0.78);
+    }
+
+    @media (min-width: 768px) {
+      .contact-shell {
+        padding: 56px 52px;
+      }
+    }
+
+    .contact-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(ellipse at 75% 40%, #000 10%, transparent 74%);
+      mask-image: radial-gradient(ellipse at 75% 40%, #000 10%, transparent 74%);
+      pointer-events: none;
+    }
+
+    .contact-split {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .contact-split {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+    }
+
+    .contact-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #c8e2ff;
+    }
+
+    .contact-title {
+      margin-top: 14px;
+      font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+      line-height: 1.03;
+      color: var(--white);
+    }
+
+    .contact-copy {
+      margin-top: 16px;
+      max-width: 500px;
+      font-size: 16px;
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .contact-dock {
+      padding: 24px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-secondary-row {
+      display: grid;
+      gap: 10px;
+    }
+
+    @media (min-width: 460px) {
+      .contact-secondary-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .contact-phone-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(9, 20, 50, 0.28);
+      color: var(--white);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .contact-phone-btn:hover {
+      background: rgba(9, 20, 50, 0.48);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .contact-status {
+      min-height: 24px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .done-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      color: var(--white);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       Footer: Deep Architectural Navy Anchor (Distinct from BienElevate's white footer)
+       ========================================================================== */
+    .site-footer {
+      background: var(--navy-deep);
+      color: var(--white);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-inner {
+      padding: 64px 0 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 40px;
+    }
+
+    @media (min-width: 640px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      }
+    }
+
+    .footer-logo {
+      height: 38px;
+      width: auto;
+    }
+
+    .footer-desc {
+      margin-top: 16px;
+      max-width: 300px;
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--dark-muted);
+    }
+
+    .footer-col-title {
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-soft);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--dark-muted);
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      margin-top: 52px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--dark-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+
+      .reveal-ready [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Full-Width Architectural Top Bar with Scroll Progress Hairline -->
+  <header class="site-header" id="site-header">
+    <div class="container-x nav-inner">
+      <a class="brand-link" href="/" aria-label="Bien Technologies home">
+        <img
+          src="brand_assets/01_BIEN_Technologies/00_Vector_Master/SVG/BIEN_Technologies_Logo_No_tagline_vivid.svg"
+          alt="Bien Technologies"
+          width="160"
+          height="34"
+        >
+      </a>
+
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-link" href="#architecture">Architecture</a>
+        <a
+          class="nav-link"
+          href="https://bienelevate.com/?utm_source=bientechnologies.com&amp;utm_medium=referral&amp;utm_content=nav"
+          rel="noopener"
+          aria-label="BienElevate, opens bienelevate.com"
+        >
+          BienElevate
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="nav-link" href="#products">Bien Vitalis</a>
+        <a class="nav-link" href="#company">Company</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-cta-wrap">
+          <a class="btn-nav" href="#contact">
+            <span>Talk to us</span>
+            <span class="btn-circle" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                <path d="M4 8h7.5M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <ul>
+        <li><a href="#architecture">Architecture</a></li>
+        <li>
+          <a
+            href="https://bienelevate.com/?utm_source=bientechnologies.com&amp;utm_medium=referral&amp;utm_content=nav"
+            rel="noopener"
+            aria-label="BienElevate, opens bienelevate.com"
+          >
+            <span>BienElevate</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+        <li><a href="#products">Bien Vitalis</a></li>
+        <li><a href="#company">Company</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="scroll-rail" aria-hidden="true">
+      <div class="scroll-bar" id="scroll-bar"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ======================================================================
+         HERO: Asymmetric Studio Split + Upright Architectural Blueprint Frame
+         ====================================================================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="arch-grid-bg hero-grid-bg" aria-hidden="true"></div>
+      <div class="aurora hero-glow-1" aria-hidden="true"></div>
+      <div class="aurora hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container-x hero-split">
+        <div>
+          <span class="eyebrow">
+            <span class="eyebrow-symbol" aria-hidden="true">
+              <img
+                src="brand_assets/01_BIEN_Technologies/00_Vector_Master/SVG/BIEN_Technologies_Symbol_vivid.svg"
+                alt=""
+                width="14"
+                height="14"
+              >
+            </span>
+            <span>Bien Technologies · New Delhi, India</span>
+          </span>
+
+          <h1 id="hero-heading" class="display hero-title">
+            Practical AI,<br><span class="iris">thoughtfully built.</span>
+          </h1>
+
+          <p class="hero-lede">
+            Useful first. Impressive second. We design and architect complete software platforms in-house, from accessible human interfaces down to reactive infrastructure, proven in BienElevate and Bien Vitalis.
+          </p>
+
+          <div class="hero-actions">
+            <!-- THE SINGLE .btn-primary ON THIS PAGE -->
+            <a class="btn-primary" href="/contact/?product=vitalis">
+              <span class="shimmer" aria-hidden="true"></span>
+              <span>See Bien Vitalis in action</span>
+              <span class="btn-circle" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M4 8h7.5M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+
+            <a class="btn-outline" href="#architecture">
+              <span>Inspect the architecture</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3.5v8.5M4.5 8.5 8 12l3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+
+          <ul class="hero-pillars">
+            <li>
+              <p class="hero-pillar-num">01 · Design</p>
+              <p class="hero-pillar-text">Calm WCAG 2.1 AA product interfaces built for clarity.</p>
+            </li>
+            <li>
+              <p class="hero-pillar-num">02 · Voice AI</p>
+              <p class="hero-pillar-text">Real-time Lumora roleplay and MCP-ready workflows.</p>
+            </li>
+            <li>
+              <p class="hero-pillar-num">03 · Reliability</p>
+              <p class="hero-pillar-text">Multi-region quorum checks, on-call and reactive back-ends.</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Column: Upright Studio Blueprint Frame -->
+        <div class="hero-frame" data-reveal>
+          <div class="blueprint-visual on-dark">
+            <div class="blueprint-art" aria-hidden="true">
+              <img
+                src="social_banners/BIEN_Technologies/circuit/1x/BIEN_Technologies_circuit_social_post_1200x630.png"
+                alt=""
+                width="1200"
+                height="630"
+                loading="eager"
+              >
+            </div>
+            <div class="blueprint-veil" aria-hidden="true"></div>
+
+            <div class="blueprint-top">
+              <span class="bp-tag">
+                <span class="live-dot" aria-hidden="true"></span>
+                Systems overview
+              </span>
+
+              <button
+                type="button"
+                class="bp-focus-btn"
+                id="hero-focus-toggle"
+                aria-pressed="false"
+              >
+                <span id="hero-focus-label">Highlight shared core</span>
+              </button>
+            </div>
+
+            <div class="blueprint-bottom">
+              <p class="blueprint-headline" id="hero-bp-title">Two distinct products on one engineered core.</p>
+              <p class="blueprint-sub" id="hero-bp-desc">
+                Intelligence that moves business forward: every product shares our design language, reactive runtime, identity controls and API discipline.
+              </p>
+              <div class="blueprint-tags">
+                <span class="blueprint-tag">AI at the core, people in control</span>
+                <span class="blueprint-tag">Owned end to end</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Docked Product Cards inside Frame -->
+          <div class="hero-dock">
+            <div class="dock-card is-active" data-hero-group="products">
+              <div class="dock-head">
+                <p class="dock-name">BienElevate</p>
+                <span class="status-pill"><span class="dot"></span> Live</span>
+              </div>
+              <p class="dock-desc">Out-loud AI roleplay with Lumora (Agent 01) and clear coaching in seconds.</p>
+              <a
+                class="dock-link"
+                href="https://bienelevate.com/?utm_source=bientechnologies.com&amp;utm_medium=referral&amp;utm_content=overview-card"
+                rel="noopener"
+                aria-label="Explore BienElevate, opens bienelevate.com"
+              >
+                bienelevate.com
+                <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+
+            <div class="dock-card is-active" data-hero-group="products">
+              <div class="dock-head">
+                <p class="dock-name">Bien Vitalis</p>
+                <span class="status-pill mint-pill"><span class="dot"></span> Live</span>
+              </div>
+              <p class="dock-desc">Website, SSL/TLS and domain monitoring with quorum alerts and status pages.</p>
+              <a class="dock-link" href="#products">
+                Read summary
+                <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 8h7.5M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-core-bar" id="hero-core-bar">
+            <span class="core-bar-label">Shared core</span>
+            <span class="core-bar-stack">Spring WebFlux · PostgreSQL · Redis · OIDC/SAML · ES256 · MCP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 1: INTERACTIVE SYSTEMS ARCHITECTURE WORKBENCH
+         ====================================================================== -->
+    <section id="architecture" class="section" aria-labelledby="arch-heading">
+      <div class="container-x">
+        <div class="section-top" data-reveal>
+          <div>
+            <span class="eyebrow-mono">Design &amp; systems architecture</span>
+            <h2 id="arch-heading" class="display section-title">
+              Built in-house, from <span class="iris">pixel to packet.</span>
+            </h2>
+          </div>
+          <p class="section-lede">
+            Select any layer below to inspect how Bien Technologies designs interfaces, orchestrates voice AI, confirms outages by quorum and hardens one shared platform.
+          </p>
+        </div>
+
+        <div class="workbench" data-reveal>
+          <!-- Interactive Stack Selector -->
+          <div class="layer-list" role="tablist" aria-label="Bien Technologies architectural layers">
+            <button
+              type="button"
+              class="layer-btn"
+              role="tab"
+              aria-selected="true"
+              aria-controls="inspector-panel"
+              data-layer="design"
+            >
+              <div class="layer-btn-top">
+                <span class="layer-num">01 / INTERFACE</span>
+                <span class="layer-badge">WCAG 2.1 AA</span>
+              </div>
+              <p class="layer-title">Product design for human judgement</p>
+              <p class="layer-summary">Clear visual hierarchy, restrained motion and accessible controls that stay calm under pressure.</p>
+            </button>
+
+            <button
+              type="button"
+              class="layer-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="inspector-panel"
+              data-layer="voice"
+            >
+              <div class="layer-btn-top">
+                <span class="layer-num">02 / APPLIED AI</span>
+                <span class="layer-badge">Lumora · MCP</span>
+              </div>
+              <p class="layer-title">Voice AI and agent orchestration</p>
+              <p class="layer-summary">Spoken dialogue with realistic pushback, sub-second coaching loops and MCP server integration.</p>
+            </button>
+
+            <button
+              type="button"
+              class="layer-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="inspector-panel"
+              data-layer="monitoring"
+            >
+              <div class="layer-btn-top">
+                <span class="layer-num">03 / RELIABILITY</span>
+                <span class="layer-badge">Quorum probes</span>
+              </div>
+              <p class="layer-title">Distributed monitoring and incident routing</p>
+              <p class="layer-summary">Multi-location HTTP, TCP, DNS, ICMP, SSL and domain verification tied directly to on-call teams.</p>
+            </button>
+
+            <button
+              type="button"
+              class="layer-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="inspector-panel"
+              data-layer="core"
+            >
+              <div class="layer-btn-top">
+                <span class="layer-num">04 / FOUNDATION</span>
+                <span class="layer-badge">Shared stack</span>
+              </div>
+              <p class="layer-title">Reactive core, identity and contracts</p>
+              <p class="layer-summary">Non-blocking services, tenant-isolated storage, enterprise SSO and repeatable infrastructure.</p>
+            </button>
+          </div>
+
+          <!-- Live Blueprint Inspector Panel -->
+          <div class="inspector-stage" id="inspector-panel" role="tabpanel" aria-live="polite">
+            <div class="inspector-visual on-dark">
+              <div class="inspector-art" aria-hidden="true">
+                <img
+                  id="inspector-img"
+                  class="crop-left"
+                  src="social_banners/BIEN_Technologies/horizon/1x/BIEN_Technologies_horizon_social_post_1200x630.png"
+                  alt=""
+                  width="1200"
+                  height="630"
+                  loading="lazy"
+                >
+              </div>
+              <div class="inspector-veil" aria-hidden="true"></div>
+
+              <div class="inspector-vis-top">
+                <span class="inspector-kicker" id="inspector-kicker">Layer 01 · Product craft</span>
+                <span class="inspector-proof" id="inspector-proof">Proven across all products</span>
+              </div>
+
+              <div class="inspector-vis-bottom">
+                <h3 class="inspector-heading" id="inspector-heading">Technology that supports human judgement.</h3>
+                <p class="inspector-desc" id="inspector-desc">
+                  Every screen is designed around the next human decision: clear typography, single-action controls, natural timings and legible contrast on desktop and mobile.
+                </p>
+              </div>
+            </div>
+
+            <div class="inspector-specs">
+              <div class="spec-box">
+                <p class="spec-label" id="spec-a-label">Interaction discipline</p>
+                <p class="spec-value" id="spec-a-value">Single toggles instead of duplicate buttons, clear state feedback and keyboard-first navigation.</p>
+              </div>
+              <div class="spec-box">
+                <p class="spec-label" id="spec-b-label">Accessibility standard</p>
+                <p class="spec-value" id="spec-b-value">WCAG 2.1 AA contrast ratios, visible focus indicators and full prefers-reduced-motion respect.</p>
+              </div>
+            </div>
+
+            <div class="spec-pills" id="inspector-pills">
+              <span class="spec-pill">WCAG 2.1 AA</span>
+              <span class="spec-pill">Mobile-first grids</span>
+              <span class="spec-pill">Accessible focus</span>
+              <span class="spec-pill">Natural motion</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: ALTERNATING HORIZONTAL PRODUCT SHOWCASES (BALANCED & CONCISE)
+         ====================================================================== -->
+    <section id="products" class="section section-veil" aria-labelledby="products-heading">
+      <div class="container-x">
+        <div class="section-top" data-reveal>
+          <div>
+            <span class="eyebrow-mono">Live proof</span>
+            <h2 id="products-heading" class="display section-title">
+              Two products. <span class="iris">One engineering standard.</span>
+            </h2>
+          </div>
+          <p class="section-lede">
+            People and AI, better together. BienElevate has its own full home on the web; Bien Vitalis lives here.
+          </p>
+        </div>
+
+        <div class="showcase-stack">
+          <!-- Row 01: BienElevate -->
+          <article class="panel product-row" data-reveal>
+            <div>
+              <div class="product-meta-row">
+                <img
+                  class="product-logo"
+                  src="brand_assets/05_BIEN_Elevate/04_Web_Favicon/web_logo_header/logo_header_240w@2x.png"
+                  alt="BienElevate"
+                  width="160"
+                  height="73"
+                  loading="lazy"
+                >
+                <span class="status-pill"><span class="dot"></span> Agent 01 · Lumora</span>
+              </div>
+
+              <h3 class="display product-tagline">Talk it through. Walk in ready.</h3>
+              <p class="product-desc">
+                An AI roleplay coach you talk to out loud. It plays the other person in the conversations your work depends on, pushes back naturally, and gives specific coaching in seconds.
+              </p>
+
+              <ul class="product-beats">
+                <li><span class="beat-num">01</span><span><strong>Choose the conversation:</strong> pick a situation and decide how tough your partner should be.</span></li>
+                <li><span class="beat-num">02</span><span><strong>Say it out loud:</strong> speak naturally while Lumora listens, reacts and challenges you.</span></li>
+                <li><span class="beat-num">03</span><span><strong>Get the debrief:</strong> see what landed and the exact phrasing to try next time.</span></li>
+              </ul>
+
+              <div class="product-links">
+                <a
+                  class="inline-link"
+                  href="https://bienelevate.com/?utm_source=bientechnologies.com&amp;utm_medium=referral&amp;utm_content=home-elevate"
+                  rel="noopener"
+                  aria-label="Explore BienElevate, opens bienelevate.com"
+                >
+                  Explore BienElevate
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <a
+                  class="inline-link"
+                  href="https://vocixa.com/?utm_source=bientechnologies.com&amp;utm_medium=referral&amp;utm_content=home-elevate-try"
+                  rel="noopener"
+                  aria-label="Try BienElevate free, opens vocixa.com"
+                >
+                  Try it free
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <a
+                  class="inline-link"
+                  href="https://bienelevate.com/enterprise/?utm_source=bientechnologies.com&amp;utm_medium=referral&amp;utm_content=home-elevate-enterprise"
+                  rel="noopener"
+                  aria-label="BienElevate for organisations, opens bienelevate.com"
+                >
+                  For organisations
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="product-visual-col">
+              <div class="product-well">
+                <div class="elevate-stage">
+                  <div class="persona-card">
+                    <div class="persona-top">
+                      <img
+                        class="persona-photo"
+                        src="https://bienelevate.com/personas/priya-card.webp"
+                        alt="Priya Raman, illustrative voice roleplay partner on BienElevate"
+                        width="50"
+                        height="50"
+                        loading="lazy"
+                      >
+                      <div>
+                        <p class="persona-name">Priya Raman</p>
+                        <p class="persona-role">Hiring manager · Voice partner</p>
+                      </div>
+                    </div>
+                    <p class="persona-quote">“Based on the scope, I was expecting closer to fifteen.”</p>
+                    <span class="illustrative-tag">Illustrative debrief</span>
+                  </div>
+
+                  <div class="debrief-col">
+                    <div class="score-card">
+                      <svg viewBox="0 0 64 64" width="48" height="48" style="transform:rotate(-90deg);flex-shrink:0" aria-hidden="true">
+                        <circle cx="32" cy="32" r="26" stroke="#eef5fe" stroke-width="7" fill="none"/>
+                        <circle cx="32" cy="32" r="26" stroke="#0a6cd8" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="26.1"/>
+                      </svg>
+                      <div>
+                        <p class="display" style="font-size:24px;line-height:1">84</p>
+                        <p style="margin-top:3px;font-size:11.5px;font-weight:500;color:var(--mint)">▲ 12 since last run</p>
+                      </div>
+                    </div>
+                    <div class="say-better">
+                      <p class="say-better-label">Say it better</p>
+                      <p class="say-better-copy">“If we agree on a 12-month term, I can offer 8% off.”</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 02: Bien Vitalis (Alternating Visual Left / Copy Right) -->
+          <article class="panel product-row is-reversed" data-reveal>
+            <div>
+              <div class="product-meta-row">
+                <img
+                  class="product-logo"
+                  src="brand_assets/07_BIEN_Vitalis/04_Web_Favicon/web_logo_header/logo_header_240w@2x.png"
+                  alt="Bien Vitalis"
+                  width="160"
+                  height="63"
+                  loading="lazy"
+                >
+                <span class="status-pill mint-pill"><span class="dot"></span> Uptime &amp; on-call</span>
+              </div>
+
+              <h3 class="display product-tagline">Downtime happens. Know quickly.</h3>
+              <p class="product-desc">
+                Website, portal, SSL/TLS certificate and domain monitoring from multiple locations that verifies outages by quorum and tells the right person first.
+              </p>
+
+              <ul class="product-beats">
+                <li><span class="beat-num">01</span><span><strong>Watch:</strong> HTTP/HTTPS, TCP, DNS, ICMP, SSL/TLS certificates and domain renewals.</span></li>
+                <li><span class="beat-num">02</span><span><strong>Alert:</strong> quorum-confirmed failures routed cleanly through on-call schedules and escalations.</span></li>
+                <li><span class="beat-num">03</span><span><strong>Communicate:</strong> incidents, planned maintenance, public or private status pages and SLOs.</span></li>
+              </ul>
+
+              <p class="scope-note">
+                Focused by design: Bien Vitalis is not an APM, logs platform, general metrics store, RUM or SNMP tool.
+              </p>
+
+              <div class="product-links">
+                <a class="inline-link arrow-right" href="/vitalis/">
+                  Explore Bien Vitalis
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 8h7.5M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <a class="inline-link arrow-right" href="/contact/?product=vitalis">
+                  Request a walkthrough
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 8h7.5M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="product-visual-col">
+              <div class="product-well">
+                <div class="vitalis-frame on-dark">
+                  <img
+                    id="vitalis-art"
+                    src="social_banners/BIEN_Vitalis/checks/website_art/BIEN_Vitalis_checks_website_art_wide_1920x800.webp"
+                    alt="Bien Vitalis multi-protocol website, TLS and domain check artwork"
+                    width="1920"
+                    height="800"
+                    loading="lazy"
+                  >
+                  <div class="vitalis-veil" aria-hidden="true"></div>
+
+                  <div class="vitalis-top">
+                    <span class="bp-tag">
+                      <span class="live-dot" aria-hidden="true"></span>
+                      <span id="vitalis-mode-tag">Checks view</span>
+                    </span>
+
+                    <button
+                      type="button"
+                      class="vitalis-toggle"
+                      id="vitalis-toggle"
+                      aria-pressed="false"
+                    >
+                      <span id="vitalis-toggle-label">Switch to on-call view</span>
+                      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M2.5 6.5a5.5 5.5 0 0 1 9.9-2.2M13.5 9.5a5.5 5.5 0 0 1-9.9 2.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="vitalis-bottom">
+                    <div class="vitalis-copy-wrap">
+                      <p class="vitalis-kicker" id="vitalis-kicker">HTTP · TCP · DNS · ICMP · SSL</p>
+                      <p class="vitalis-view-title" id="vitalis-title">Verified from multiple locations</p>
+                      <p class="vitalis-view-desc" id="vitalis-desc">Quorum rules out single-probe noise before an alert ever reaches your team.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="products-footnote" data-reveal>More products are on the way.</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: BENTO MANIFESTO & ENGINEERING PRINCIPLES
+         ====================================================================== -->
+    <section id="company" class="section" aria-labelledby="company-heading">
+      <div class="container-x">
+        <div class="section-top" data-reveal>
+          <div>
+            <span class="eyebrow-mono">Bien Technologies · New Delhi</span>
+            <h2 id="company-heading" class="display section-title">
+              How we decide what <span class="iris">belongs in software.</span>
+            </h2>
+          </div>
+          <p class="section-lede">
+            “Bien” means good in French. We build practical software that earns trust through clear design, honest scope and dependable engineering.
+          </p>
+        </div>
+
+        <div class="manifesto-grid" data-reveal>
+          <aside class="manifesto-anchor on-dark">
+            <img
+              src="social_banners/BIEN_Technologies/together/1x/BIEN_Technologies_together_social_post_1200x630.png"
+              alt="Bien Technologies people and AI collaboration artwork"
+              width="1200"
+              height="630"
+              loading="lazy"
+            >
+            <div class="manifesto-veil" aria-hidden="true"></div>
+
+            <div class="manifesto-anchor-top">
+              <span class="bp-tag">Studio ethos · New Delhi</span>
+            </div>
+
+            <div class="manifesto-anchor-bottom">
+              <p class="manifesto-quote">Useful first. Impressive second.</p>
+              <p class="manifesto-note">
+                Every interface choice and architectural trade-off serves the person relying on the tool during a decisive conversation or an active outage.
+              </p>
+            </div>
+          </aside>
+
+          <div class="principles-tiles">
+            <article class="principle-tile">
+              <span class="principle-idx">01</span>
+              <h3 class="principle-title">Human judgement stays in front</h3>
+              <p class="principle-body">
+                AI should prepare people and reduce noise, never hide how decisions are made. People remain firmly in control of every workflow.
+              </p>
+            </article>
+
+            <article class="principle-tile">
+              <span class="principle-idx">02</span>
+              <h3 class="principle-title">One shared core, zero fragmentation</h3>
+              <p class="principle-body">
+                Spring WebFlux, isolated PostgreSQL, Redis, OIDC/SAML, ES256, OpenAPI and Terraform power our product line from one disciplined base.
+              </p>
+            </article>
+
+            <article class="principle-tile">
+              <span class="principle-idx">03</span>
+              <h3 class="principle-title">Calm craft over visual spectacle</h3>
+              <p class="principle-body">
+                Natural timings, accessible contrast and clear hierarchy keep tools effortless to read on both phones and large displays.
+              </p>
+            </article>
+
+            <article class="principle-tile">
+              <span class="principle-idx">04</span>
+              <h3 class="principle-title">Honest scope from day one</h3>
+              <p class="principle-body">
+                We state clearly what each product solves and what it leaves out, so teams know immediately whether it fits their stack.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: SPLIT ARCHITECTURAL CONTACT PANEL
+         ====================================================================== -->
+    <section id="contact" class="contact-band" aria-labelledby="contact-heading">
+      <div class="container-x">
+        <div class="contact-shell on-dark" data-reveal>
+          <div class="contact-grid-lines" aria-hidden="true"></div>
+
+          <div class="contact-split">
+            <div>
+              <p class="contact-kicker">Direct conversation · New Delhi, India</p>
+              <h2 id="contact-heading" class="display contact-title">
+                Building for what comes next.
+              </h2>
+              <p class="contact-copy">
+                Speak directly with the engineers and designers behind Bien Technologies. Tell us what you are monitoring with Bien Vitalis or exploring across our platform.
+              </p>
+            </div>
+
+            <div class="contact-dock">
+              <a
+                class="btn-light"
+                href="mailto:sales@bientechnologies.com?subject=Bien%20Technologies%20enquiry"
+              >
+                <span>Email sales@bientechnologies.com</span>
+                <span class="btn-circle" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M4 8h7.5M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </a>
+
+              <div class="contact-secondary-row">
+                <button
+                  type="button"
+                  class="btn-ghost-dark"
+                  id="copy-email-btn"
+                  aria-pressed="false"
+                  data-email="sales@bientechnologies.com"
+                >
+                  <span id="copy-email-label">Copy email address</span>
+                </button>
+
+                <a class="contact-phone-btn" href="tel:+919615681568">+91-9615681568</a>
+              </div>
+
+              <div class="contact-status" id="copy-status" role="status" aria-live="polite">
+                Direct email and phone only. No form that vanishes into a queue.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER: Deep Architectural Navy Anchor (Parent Studio Bookend)
+       ======================================================================== -->
+  <footer class="site-footer on-dark">
+    <div class="container-x footer-inner">
+      <div class="footer-grid">
+        <div>
+          <img
+            class="footer-logo"
+            src="brand_assets/01_BIEN_Technologies/00_Vector_Master/SVG/BIEN_Technologies_Logo_No_tagline_dark.svg"
+            alt="Bien Technologies"
+            width="180"
+            height="38"
+          >
+          <p class="footer-desc">
+            Practical AI, thoughtfully built. Software platforms designed and architected in New Delhi, India.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Products</p>
+          <ul class="footer-links">
+            <li>
+              <a
+                href="https://bienelevate.com/?utm_source=bientechnologies.com&amp;utm_medium=referral&amp;utm_content=footer"
+                rel="noopener"
+                aria-label="BienElevate, opens bienelevate.com"
+              >
+                BienElevate
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </li>
+            <li><a href="/vitalis/">Bien Vitalis</a></li>
+            <li><a href="/platform/">Shared platform</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Company</p>
+          <ul class="footer-links">
+            <li><a href="/company/">About Bien Technologies</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Talk to us</p>
+          <ul class="footer-links">
+            <li><a href="mailto:sales@bientechnologies.com">sales@bientechnologies.com</a></li>
+            <li><a href="tel:+919615681568">+91-9615681568</a></li>
+            <li>New Delhi, India</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Bien Technologies. All rights reserved.</p>
+        <p>Useful first. Impressive second.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* 1. Sticky Header State + Scroll Progress Hairline */
+      var header = document.getElementById('site-header');
+      var scrollBar = document.getElementById('scroll-bar');
+
+      function syncScroll() {
+        var y = window.scrollY || 0;
+        if (header) header.classList.toggle('is-scrolled', y > 12);
+        if (scrollBar) {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var pct = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
+          scrollBar.style.width = pct.toFixed(1) + '%';
+        }
+      }
+      syncScroll();
+      window.addEventListener('scroll', syncScroll, { passive: true });
+
+      /* 2. Single Light-Switch Mobile Menu Toggle + Escape Support */
+      var menuToggle = document.getElementById('menu-toggle');
+      var mobileDrawer = document.getElementById('mobile-drawer');
+
+      function setMenuOpen(open) {
+        if (!menuToggle || !mobileDrawer) return;
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileDrawer.hidden = !open;
+      }
+
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener('click', function () {
+          setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+        });
+
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMenuOpen(false);
+          });
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+            setMenuOpen(false);
+            menuToggle.focus();
+          }
+        });
+      }
+
+      /* 3. Hero Blueprint Single Light-Switch Toggle (Products <-> Shared Core) */
+      var heroFocusBtn = document.getElementById('hero-focus-toggle');
+      var heroFocusLabel = document.getElementById('hero-focus-label');
+      var heroBpTitle = document.getElementById('hero-bp-title');
+      var heroBpDesc = document.getElementById('hero-bp-desc');
+      var heroCoreBar = document.getElementById('hero-core-bar');
+      var heroDockCards = document.querySelectorAll('[data-hero-group="products"]');
+
+      if (heroFocusBtn) {
+        heroFocusBtn.addEventListener('click', function () {
+          var showingCore = heroFocusBtn.getAttribute('aria-pressed') === 'true';
+          var nextCore = !showingCore;
+          heroFocusBtn.setAttribute('aria-pressed', nextCore ? 'true' : 'false');
+
+          if (heroFocusLabel) {
+            heroFocusLabel.textContent = nextCore ? 'Highlight live products' : 'Highlight shared core';
+          }
+          if (heroBpTitle) {
+            heroBpTitle.textContent = nextCore
+              ? 'One reactive foundation underneath every release.'
+              : 'Two distinct products on one engineered core.';
+          }
+          if (heroBpDesc) {
+            heroBpDesc.textContent = nextCore
+              ? 'Spring Boot and WebFlux services, tenant-isolated PostgreSQL, Redis, OIDC/SAML SSO, ES256 tokens, OpenAPI and Terraform shared cleanly across products.'
+              : 'Intelligence that moves business forward: every product shares our design language, reactive runtime, identity controls and API discipline.';
+          }
+          if (heroCoreBar) heroCoreBar.classList.toggle('is-active', nextCore);
+          heroDockCards.forEach(function (card) {
+            card.classList.toggle('is-active', !nextCore);
+          });
+        });
+      }
+
+      /* 4. Interactive Architecture Workbench Inspector */
+      var layerData = {
+        design: {
+          img: 'social_banners/BIEN_Technologies/horizon/1x/BIEN_Technologies_horizon_social_post_1200x630.png',
+          cropClass: 'crop-left',
+          kicker: 'Layer 01 · Product craft',
+          proof: 'Proven across all products',
+          heading: 'Technology that supports human judgement.',
+          desc: 'Every screen is designed around the next human decision: clear typography, single-action controls, natural timings and legible contrast on desktop and mobile.',
+          specALabel: 'Interaction discipline',
+          specAValue: 'Single toggles instead of duplicate buttons, clear state feedback and keyboard-first navigation.',
+          specBLabel: 'Accessibility standard',
+          specBValue: 'WCAG 2.1 AA contrast ratios, visible focus indicators and full prefers-reduced-motion respect.',
+          pills: ['WCAG 2.1 AA', 'Mobile-first grids', 'Accessible focus', 'Natural motion']
+        },
+        voice: {
+          img: 'social_banners/BIEN_Technologies/intelligence/1x/BIEN_Technologies_intelligence_social_post_1200x630.png',
+          cropClass: 'crop-left',
+          kicker: 'Layer 02 · Applied voice AI',
+          proof: 'Proven in BienElevate',
+          heading: 'Out-loud AI conversation built for real stakes.',
+          desc: 'Lumora (Agent 01) handles spoken dialogue that pushes back realistically, returning structured coaching notes and clearer phrasing in seconds.',
+          specALabel: 'Voice loop',
+          specAValue: 'Responsive spoken turns that stay in character and follow the flow of real workplace conversations.',
+          specBLabel: 'Agent connectivity',
+          specBValue: 'Model Context Protocol (MCP) server tooling and documented APIs ready for structured agent workflows.',
+          pills: ['Lumora · Agent 01', 'Voice roleplay', 'Sub-second debrief', 'MCP Server']
+        },
+        monitoring: {
+          img: 'social_banners/BIEN_Vitalis/locations/website_art/BIEN_Vitalis_locations_website_art_square_1200x1200.webp',
+          cropClass: 'crop-full',
+          kicker: 'Layer 03 · Distributed reliability',
+          proof: 'Proven in Bien Vitalis',
+          heading: 'Verify from multiple locations before paging anyone.',
+          desc: 'Bien Vitalis checks websites, portals, TCP, DNS, ICMP, SSL/TLS certificates and domains across probe locations and confirms real failures by quorum.',
+          specALabel: 'Alerting & response',
+          specAValue: 'On-call schedules, escalations, incident timelines and maintenance windows tied to the same monitors.',
+          specBLabel: 'Visibility & boundaries',
+          specBValue: 'Public or private status pages and SLO tracking without pretending to replace APM, logs, RUM or SNMP tools.',
+          pills: ['HTTP/HTTPS & TCP', 'DNS & ICMP', 'SSL & Domains', 'Quorum · SLOs']
+        },
+        core: {
+          img: 'social_banners/BIEN_Technologies/data/1x/BIEN_Technologies_data_social_post_1200x630.png',
+          cropClass: 'crop-left',
+          kicker: 'Layer 04 · Reactive core & security',
+          proof: 'Shared across Bien Technologies',
+          heading: 'One disciplined platform built once and hardened everywhere.',
+          desc: 'Non-blocking reactive services paired with tenant-isolated storage, signed identity and machine-readable API contracts keep every new product fast to ship and steady in operation.',
+          specALabel: 'Runtime & infrastructure',
+          specAValue: 'Spring Boot and WebFlux, PostgreSQL with strict tenant isolation, Redis caching and Terraform automation.',
+          specBLabel: 'Identity & contracts',
+          specBValue: 'Enterprise OIDC and SAML SSO, ES256 signed tokens and OpenAPI specifications across services.',
+          pills: ['Spring WebFlux', 'PostgreSQL', 'Redis', 'OIDC & SAML', 'ES256', 'OpenAPI', 'Terraform']
+        }
+      };
+
+      var layerBtns = document.querySelectorAll('.layer-btn');
+      var inspectorImg = document.getElementById('inspector-img');
+      var inspectorKicker = document.getElementById('inspector-kicker');
+      var inspectorProof = document.getElementById('inspector-proof');
+      var inspectorHeading = document.getElementById('inspector-heading');
+      var inspectorDesc = document.getElementById('inspector-desc');
+      var specALabel = document.getElementById('spec-a-label');
+      var specAValue = document.getElementById('spec-a-value');
+      var specBLabel = document.getElementById('spec-b-label');
+      var specBValue = document.getElementById('spec-b-value');
+      var inspectorPills = document.getElementById('inspector-pills');
+
+      function selectLayer(key) {
+        var d = layerData[key];
+        if (!d) return;
+
+        layerBtns.forEach(function (b) {
+          b.setAttribute('aria-selected', b.getAttribute('data-layer') === key ? 'true' : 'false');
+        });
+
+        if (inspectorImg) {
+          inspectorImg.className = d.cropClass;
+          inspectorImg.src = d.img;
+        }
+        if (inspectorKicker) inspectorKicker.textContent = d.kicker;
+        if (inspectorProof) inspectorProof.textContent = d.proof;
+        if (inspectorHeading) inspectorHeading.textContent = d.heading;
+        if (inspectorDesc) inspectorDesc.textContent = d.desc;
+        if (specALabel) specALabel.textContent = d.specALabel;
+        if (specAValue) specAValue.textContent = d.specAValue;
+        if (specBLabel) specBLabel.textContent = d.specBLabel;
+        if (specBValue) specBValue.textContent = d.specBValue;
+        if (inspectorPills) {
+          inspectorPills.innerHTML = d.pills.map(function (p) {
+            return '<span class="spec-pill">' + p + '</span>';
+          }).join('');
+        }
+      }
+
+      layerBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectLayer(btn.getAttribute('data-layer'));
+        });
+      });
+
+      /* 5. Bien Vitalis Single Light-Switch View Toggle (Checks <-> On-call) */
+      var vitalisToggle = document.getElementById('vitalis-toggle');
+      var vitalisArt = document.getElementById('vitalis-art');
+      var vitalisModeTag = document.getElementById('vitalis-mode-tag');
+      var vitalisToggleLabel = document.getElementById('vitalis-toggle-label');
+      var vitalisKicker = document.getElementById('vitalis-kicker');
+      var vitalisTitle = document.getElementById('vitalis-title');
+      var vitalisDesc = document.getElementById('vitalis-desc');
+
+      var vitalisViews = {
+        checks: {
+          src: 'social_banners/BIEN_Vitalis/checks/website_art/BIEN_Vitalis_checks_website_art_wide_1920x800.webp',
+          alt: 'Bien Vitalis multi-protocol website, TLS and domain check artwork',
+          tag: 'Checks view',
+          nextLabel: 'Switch to on-call view',
+          kicker: 'HTTP · TCP · DNS · ICMP · SSL',
+          title: 'Verified from multiple locations',
+          desc: 'Quorum rules out single-probe noise before an alert ever reaches your team.'
+        },
+        oncall: {
+          src: 'social_banners/BIEN_Vitalis/on_call/website_art/BIEN_Vitalis_on_call_website_art_wide_1920x800.webp',
+          alt: 'Bien Vitalis on-call routing and incident response artwork',
+          tag: 'On-call view',
+          nextLabel: 'Switch to checks view',
+          kicker: 'ON-CALL · INCIDENTS · STATUS · SLOS',
+          title: 'Tell the right person first',
+          desc: 'Schedules, escalations, maintenance windows and status pages stay connected.'
+        }
+      };
+
+      if (vitalisToggle && vitalisArt) {
+        vitalisToggle.addEventListener('click', function () {
+          var isOnCall = vitalisToggle.getAttribute('aria-pressed') === 'true';
+          var nextKey = isOnCall ? 'checks' : 'oncall';
+          var data = vitalisViews[nextKey];
+
+          vitalisToggle.setAttribute('aria-pressed', isOnCall ? 'false' : 'true');
+          vitalisArt.src = data.src;
+          vitalisArt.alt = data.alt;
+          if (vitalisModeTag) vitalisModeTag.textContent = data.tag;
+          if (vitalisToggleLabel) vitalisToggleLabel.textContent = data.nextLabel;
+          if (vitalisKicker) vitalisKicker.textContent = data.kicker;
+          if (vitalisTitle) vitalisTitle.textContent = data.title;
+          if (vitalisDesc) vitalisDesc.textContent = data.desc;
+        });
+      }
+
+      /* 6. Copy Email Toggle with Explicit Completion Feedback */
+      var copyBtn = document.getElementById('copy-email-btn');
+      var copyLabel = document.getElementById('copy-email-label');
+      var copyStatus = document.getElementById('copy-status');
+      var copyResetTimer = null;
+
+      function confirmCopied(email) {
+        if (copyBtn) copyBtn.setAttribute('aria-pressed', 'true');
+        if (copyLabel) copyLabel.textContent = 'Copied email';
+        if (copyStatus) {
+          copyStatus.innerHTML = '<span class="done-pill">✓ Done: ' + email + ' copied to clipboard</span>';
+        }
+        if (copyResetTimer) window.clearTimeout(copyResetTimer);
+        copyResetTimer = window.setTimeout(function () {
+          if (copyBtn) copyBtn.setAttribute('aria-pressed', 'false');
+          if (copyLabel) copyLabel.textContent = 'Copy email address';
+          if (copyStatus) copyStatus.textContent = 'Direct email and phone only. No form that vanishes into a queue.';
+        }, 4200);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var email = copyBtn.getAttribute('data-email') || 'sales@bientechnologies.com';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(
+              function () { confirmCopied(email); },
+              function () { confirmCopied(email); }
+            );
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = email;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'absolute';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            confirmCopied(email);
+          }
+        });
+      }
+
+      /* 7. Gentle Scroll Reveals */
+      if (!prefersReduced && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('reveal-ready');
+        var revealNodes = document.querySelectorAll('[data-reveal]');
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        );
+        revealNodes.forEach(function (node) {
+          observer.observe(node);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

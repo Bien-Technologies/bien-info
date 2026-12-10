@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bien Technologies: Software Design &amp; Systems Architecture</title>
+  <meta name="description" content="Bien Technologies designs and architects focused software systems in New Delhi: creators of BienElevate (real-time voice AI roleplay) and Bien Vitalis (multi-region uptime and reliability monitoring).">
+  <link rel="canonical" href="https://bientechnologies.com/">
+
+  <!-- Favicons from official Bien Technologies vector master pack -->
+  <link rel="icon" type="image/svg+xml" href="brand_assets/01_BIEN_Technologies/04_Web_Favicon/favicon.svg">
+  <link rel="icon" href="brand_assets/01_BIEN_Technologies/04_Web_Favicon/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="brand_assets/01_BIEN_Technologies/04_Web_Favicon/apple/apple-touch-icon-180x180.png">
+
+  <!-- Open Graph & Twitter (BIEN Technologies Idea 8: blocks / strong foundations 1200x630) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bien Technologies">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Bien Technologies: Practical AI, thoughtfully built">
+  <meta property="og:description" content="Software product design and systems architecture in New Delhi. Creators of BienElevate and Bien Vitalis.">
+  <meta property="og:url" content="https://bientechnologies.com/">
+  <meta property="og:image" content="https://bientechnologies.com/social_banners/BIEN_Technologies/blocks/1x/BIEN_Technologies_blocks_social_post_1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bien Technologies: Strong foundations. Room to grow.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bien Technologies: Practical AI, thoughtfully built">
+  <meta name="twitter:description" content="Software product design and systems architecture in New Delhi. Creators of BienElevate and Bien Vitalis.">
+  <meta name="twitter:image" content="https://bientechnologies.com/social_banners/BIEN_Technologies/blocks/1x/BIEN_Technologies_blocks_social_post_1200x630.png">
+
+  <!-- Typefaces:
+       1. Newsreader (optical size 72 editorial serif for monumental display & italic tension)
+       2. Switzer (Fontshare Swiss neo-grotesk for crisp UI, subheads & prose)
+       3. Geist Mono (engineering schematics, protocols & coordinates) -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+
+  <!-- Structured Data: Organization and SoftwareApplication (no ratings or prices) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://bientechnologies.com/#organization",
+        "name": "Bien Technologies",
+        "url": "https://bientechnologies.com/",
+        "logo": "https://bientechnologies.com/brand_assets/01_BIEN_Technologies/00_Vector_Master/SVG/BIEN_Technologies_Logo_No_tagline_vivid.svg",
+        "email": "sales@bientechnologies.com",
+        "telephone": "+91-9615681568",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "New Delhi",
+          "addressCountry": "IN"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "BienElevate",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://bienelevate.com/",
+        "description": "An AI roleplay coach you talk to out loud. Practise high-stakes work conversations with a voice partner that pushes back, then get specific coaching in seconds.",
+        "publisher": {
+          "@id": "https://bientechnologies.com/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Bien Vitalis",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "url": "https://bientechnologies.com/vitalis/",
+        "description": "Website, portal, SSL/TLS, domain and uptime monitoring for teams that need to know first, with alerting, on-call, incidents, status pages and SLOs.",
+        "publisher": {
+          "@id": "https://bientechnologies.com/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       60-30-10 Colour System & Foundry Typography Tokens
+       60% Crisp White (--paper: #ffffff)
+       30% Bien Architectural Drafting Tints (--tint-1: #f4f7fc, --tint-2: #eaf0fa, --line: #dde5f0)
+       10% Bien Brand Blue (--brand: #0a6cd8, hover #0857b0)
+       ========================================================================== */
+    :root {
+      --paper: #ffffff;
+      --tint-1: #f4f7fc;
+      --tint-2: #e9f0fb;
+      --line: #dde5f0;
+      --line-strong: #c4d1e2;
+
+      --brand: #0a6cd8;
+      --brand-hover: #0857b0;
+      --bien-navy: #0a2a8f;
+
+      --ink: #0b1b33;
+      --ink-2: #3e4e66;
+      --ink-3: #54647b; /* WCAG 2.1 AA >= 5.5:1 on both --paper and --tint-1 */
+
+      /* Product & Banner Artwork Accents (strictly inside diagrams, dots & product frames) */
+      --vitalis-navy: #063153;
+      --vitalis-mint: #1fb88e;
+      --bien-gold: #f5b81c;
+      --footer-navy: #08152f;
+
+      /* Three-Register Typography */
+      --font-editorial: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Switzer', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+      --container: 1280px;
+      --gutter: 32px;
+      --pad-x: 36px;
+      --section-space: 136px;
+
+      --radius-card: 12px;
+      --radius-btn: 8px;
+      --radius-pill: 999px;
+      --float-shadow: 0 1px 2px rgba(11, 27, 51, 0.06), 0 12px 32px -12px rgba(11, 27, 51, 0.18);
+    }
+
+    @media (max-width: 1023px) {
+      :root {
+        --gutter: 24px;
+        --pad-x: 24px;
+        --section-space: 100px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      :root {
+        --gutter: 16px;
+        --pad-x: 20px;
+        --section-space: 80px;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+      font-synthesis-weight: none;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--paper);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    @media (max-width: 767px) {
+      body {
+        font-size: 1rem;
+      }
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 3px;
+    }
+
+    .footer-dark :focus-visible,
+    .vitalis-screen-frame :focus-visible {
+      outline-color: #7abaff;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 20px;
+      z-index: 1000;
+      padding: 10px 16px;
+      background: var(--brand);
+      color: var(--paper);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      border-radius: var(--radius-btn);
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    /* Foundry Editorial Display Typography (Newsreader opsz 72) */
+    .editorial-display {
+      font-family: var(--font-editorial);
+      font-optical-sizing: auto;
+      font-variation-settings: "opsz" 72;
+      font-weight: 400;
+      font-size: clamp(2.85rem, 6.2vw, 5.35rem);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+    }
+
+    .editorial-display em,
+    .editorial-h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--bien-navy);
+    }
+
+    .editorial-h2 {
+      font-family: var(--font-editorial);
+      font-optical-sizing: auto;
+      font-variation-settings: "opsz" 60;
+      font-weight: 400;
+      font-size: clamp(2.15rem, 4vw, 3.45rem);
+      line-height: 1.04;
+      letter-spacing: -0.026em;
+    }
+
+    .grotesk-h3 {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+      line-height: 1.2;
+      letter-spacing: -0.022em;
+    }
+
+    .lede {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+      line-height: 1.58;
+      letter-spacing: -0.01em;
+      color: var(--ink-2);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .spec-token {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--tint-1);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: calc(var(--container) + (var(--pad-x) * 2));
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      row-gap: 32px;
+    }
+
+    /* ==========================================================================
+       Buttons & Editorial Links (Strict: ONLY ONE .btn-primary on the page)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      text-decoration: none;
+      border-radius: var(--radius-btn);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .btn-primary {
+      background-color: var(--brand);
+      color: var(--paper);
+      border-color: var(--brand);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-hover);
+      border-color: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--paper);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--tint-2);
+      border-color: var(--brand);
+      color: var(--brand-hover);
+    }
+
+    .link-editorial {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--brand);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(10, 108, 216, 0.4);
+      padding-bottom: 2px;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+
+    .link-editorial:hover {
+      color: var(--brand-hover);
+      border-bottom-color: var(--brand-hover);
+    }
+
+    .link-subtle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      text-decoration: underline;
+      text-decoration-color: var(--line-strong);
+      text-underline-offset: 4px;
+    }
+
+    .link-subtle:hover {
+      color: var(--brand);
+      text-decoration-color: var(--brand);
+    }
+
+    .ico {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       Header
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 24px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      height: 38px;
+      width: auto;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--line-strong);
+    }
+
+    .brand-descriptor {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    @media (max-width: 1080px) {
+      .brand-divider,
+      .brand-descriptor {
+        display: none;
+      }
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+      padding-block: 6px;
+      transition: color 160ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--brand);
+    }
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-btn);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-toggle svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    @media (max-width: 900px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-wrap {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line-strong);
+        padding: 12px var(--pad-x) 22px;
+        box-shadow: var(--float-shadow);
+      }
+
+      .nav-wrap.is-open {
+        display: block;
+      }
+
+      .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .nav-list li {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-list li:last-child {
+        border-bottom: 0;
+      }
+
+      .nav-link {
+        width: 100%;
+        justify-content: space-between;
+        padding-block: 12px;
+      }
+    }
+
+    /* ==========================================================================
+       Hero: Editorial Authority + Interactive System Architecture Blueprint
+       ========================================================================== */
+    .hero {
+      padding-top: 76px;
+      padding-bottom: 96px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (max-width: 767px) {
+      .hero {
+        padding-top: 44px;
+        padding-bottom: 64px;
+      }
+    }
+
+    .hero-eyebrow {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .hero-title-col {
+      grid-column: 1 / span 8;
+      padding-top: 12px;
+    }
+
+    .hero-lede-col {
+      grid-column: 9 / -1;
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 20px;
+    }
+
+    @media (max-width: 1023px) {
+      .hero-title-col,
+      .hero-lede-col {
+        grid-column: 1 / -1;
+      }
+      .hero-lede-col {
+        padding-top: 4px;
+        max-width: 60ch;
+      }
+    }
+
+    /* Interactive Architectural Blueprint Frame */
+    .blueprint-card {
+      margin-top: 56px;
+      background: var(--tint-1);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .blueprint-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 24px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .blueprint-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .bp-filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .bp-filter-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .bp-filter-btn[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .blueprint-canvas {
+      padding: 32px 28px 24px;
+    }
+
+    @media (max-width: 767px) {
+      .blueprint-canvas {
+        padding: 20px 16px;
+      }
+    }
+
+    /* Responsive Architectural Schematic Grid (Crisp HTML/SVG Hybrid so text is razor-sharp at every width) */
+    .arch-schematic {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .arch-tier-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .arch-tier-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line-strong);
+    }
+
+    .arch-products-tier {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 767px) {
+      .arch-products-tier {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bp-node {
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 20px 22px;
+      transition: border-color 220ms ease, opacity 220ms ease, box-shadow 220ms ease;
+    }
+
+    .bp-node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bp-node-title {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .bp-node-meta {
+      font-size: 0.875rem;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+
+    .bp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .bp-tag {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--tint-1);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+    }
+
+    /* Bus Connector SVG between Products and Core Foundation */
+    .arch-bus-svg {
+      width: 100%;
+      height: 34px;
+      overflow: visible;
+    }
+
+    .arch-core-tier {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 959px) {
+      .arch-core-tier {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 559px) {
+      .arch-core-tier {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Interactive Highlight States for Blueprint */
+    .arch-schematic[data-focus="elevate"] [data-system="vitalis"] {
+      opacity: 0.38;
+    }
+
+    .arch-schematic[data-focus="elevate"] [data-system="elevate"],
+    .arch-schematic[data-focus="elevate"] [data-system="shared"] {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 1px var(--brand);
+    }
+
+    .arch-schematic[data-focus="vitalis"] [data-system="elevate"] {
+      opacity: 0.38;
+    }
+
+    .arch-schematic[data-focus="vitalis"] [data-system="vitalis"],
+    .arch-schematic[data-focus="vitalis"] [data-system="shared"] {
+      border-color: var(--vitalis-mint);
+      box-shadow: 0 0 0 1px var(--vitalis-mint);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--radius-pill);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       Section Index Rule
+       ========================================================================== */
+    .chapter-rule {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 767px) {
+      .chapter-rule {
+        margin-bottom: 36px;
+      }
+    }
+
+    /* ==========================================================================
+       01 Capabilities: Product Design & Systems Architecture
+       ========================================================================== */
+    .capabilities-section {
+      padding-block: var(--section-space);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cap-intro-left {
+      grid-column: 1 / span 6;
+    }
+
+    .cap-intro-right {
+      grid-column: 7 / -1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 1023px) {
+      .cap-intro-left,
+      .cap-intro-right {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .cap-matrix {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--line-strong);
+      border-left: 1px solid var(--line);
+    }
+
+    @media (max-width: 767px) {
+      .cap-matrix {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cap-cell {
+      padding: 36px 34px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      background: var(--paper);
+      transition: background-color 180ms ease;
+    }
+
+    .cap-cell:hover {
+      background: var(--tint-1);
+    }
+
+    @media (max-width: 767px) {
+      .cap-cell {
+        padding: 26px 20px;
+      }
+    }
+
+    .cap-cell-proof {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-3);
+    }
+
+    /* ==========================================================================
+       02 Systems We Built: Two Flagship Architectural Case Studies
+       ========================================================================== */
+    .systems-section {
+      padding-block: var(--section-space);
+      background: var(--tint-1);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .systems-header-left {
+      grid-column: 1 / span 7;
+    }
+
+    .systems-header-right {
+      grid-column: 8 / -1;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    @media (max-width: 1023px) {
+      .systems-header-left,
+      .systems-header-right {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .case-study-card {
+      margin-top: 48px;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .case-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 32px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 767px) {
+      .case-topbar {
+        padding: 14px 20px;
+      }
+    }
+
+    .case-body {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+    }
+
+    @media (max-width: 1023px) {
+      .case-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .case-narrative {
+      padding: 40px 36px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+    }
+
+    @media (max-width: 1023px) {
+      .case-narrative {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 32px 24px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .case-narrative {
+        padding: 26px 20px;
+      }
+    }
+
+    .case-logo {
+      height: 30px;
+      width: auto;
+      margin-bottom: 18px;
+    }
+
+    .case-headline {
+      font-family: var(--font-editorial);
+      font-optical-sizing: auto;
+      font-variation-settings: "opsz" 48;
+      font-weight: 400;
+      font-size: clamp(1.9rem, 2.8vw, 2.55rem);
+      line-height: 1.05;
+      letter-spacing: -0.024em;
+      margin-bottom: 14px;
+    }
+
+    .case-headline em {
+      font-style: italic;
+      color: var(--bien-navy);
+    }
+
+    .arch-decisions-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .arch-decisions-list li {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      align-items: baseline;
+      padding-block: 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    .arch-decisions-list strong {
+      font-weight: 600;
+    }
+
+    .decision-idx {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--brand);
+    }
+
+    .case-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+    }
+
+    .case-artifact {
+      padding: 36px;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 767px) {
+      .case-artifact {
+        padding: 22px 20px;
+      }
+    }
+
+    /* Case 01 Visual: Priya Raman Portrait + Rubric Debrief */
+    .elevate-artifact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+      padding: 18px;
+      background: var(--tint-1);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    @media (max-width: 639px) {
+      .elevate-artifact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .portrait-well {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--tint-2);
+      aspect-ratio: 4 / 5;
+      max-height: 380px;
+    }
+
+    .portrait-well img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 700ms ease-out;
+    }
+
+    .portrait-well:hover img {
+      transform: scale(1.03);
+    }
+
+    .voice-prompt-card {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      box-shadow: var(--float-shadow);
+    }
+
+    .rubric-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .rubric-score-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rubric-figure {
+      font-family: var(--font-editorial);
+      font-variation-settings: "opsz" 60;
+      font-size: 3.35rem;
+      font-weight: 400;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .rubric-figure small {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-3);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--tint-1);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+    }
+
+    /* Case 02 Visual: Framed Dark-Teal Vitalis Screen + Concise System Spec Strip */
+    .vitalis-screen-frame {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--vitalis-navy);
+      border: 1px solid var(--line-strong);
+      aspect-ratio: 1920 / 800;
+    }
+
+    .vitalis-screen-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      transition: transform 700ms ease-out;
+    }
+
+    .vitalis-screen-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .vitalis-screen-caption {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 52%;
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(90deg, rgba(4, 36, 62, 0.95) 0%, rgba(6, 49, 83, 0.82) 76%, rgba(6, 49, 83, 0) 100%);
+      color: var(--paper);
+    }
+
+    @media (max-width: 639px) {
+      .vitalis-screen-frame {
+        aspect-ratio: auto;
+        display: flex;
+        flex-direction: column;
+      }
+      .vitalis-screen-caption {
+        position: static;
+        width: 100%;
+        padding: 18px 20px;
+        background: #04243e;
+        gap: 10px;
+      }
+      .vitalis-screen-frame img {
+        aspect-ratio: 1920 / 800;
+      }
+    }
+
+    .vitalis-arch-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 639px) {
+      .vitalis-arch-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .vitalis-spec-box {
+      padding: 14px 16px;
+      background: var(--tint-1);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .vitalis-spec-box strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .vitalis-spec-box span {
+      display: block;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--ink-2);
+    }
+
+    /* ==========================================================================
+       03 Engineering Discipline: How Bien Architects Software
+       ========================================================================== */
+    .discipline-section {
+      padding-block: var(--section-space);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .discipline-table {
+      margin-top: 48px;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .discipline-row {
+      display: grid;
+      grid-template-columns: 240px 280px 1fr;
+      gap: 28px;
+      padding-block: 24px;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+
+    @media (max-width: 959px) {
+      .discipline-row {
+        grid-template-columns: 200px 1fr;
+        gap: 10px 24px;
+      }
+      .discipline-detail {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .discipline-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding-block: 18px;
+      }
+    }
+
+    .discipline-claim {
+      font-family: var(--font-editorial);
+      font-variation-settings: "opsz" 36;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .discipline-detail {
+      font-size: 0.9625rem;
+      color: var(--ink-2);
+    }
+
+    /* ==========================================================================
+       04 Company & Direct New Delhi Contact
+       ========================================================================== */
+    .contact-section {
+      padding-block: var(--section-space);
+    }
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    @media (max-width: 959px) {
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-main {
+      padding: 52px 48px;
+      background: var(--tint-1);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    @media (max-width: 959px) {
+      .contact-main {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 36px 28px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .contact-main {
+        padding: 28px 20px;
+      }
+    }
+
+    .contact-meta {
+      padding: 52px 44px;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (max-width: 959px) {
+      .contact-meta {
+        padding: 36px 28px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .contact-meta {
+        padding: 24px 20px;
+      }
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding-block: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .meta-row:first-child {
+      border-top: 1px solid var(--line);
+    }
+
+    /* ==========================================================================
+       Footer (Deep Navy #08152f)
+       ========================================================================== */
+    .footer-dark {
+      background: var(--footer-navy);
+      color: #d8e4f3;
+      padding-top: 68px;
+      padding-bottom: 44px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 4fr 2.5fr 2.5fr 3fr;
+      gap: 36px 28px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    @media (max-width: 900px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 559px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-logo {
+      height: 40px;
+      width: auto;
+      margin-bottom: 14px;
+    }
+
+    .footer-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9bb4d0;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--paper);
+      text-decoration: none;
+      font-size: 0.9375rem;
+    }
+
+    .footer-links a:hover {
+      color: #84bfff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: 0.85rem;
+      color: #9bb4d0;
+    }
+
+    /* ==========================================================================
+       Calm Motion & Reduced Motion
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 600ms ease-out, transform 600ms ease-out;
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .portrait-well img,
+      .vitalis-screen-frame img {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand-mark" href="/" aria-label="Bien Technologies, home">
+        <img
+          src="brand_assets/01_BIEN_Technologies/00_Vector_Master/SVG/BIEN_Technologies_Logo_No_tagline_vivid.svg"
+          width="144"
+          height="76"
+          alt="Bien Technologies">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-descriptor">Design &amp; Systems Architecture</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav">
+        <span>Menu</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <nav id="primary-nav" class="nav-wrap" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#capabilities">Capabilities</a></li>
+          <li><a class="nav-link" href="#systems">Systems we built</a></li>
+          <li>
+            <a
+              class="nav-link"
+              href="https://bienelevate.com/?utm_source=bientechnologies.com&amp;utm_medium=referral&amp;utm_content=nav"
+              rel="noopener"
+              aria-label="Explore BienElevate, on bienelevate.com">
+              <span>BienElevate</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </li>
+          <li><a class="nav-link" href="/vitalis/">Bien Vitalis</a></li>
+          <li><a class="nav-link" href="/platform/">Platform</a></li>
+          <li><a class="nav-link" href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero: Foundry Editorial Display + Interactive Bien System Architecture Blueprint -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap">
+        <div class="grid-12">
+          <div class="hero-eyebrow">
+            <span class="mono">Bien Technologies · New Delhi, India</span>
+            <span class="mono">Practical AI, thoughtfully built</span>
+          </div>
+
+          <div class="hero-title-col">
+            <h1 id="hero-heading" class="editorial-display">
+              We design and architect software systems that <em>earn daily trust.</em>
+            </h1>
+          </div>
+
+          <div class="hero-lede-col">
+            <p class="lede">
+              “Bien” means good in French. We unite human-centred product design with reactive distributed engineering, proven in our own live platforms: <strong>BienElevate</strong> for real-time voice roleplay and <strong>Bien Vitalis</strong> for multi-region uptime and reliability monitoring.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center;">
+              <a class="btn btn-secondary" href="#systems">
+                <span>Inspect the systems we built</span>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a class="link-editorial" href="/platform/">
+                <span>Architecture overview</span>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Architectural Blueprint: Shows how Bien designs & architects complete stacks -->
+        <div class="blueprint-card" role="region" aria-label="Bien Technologies system architecture blueprint">
+          <div class="blueprint-topbar">
+            <span class="mono">Fig. 01 · Bien unified architecture &amp; product stack</span>
+            <div class="blueprint-controls" role="group" aria-label="Highlight system architecture path">
+              <button class="bp-filter-btn" type="button" data-bp-filter="all" aria-pressed="true">Full stack</button>
+              <button class="bp-filter-btn" type="button" data-bp-filter="elevate" aria-pressed="false">Voice AI path (BienElevate)</button>
+              <button class="bp-filter-btn" type="button" data-bp-filter="vitalis" aria-pressed="false">Monitoring path (Bien Vitalis)</button>
+            </div>
+          </div>
+
+          <div class="blueprint-canvas">
+            <div id="arch-schematic" class="arch-schematic" data-focus="all">
+              <div class="arch-tier-label">
+                <span class="mono">Layer A · Production applications designed &amp; operated by Bien</span>
+              </div>
+
+              <div class="arch-products-tier">
+                <!-- Node: BienElevate -->
+                <div class="bp-node" data-system="elevate">
+                  <div class="bp-node-head">
+                    <span class="bp-node-title">BienElevate · Conversational Voice Coach</span>
+                    <span class="mono" style="display: inline-flex; align-items: center; gap: 6px;">
+                      <span class="dot" style="background: var(--brand);" aria-hidden="true"></span>
+                      Agent 01: Lumora
+                    </span>
+                  </div>
+                  <p class="bp-node-meta">
+                    Architected for natural spoken rehearsal: low-latency bidirectional voice dialogue, realistic pushback modelling and instant rubric-scored coaching.
+                  </p>
+                  <div class="bp-tags">
+                    <span class="bp-tag">Real-time voice I/O</span>
+                    <span class="bp-tag">Rubric scoring</span>
+                    <span class="bp-tag">bienelevate.com</span>
+                  </div>
+                </div>
+
+                <!-- Node: Bien Vitalis -->
+                <div class="bp-node" data-system="vitalis">
+                  <div class="bp-node-head">
+                    <span class="bp-node-title">Bien Vitalis · Reliability &amp; Uptime Platform</span>
+                    <span class="mono" style="display: inline-flex; align-items: center; gap: 6px;">
+                      <span class="dot" style="background: var(--vitalis-mint);" aria-hidden="true"></span>
+                      Multi-region quorum
+                    </span>
+                  </div>
+                  <p class="bp-node-meta">
+                    Architected for zero-noise detection: global and private probes, quorum confirmation re-checks, certificate/RDAP inspection, on-call routing, status snapshots and SLOs.
+                  </p>
+                  <div class="bp-tags">
+                    <span class="bp-tag">HTTP/3 · TCP · DNS · OCSP</span>
+                    <span class="bp-tag">On-call &amp; incidents</span>
+                    <span class="bp-tag">CLI · Terraform · MCP</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Deterministic SVG Bus Connecting Both Products to the Shared Bien Platform -->
+              <svg class="arch-bus-svg" viewBox="0 0 1200 34" aria-hidden="true" preserveAspectRatio="none">
+                <line x1="300" y1="0" x2="300" y2="17" stroke="#0a6cd8" stroke-width="1.5"/>
+                <line x1="900" y1="0" x2="900" y2="17" stroke="#1fb88e" stroke-width="1.5"/>
+                <line x1="150" y1="17" x2="1050" y2="17" stroke="#9fb3cc" stroke-width="1.5"/>
+                <line x1="150" y1="17" x2="150" y2="34" stroke="#9fb3cc" stroke-width="1.5"/>
+                <line x1="450" y1="17" x2="450" y2="34" stroke="#9fb3cc" stroke-width="1.5"/>
+                <line x1="750" y1="17" x2="750" y2="34" stroke="#9fb3cc" stroke-width="1.5"/>
+                <line x1="1050" y1="17" x2="1050" y2="34" stroke="#9fb3cc" stroke-width="1.5"/>
+                <circle cx="300" cy="17" r="3.5" fill="#0a6cd8"/>
+                <circle cx="900" cy="17" r="3.5" fill="#1fb88e"/>
+              </svg>
+
+              <div class="arch-tier-label">
+                <span class="mono">Layer B · Shared Bien engineering &amp; design foundation</span>
+              </div>
+
+              <div class="arch-core-tier">
+                <div class="bp-node" data-system="shared">
+                  <p class="mono" style="margin-bottom: 6px;">01 · Reactive core</p>
+                  <p class="bp-node-title" style="font-size: 0.95rem; margin-bottom: 6px;">Spring Boot &amp; WebFlux</p>
+                  <p class="bp-node-meta" style="font-size: 0.82rem;">
+                    Non-blocking services end to end, backed by isolated PostgreSQL databases per product and Redis.
+                  </p>
+                </div>
+
+                <div class="bp-node" data-system="shared">
+                  <p class="mono" style="margin-bottom: 6px;">02 · Identity &amp; tenancy</p>
+                  <p class="bp-node-title" style="font-size: 0.95rem; margin-bottom: 6px;">OIDC, SAML &amp; ES256</p>
+                  <p class="bp-node-meta" style="font-size: 0.82rem;">
+                    Isolated customer workspaces, role-scoped permissions and structured business codes rather than sequential IDs.
+                  </p>
+                </div>
+
+                <div class="bp-node" data-system="shared">
+                  <p class="mono" style="margin-bottom: 6px;">03 · Open contracts</p>
+                  <p class="bp-node-title" style="font-size: 0.95rem; margin-bottom: 6px;">OpenAPI, Webhooks &amp; MCP</p>
+                  <p class="bp-node-meta" style="font-size: 0.82rem;">
+                    Documented REST APIs by default, signed webhooks, code-first automation and AI assistant tooling.
+                  </p>
+                </div>
+
+                <div class="bp-node" data-system="shared">
+                  <p class="mono" style="margin-bottom: 6px;">04 · Interaction craft</p>
+                  <p class="bp-node-title" style="font-size: 0.95rem; margin-bottom: 6px;">Human-in-control UX</p>
+                  <p class="bp-node-meta" style="font-size: 0.82rem;">
+                    Calm interfaces engineered toward WCAG 2.1 AA so people make clear decisions under pressure.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Capabilities: What Bien Technologies Brings to Software Design & Architecture -->
+    <section id="capabilities" class="capabilities-section" aria-labelledby="cap-heading">
+      <div class="wrap">
+        <div class="chapter-rule">
+          <span class="mono">01 · Design &amp; Architecture Capabilities</span>
+          <span class="mono">Useful first. Impressive second.</span>
+        </div>
+
+        <div class="grid-12">
+          <div class="cap-intro-left reveal">
+            <h2 id="cap-heading" class="editorial-h2">
+              Product design and systems engineering, <em>practised as one craft.</em>
+            </h2>
+          </div>
+
+          <div class="cap-intro-right reveal" style="--delay: 60ms;">
+            <p class="lede">
+              Software fails when interface design is separated from systems architecture. In New Delhi, our team designs the human experience and engineers the underlying distributed runtime together.
+            </p>
+          </div>
+        </div>
+
+        <div class="cap-matrix">
+          <article class="cap-cell reveal" style="--delay: 0ms;">
+            <div>
+              <span class="mono" style="color: var(--brand);">Capability 01</span>
+              <h3 class="grotesk-h3" style="margin-top: 10px; margin-bottom: 10px;">
+                Interaction design for high-stakes moments
+              </h3>
+              <p style="color: var(--ink-2); font-size: 0.975rem;">
+                Whether someone is rehearsing a salary negotiation out loud or triaging a production outage, cognitive clutter is the enemy. We strip interfaces down to clear state, legible typography and WCAG 2.1 AA keyboard control.
+              </p>
+            </div>
+            <div class="cap-cell-proof">
+              Proven in: BienElevate session debriefs &amp; Bien Vitalis incident timelines
+            </div>
+          </article>
+
+          <article class="cap-cell reveal" style="--delay: 60ms;">
+            <div>
+              <span class="mono" style="color: var(--brand);">Capability 02</span>
+              <h3 class="grotesk-h3" style="margin-top: 10px; margin-bottom: 10px;">
+                Applied AI with people in control
+              </h3>
+              <p style="color: var(--ink-2); font-size: 0.975rem;">
+                AI at the core, people in control. We architect real-time conversational voice agents and structured rubric evaluators where AI prepares or assists the human operator rather than acting as an unaccountable black box.
+              </p>
+            </div>
+            <div class="cap-cell-proof">
+              Proven in: Lumora voice agent (Agent 01) &amp; Bien Vitalis MCP server
+            </div>
+          </article>
+
+          <article class="cap-cell reveal" style="--delay: 0ms;">
+            <div>
+              <span class="mono" style="color: var(--brand);">Capability 03</span>
+              <h3 class="grotesk-h3" style="margin-top: 10px; margin-bottom: 10px;">
+                Non-blocking distributed architecture
+              </h3>
+              <p style="color: var(--ink-2); font-size: 0.975rem;">
+                We build reactive Java backends on Spring Boot and WebFlux to handle concurrent voice streams and high-frequency multi-region network probes without thread exhaustion, backed by isolated PostgreSQL stores and Redis.
+              </p>
+            </div>
+            <div class="cap-cell-proof">
+              Proven in: End-to-end reactive services &amp; multi-region quorum probing
+            </div>
+          </article>
+
+          <article class="cap-cell reveal" style="--delay: 60ms;">
+            <div>
+              <span class="mono" style="color: var(--brand);">Capability 04</span>
+              <h3 class="grotesk-h3" style="margin-top: 10px; margin-bottom: 10px;">
+                Security, multi-tenancy &amp; automation
+              </h3>
+              <p style="color: var(--ink-2); font-size: 0.975rem;">
+                Every workspace is isolated from the ground up: OIDC and SAML single sign-on, ES256 signed tokens verified against published keys, default-on SSRF protection, OpenAPI contracts, signed webhooks and Terraform support.
+              </p>
+            </div>
+            <div class="cap-cell-proof">
+              Proven in: Workspace RBAC across learners, managers, SREs &amp; status editors
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Systems We Built: Two Flagship Architectural Case Studies -->
+    <section id="systems" class="systems-section" aria-labelledby="systems-heading">
+      <div class="wrap">
+        <div class="chapter-rule">
+          <span class="mono">02 · Proof in Production</span>
+          <span class="mono">Two live platforms designed &amp; architected by Bien</span>
+        </div>
+
+        <div class="grid-12">
+          <div class="systems-header-left reveal">
+            <h2 id="systems-heading" class="editorial-h2">
+              The clearest measure of an engineering studio is <em>the software it ships.</em>
+            </h2>
+          </div>
+
+          <div class="systems-header-right reveal" style="--delay: 60ms;">
+            <p style="color: var(--ink-2); font-size: 1rem;">
+              We designed, architected and operate two distinct software products on the Bien platform today. More products are on the way.
+            </p>
+          </div>
+        </div>
+
+        <!-- Case Study 01: BienElevate -->
+        <article class="case-study-card reveal" aria-labelledby="case-elevate-heading">
+          <div class="case-topbar">
+            <span class="mono">System 01 · Conversational Voice AI &amp; Coaching</span>
+            <span class="mono">Dedicated site: bienelevate.com</span>
+          </div>
+
+          <div class="case-body">
+            <div class="case-narrative">
+              <div>
+                <img
+                  class="case-logo"
+                  src="brand_assets/05_BIEN_Elevate/04_Web_Favicon/web_logo_header/logo_header_240w@2x.png"
+                  width="132"
+                  height="60"
+                  loading="lazy"
+                  alt="BienElevate">
+
+                <h3 id="case-elevate-heading" class="case-headline">
+                  Talk it through. <em>Walk in ready.</em>
+                </h3>
+
+                <p style="color: var(--ink-2); font-size: 0.975rem;">
+                  People rehearse speeches, matches and flights, yet walk into interviews, raises and pitches cold. We architected BienElevate as an out-loud AI roleplay coach for individuals and customer-facing organisations in any industry.
+                </p>
+              </div>
+
+              <ol class="arch-decisions-list" aria-label="How BienElevate is architected">
+                <li>
+                  <span class="decision-idx">01</span>
+                  <span><strong>Choose the conversation.</strong> Real workplace stakes across interviews, pitches and negotiations.</span>
+                </li>
+                <li>
+                  <span class="decision-idx">02</span>
+                  <span><strong>Say it out loud.</strong> Live voice turn-taking with Lumora (Agent 01) that pushes back naturally.</span>
+                </li>
+                <li>
+                  <span class="decision-idx">03</span>
+                  <span><strong>Get the debrief.</strong> Rubric-based scoring in seconds on what landed and how to phrase it next time.</span>
+                </li>
+              </ol>
+
+              <div>
+                <p class="mono" style="margin-bottom: 14px;">Voice-first practice · Feedback in seconds · Free to try, no credit card</p>
+                <div class="case-actions">
+                  <a
+                    class="btn btn-secondary"
+                    href="https://bienelevate.com/?utm_source=bientechnologies.com&amp;utm_medium=referral&amp;utm_content=home-elevate"
+                    rel="noopener"
+                    aria-label="Explore BienElevate, on bienelevate.com">
+                    <span>Explore BienElevate</span>
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </a>
+
+                  <a
+                    class="link-editorial"
+                    href="https://vocixa.com/?utm_source=bientechnologies.com&amp;utm_medium=referral&amp;utm_content=home-elevate-try"
+                    rel="noopener"
+                    aria-label="Try it free, BienElevate voice practice on vocixa.com">
+                    <span>Try it free</span>
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </a>
+
+                  <a
+                    class="link-subtle"
+                    href="https://bienelevate.com/enterprise/?utm_source=bientechnologies.com&amp;utm_medium=referral&amp;utm_content=home-elevate-enterprise"
+                    rel="noopener"
+                    aria-label="For organisations, BienElevate enterprise page on bienelevate.com">
+                    <span>For organisations</span>
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="case-artifact">
+              <div class="elevate-artifact-grid">
+                <div class="portrait-well">
+                  <img
+                    src="https://bienelevate.com/personas/priya-card.webp"
+                    width="720"
+                    height="900"
+                    loading="lazy"
+                    alt="Priya Raman, HR Director roleplay partner">
+                  <div class="voice-prompt-card">
+                    <p class="mono" style="margin-bottom: 4px;">Priya Raman · HR Director</p>
+                    <p style="font-size: 0.92rem; font-weight: 500; line-height: 1.42;">
+                      “Based on the scope, I was expecting closer to fifteen.”
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rubric-card">
+                  <div>
+                    <div class="rubric-score-head">
+                      <div>
+                        <p class="mono" style="margin-bottom: 6px;">Rubric debrief</p>
+                        <div class="rubric-figure" data-score="84">84 <small>/ 100</small></div>
+                      </div>
+                      <span class="pill-badge">Illustrative</span>
+                    </div>
+                    <p style="font-size: 0.875rem; color: var(--ink-2); margin-top: 12px;">
+                      Evaluates spoken clarity, commercial framing and composure immediately after the call.
+                    </p>
+                  </div>
+
+                  <div>
+                    <p class="mono" style="color: var(--brand); margin-bottom: 6px;">Say it better</p>
+                    <p style="font-size: 0.95rem; font-weight: 600; line-height: 1.45; padding-left: 12px; border-left: 2px solid var(--brand);">
+                      “If we agree on a 12-month term, I can offer 8% off.”
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                <span class="mono">Illustrative · Names, scores and transcripts shown are illustrative.</span>
+                <span class="mono">Full platform at bienelevate.com</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case Study 02: Bien Vitalis -->
+        <article id="vitalis" class="case-study-card reveal" aria-labelledby="case-vitalis-heading">
+          <div class="case-topbar">
+            <span class="mono">System 02 · Distributed Reachability, On-Call &amp; Status</span>
+            <span class="mono">Intelligent monitoring. Uninterrupted reliability.</span>
+          </div>
+
+          <div class="case-body">
+            <div class="case-narrative">
+              <div>
+                <img
+                  class="case-logo"
+                  src="brand_assets/07_BIEN_Vitalis/04_Web_Favicon/web_logo_header/logo_header_240w@2x.png"
+                  width="152"
+                  height="60"
+                  loading="lazy"
+                  alt="Bien Vitalis">
+
+                <h3 id="case-vitalis-heading" class="case-headline">
+                  Downtime happens. <em>Know quickly.</em>
+                </h3>
+
+                <p style="color: var(--ink-2); font-size: 0.975rem;">
+                  Customers should never be the first to report an outage or an expired TLS certificate. We designed and architected Bien Vitalis to monitor websites, portals, certificates and domains from many locations and route verified alerts to the right engineer.
+                </p>
+              </div>
+
+              <ol class="arch-decisions-list" aria-label="How Bien Vitalis is architected">
+                <li>
+                  <span class="decision-idx">01</span>
+                  <span><strong>Quorum probe network.</strong> Multi-region and private probes with re-checks so one blip never wakes anyone up.</span>
+                </li>
+                <li>
+                  <span class="decision-idx">02</span>
+                  <span><strong>Alerting &amp; on-call.</strong> Rotations, escalations, Opsgenie/Grafana imports, Slack, Teams, webhooks, SMS and voice.</span>
+                </li>
+                <li>
+                  <span class="decision-idx">03</span>
+                  <span><strong>Incidents, status &amp; SLOs.</strong> Timelines, postmortems, custom-domain status pages, wallboards and burn-rate reports.</span>
+                </li>
+              </ol>
+
+              <div class="case-actions">
+                <a class="btn btn-secondary" href="/contact/?product=vitalis">
+                  <span>See Bien Vitalis in action</span>
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+
+                <a class="link-editorial" href="/vitalis/">
+                  <span>Explore Bien Vitalis</span>
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="case-artifact">
+              <div class="vitalis-screen-frame">
+                <img
+                  src="social_banners/BIEN_Vitalis/pulse/website_art/BIEN_Vitalis_pulse_website_art_wide_1920x800.webp"
+                  srcset="social_banners/BIEN_Vitalis/pulse/website_art/BIEN_Vitalis_pulse_website_art_wide_1920x800.webp 1920w, social_banners/BIEN_Vitalis/pulse/website_art/BIEN_Vitalis_pulse_website_art_wide_1920x800@2x.webp 3840w"
+                  sizes="(max-width: 1023px) 100vw, 680px"
+                  width="1920"
+                  height="800"
+                  loading="lazy"
+                  alt="Uptime pulse trace isolating a verified alert dip and recovery">
+                <div class="vitalis-screen-caption">
+                  <span class="mono" style="color: #a6cbe9;">Checked from where it matters</span>
+                  <p style="font-family: var(--font-editorial); font-size: 1.55rem; line-height: 1.12;">
+                    Verified detection, calm escalation, transparent status.
+                  </p>
+                </div>
+              </div>
+
+              <div class="vitalis-arch-strip">
+                <div class="vitalis-spec-box">
+                  <strong>Protocols &amp; TLS</strong>
+                  <span>HTTP/2, HTTP/3, multi-step API, TCP, ICMP, DNS, OCSP, HSTS, CAA, RDAP and DNSSEC.</span>
+                </div>
+                <div class="vitalis-spec-box">
+                  <strong>Monitoring as code</strong>
+                  <span>OpenAPI REST, signed webhooks, CLI, Terraform provider and MCP server.</span>
+                </div>
+                <div class="vitalis-spec-box">
+                  <strong>Deliberate scope</strong>
+                  <span>Focused on external reachability and incidents; never bloated into an APM or log store.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 Architectural Standards: Why Bien Systems Hold Up -->
+    <section id="architecture" class="discipline-section" aria-labelledby="discipline-heading">
+      <div class="wrap">
+        <div class="chapter-rule">
+          <span class="mono">03 · Architectural Standards</span>
+          <span class="mono">Technology that supports human judgement</span>
+        </div>
+
+        <div class="grid-12">
+          <div class="cap-intro-left reveal">
+            <h2 id="discipline-heading" class="editorial-h2">
+              Four architectural rules we hold across <em>every Bien product.</em>
+            </h2>
+          </div>
+
+          <div class="cap-intro-right reveal" style="--delay: 60ms;">
+            <p class="lede">
+              Good architecture is defined as much by what we refuse to ship as by what we build. These decisions govern our codebase in New Delhi.
+            </p>
+          </div>
+        </div>
+
+        <div class="discipline-table reveal">
+          <div class="discipline-row">
+            <span class="mono">01 · Isolation</span>
+            <p class="discipline-claim">Separate databases, isolated tenants.</p>
+            <p class="discipline-detail">
+              Every product owns its dedicated <span class="spec-token">PostgreSQL</span> database and every customer workspace is strictly isolated, with non-sequential business identifiers on all public routes.
+            </p>
+          </div>
+
+          <div class="discipline-row">
+            <span class="mono">02 · Concurrency</span>
+            <p class="discipline-claim">Non-blocking from edge to storage.</p>
+            <p class="discipline-detail">
+              Services run on <span class="spec-token">Spring Boot</span> with <span class="spec-token">WebFlux</span> and <span class="spec-token">Redis</span> so real-time voice sessions and concurrent global network checks stay predictable under load.
+            </p>
+          </div>
+
+          <div class="discipline-row">
+            <span class="mono">03 · Identity</span>
+            <p class="discipline-claim">Cryptographic verification &amp; clear roles.</p>
+            <p class="discipline-detail">
+              Enterprise SSO via <span class="spec-token">OIDC</span> and <span class="spec-token">SAML</span>, <span class="spec-token">ES256</span> token verification against published keys, and explicit workspace roles across both platforms.
+            </p>
+          </div>
+
+          <div class="discipline-row">
+            <span class="mono">04 · Restraint</span>
+            <p class="discipline-claim">Sharp boundaries, open interfaces.</p>
+            <p class="discipline-detail">
+              Each product solves its domain thoroughly and integrates cleanly with your existing stack through <span class="spec-token">OpenAPI</span>, <span class="spec-token">Terraform</span>, signed webhooks and <span class="spec-token">MCP</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Company & Contact -->
+    <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <div class="chapter-rule">
+          <span class="mono">04 · Bien Technologies · New Delhi</span>
+          <span class="mono">Building for what comes next</span>
+        </div>
+
+        <div class="contact-panel reveal">
+          <div class="contact-main">
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <h2 id="contact-heading" class="editorial-h2">
+                Send us a <em>message to start.</em>
+              </h2>
+              <p style="color: var(--ink-2); max-width: 48ch;">
+                This website replaces our earlier IT services site at bientechnologies.com as the home of our product and engineering practice in New Delhi. Reach out to walk through Bien Vitalis or speak directly with our team.
+              </p>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center;">
+              <!-- THE ONE SOLID PRIMARY BUTTON ON THE PAGE -->
+              <a class="btn btn-primary" href="/contact/?product=vitalis">
+                <span>See Bien Vitalis in action</span>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+
+              <a class="btn btn-secondary" href="mailto:sales@bientechnologies.com?subject=Bien%20Technologies%20enquiry">
+                <span>Email sales@bientechnologies.com</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-meta">
+            <div class="meta-row">
+              <span class="mono">Email</span>
+              <a class="link-editorial" href="mailto:sales@bientechnologies.com">sales@bientechnologies.com</a>
+            </div>
+            <div class="meta-row">
+              <span class="mono">Telephone</span>
+              <a class="link-editorial" href="tel:+919615681568">+91-9615681568</a>
+            </div>
+            <div class="meta-row">
+              <span class="mono">Headquarters</span>
+              <span style="font-weight: 500;">New Delhi, India</span>
+            </div>
+            <div class="meta-row">
+              <span class="mono">Company &amp; enquiries</span>
+              <span style="display: inline-flex; gap: 14px;">
+                <a class="link-subtle" href="/company/">Company</a>
+                <a class="link-subtle" href="/contact/">Contact</a>
+              </span>
+            </div>
+            <p style="font-size: 0.825rem; color: var(--ink-3); margin-top: 16px;">
+              Until our web enquiry backend is live, demo requests open your email client addressed to sales@bientechnologies.com rather than a fake form.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="footer-dark">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img
+            class="footer-logo"
+            src="brand_assets/01_BIEN_Technologies/00_Vector_Master/SVG/BIEN_Technologies_Logo_No_tagline_dark.svg"
+            width="152"
+            height="80"
+            loading="lazy"
+            alt="Bien Technologies">
+          <p style="max-width: 32ch; font-size: 0.925rem; color: #c4d5ea;">
+            Practical AI, thoughtfully built. Software product design and systems architecture in New Delhi, India.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-title">Systems we built</h2>
+          <ul class="footer-links">
+            <li>
+              <a
+                href="https://bienelevate.com/?utm_source=bientechnologies.com&amp;utm_medium=referral&amp;utm_content=footer"
+                rel="noopener"
+                aria-label="bienelevate.com, Explore BienElevate on bienelevate.com">
+                <span>bienelevate.com</span>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </li>
+            <li><a href="/vitalis/">Bien Vitalis</a></li>
+            <li><a href="/platform/">Platform architecture</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-title">Bien Technologies</h2>
+          <ul class="footer-links">
+            <li><a href="/company/">Company</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-title">New Delhi</h2>
+          <ul class="footer-links">
+            <li><a href="mailto:sales@bientechnologies.com">sales@bientechnologies.com</a></li>
+            <li><a href="tel:+919615681568">+91-9615681568</a></li>
+            <li><span>New Delhi, India</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© Bien Technologies. All rights reserved.</span>
+        <span>Target standard: WCAG 2.1 AA · British English</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* 1. Interactive System Architecture Blueprint Filter */
+      var schematic = document.getElementById('arch-schematic');
+      var bpButtons = document.querySelectorAll('[data-bp-filter]');
+      if (schematic && bpButtons.length) {
+        for (var b = 0; b < bpButtons.length; b++) {
+          bpButtons[b].addEventListener('click', function () {
+            var mode = this.getAttribute('data-bp-filter') || 'all';
+            schematic.setAttribute('data-focus', mode);
+            for (var n = 0; n < bpButtons.length; n++) {
+              bpButtons[n].setAttribute('aria-pressed', String(bpButtons[n] === this));
+            }
+          });
+        }
+      }
+
+      /* 2. Keyboard-accessible mobile navigation (Enter/Space + Escape) */
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('primary-nav');
+
+      function closeMenu(returnFocus) {
+        if (!toggle || !nav) return;
+        toggle.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('is-open');
+        if (returnFocus) toggle.focus();
+      }
+
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!expanded));
+          nav.classList.toggle('is-open', !expanded);
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            closeMenu(true);
+          }
+        });
+
+        nav.addEventListener('click', function (e) {
+          if (e.target.closest('a') && toggle.getAttribute('aria-expanded') === 'true') {
+            closeMenu(false);
+          }
+        });
+      }
+
+      /* 3. Calm scroll reveal & single count-up for illustrative score */
+      var items = document.querySelectorAll('.reveal');
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        for (var i = 0; i < items.length; i++) {
+          items[i].classList.add('is-visible');
+        }
+      } else {
+        var io = new IntersectionObserver(function (entries, observer) {
+          for (var j = 0; j < entries.length; j++) {
+            if (entries[j].isIntersecting) {
+              entries[j].target.classList.add('is-visible');
+              observer.unobserve(entries[j].target);
+            }
+          }
+        }, { threshold: 0.12, rootMargin: '0px 0px -28px 0px' });
+
+        for (var k = 0; k < items.length; k++) {
+          io.observe(items[k]);
+        }
+      }
+
+      var scoreEl = document.querySelector('[data-score]');
+      if (scoreEl && !reducedMotion && 'IntersectionObserver' in window) {
+        var scoreIo = new IntersectionObserver(function (entries, observer) {
+          if (!entries[0].isIntersecting) return;
+          observer.unobserve(scoreEl);
+          var target = parseInt(scoreEl.getAttribute('data-score'), 10) || 84;
+          var t0 = performance.now();
+          var dur = 620;
+          function step(now) {
+            var p = Math.min((now - t0) / dur, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            scoreEl.innerHTML = Math.round(target * eased) + ' <small>/ 100</small>';
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }, { threshold: 0.5 });
+        scoreIo.observe(scoreEl);
+      }
+    })();
+  </script>
+</body>
+</html>
