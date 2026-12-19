@@ -23,7 +23,7 @@ export function ReadinessGapBand() {
             Most software ticks a box. <span className="warm-accent">Bien builds readiness.</span>
           </h2>
           <p className="section-lede">
-            Training portals count clicks and generic AI tools promise shortcuts. Watch each conventional approach turn into the way Bien Technologies builds.
+            Training finishes. Readiness does not—until skills are visible and conversations are rehearsed.
           </p>
         </div>
 

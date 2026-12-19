@@ -47,45 +47,42 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     shortName: 'BFSI & Banking',
     name: 'Banking & Financial Services (BFSI)',
     navSub: 'Loan pitches, collections & clear disclosures',
-    seoTitle: 'BFSI & Banking Workforce Readiness: Bien Skilluna & BienElevate',
+    seoTitle: 'BFSI & Banking: Skilluna & Elevate',
     seoDescription:
-      'Prepare bank branches, NBFCs, lending and wealth teams with verified product capability in Bien Skilluna and out-loud AI voice rehearsal in BienElevate.',
+      'Branch and lending teams: verified capability in Skilluna and customer conversation practice in Elevate.',
     eyebrow: 'Industry solution · BFSI & Banking',
     headline: 'Clear conversations and verified',
     headlineAccent: 'product mastery across every branch.',
-    lede: 'In banking, lending and wealth management, one hesitant answer or unclear charge disclosure costs trust immediately. Pair Bien Skilluna for structured product mastery with BienElevate so relationship teams rehearse high-stakes calls out loud before speaking to customers.',
+    lede: 'One unclear disclosure costs trust. Skilluna builds product mastery; Elevate rehearses lending, collections, and branch conversations before go-live.',
     accent: 'cobalt',
     stakesTitle: 'Why slide decks fail on the branch floor',
     stakesCopy:
-      'Financial products change frequently, while customers bring real hesitation around rates, eligibility and repayment pressure. Reading a policy PDF never builds steady tone during a tough collections call or a sensitive loan negotiation.',
+      'Rates and policies shift often; customers bring real pressure. Slide decks rarely prepare teams for collections or loan negotiations.',
     useCases: [
       {
         title: 'Loan and card conversations',
         role: 'Relationship managers & branch teams',
         products: 'both',
         summary:
-          'Build crisp product knowledge in Bien Skilluna, then rehearse customer objections around interest, tenure and processing charges with Lumora.',
+          'Build product knowledge in Skilluna, then rehearse fee and tenure objections in Elevate.',
       },
       {
         title: 'Respectful collections calls',
         role: 'Collections & recovery specialists',
         products: 'elevate',
-        summary:
-          'Practise calm, firm and empathetic repayment conversations under stress so agents stay composed and transparent with borrowers.',
+        summary: 'Calm, firm collections practice under stress—empathy and transparency.',
       },
       {
         title: 'Clear fee and term disclosures',
         role: 'Branch advisors & telesales',
         products: 'both',
-        summary:
-          'Assess policy understanding with verifiable certificates and rehearse explaining prepayment terms plainly without rushing through fine print.',
+        summary: 'Certificates in Skilluna; plain-language prepayment terms in Elevate.',
       },
       {
         title: 'New-joiner branch ramp-up',
         role: 'L&D leads & regional managers',
         products: 'skilluna',
-        summary:
-          'Map each new hire against role skill goals, assign guided learning journeys and track readiness across branches from clear manager views.',
+        summary: 'Role plans, guided journeys, and branch readiness in manager views.',
       },
     ],
     skillunaImpact: [
@@ -94,9 +91,9 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
       'Issue verifiable completion certificates before teams handle complex products',
     ],
     elevateImpact: [
-      'Rehearse loan pitches, wealth discovery and collections calls out loud with Lumora',
-      'Turn internal bank guides and standard operating scripts into realistic practice sessions',
-      'Receive immediate phrasing feedback on clarity, tone and accurate disclosure',
+      'Rehearse lending, wealth, and collections dialogs in text, voice, or video',
+      'Shape practice from internal guides and operating scripts',
+      'Structured feedback on clarity, tone, and disclosure',
     ],
     livePreview: {
       scenarioLabel: 'Home loan fee pushback',
@@ -113,16 +110,12 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     },
     faqs: [
       {
-        q: 'How do Bien Skilluna and BienElevate work together for banks and NBFCs?',
-        a: 'Bien Skilluna builds and verifies product knowledge, policy clarity and role progression across branches, while BienElevate lets advisors and collections teams rehearse actual customer conversations out loud before going live.',
+        q: 'How do Skilluna and Elevate work together for banks?',
+        a: 'Skilluna verifies product and policy knowledge. Elevate rehearses customer conversations with structured feedback before teams go live.',
       },
       {
-        q: 'Can financial institutions bring their own internal product guides and policies?',
-        a: 'Yes. Organisations can structure their own courses and role frameworks in Bien Skilluna and adapt real internal playbooks and policy guidelines into realistic spoken practice sessions on BienElevate.',
-      },
-      {
-        q: 'Do regional managers get visibility without micromanaging every call?',
-        a: 'Yes. Bien Skilluna provides clear manager views of skill-gap progress and verified certificates, while individuals build spoken fluency privately before stepping into live client reviews.',
+        q: 'Can we use our own product guides?',
+        a: 'Yes in Skilluna for courses and roles. For Elevate scenarios, confirm with our team how your playbooks map to practice.',
       },
     ],
   },
@@ -131,45 +124,42 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     shortName: 'Insurance',
     name: 'Insurance',
     navSub: 'Delicate claims, disclosures & renewals',
-    seoTitle: 'Insurance Team Training & AI Roleplay: Bien Skilluna & BienElevate',
+    seoTitle: 'Insurance Training & Roleplay: Skilluna & Elevate',
     seoDescription:
-      'Equip life, health, motor and general insurance teams with verifiable policy training in Bien Skilluna and realistic claims and disclosure rehearsal in BienElevate.',
+      'Life, health, motor, and general insurance: policy mastery in Skilluna and claims or disclosure practice in Elevate.',
     eyebrow: 'Industry solution · Insurance',
     headline: 'Empathy at claims time. Clarity',
     headlineAccent: 'before a policy is signed.',
-    lede: 'Across life, health, motor and general insurance, reputation is won or lost in delicate moments: explaining exclusions honestly, guiding anxious families through claims and handling renewal doubts without pressure.',
+    lede: 'Claims, disclosures, and renewals need empathy and accuracy. Skilluna builds policy mastery; Elevate rehearses the calls that protect trust.',
     accent: 'amber',
     stakesTitle: 'Every misstated exclusion becomes a future dispute',
     stakesCopy:
-      'Advisors and claims desks juggle intricate policy wording alongside emotional customers. Teams need both structured mastery of policy mechanics and safe spoken rehearsal for difficult calls.',
+      'Complex wording meets emotional customers. Teams need verified policy knowledge and safe practice for hard conversations.',
     useCases: [
       {
         title: 'Delicate and disputed claims calls',
         role: 'Claims handlers & customer care',
         products: 'elevate',
-        summary:
-          'Practise explaining claim documentation, waiting periods and partial approvals calmly while acknowledging customer stress.',
+        summary: 'Claims documentation, waiting periods, and partial approvals—with empathy.',
       },
       {
         title: 'Honest policy disclosures',
         role: 'Agents, bancassurance & telesales',
         products: 'both',
         summary:
-          'Verify policy knowledge in Bien Skilluna and practise stating waiting periods, riders and exclusions in plain language with Lumora.',
+          'Verify policy knowledge in Skilluna; practise riders and exclusions in plain language in Elevate.',
       },
       {
         title: 'Renewal and objection conversations',
         role: 'Retention & renewal specialists',
         products: 'both',
-        summary:
-          'Compare advisor readiness against renewal role skills and rehearse answering premium-change questions with grounded value framing.',
+        summary: 'Renewal skill gaps in Skilluna; premium-change answers in Elevate.',
       },
       {
         title: 'Distributor & advisor certification',
         role: 'Agency & partner L&D teams',
         products: 'skilluna',
-        summary:
-          'Deliver structured journeys for new advisors and issue certificates backed by a public verification page for transparent proof of completion.',
+        summary: 'Advisor journeys and publicly verifiable completion certificates.',
       },
     ],
     skillunaImpact: [
@@ -178,9 +168,9 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
       'Back completed distributor training with publicly verifiable certificates',
     ],
     elevateImpact: [
-      'Rehearse sensitive claims conversations with an AI partner that responds with natural emotion',
-      'Practise clear, unhurried explanation of waiting periods, deductions and riders',
-      'Give advisors immediate notes on empathy, accuracy and phrasing alternatives',
+      'Claims practice with realistic emotional pushback',
+      'Plain-language waiting periods, deductions, and riders',
+      'Feedback on empathy, accuracy, and phrasing',
     ],
     livePreview: {
       scenarioLabel: 'Health claim partial-approval call',
@@ -197,16 +187,12 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     },
     faqs: [
       {
-        q: 'Which insurance lines fit Bien Skilluna and BienElevate?',
-        a: 'Teams across life, health, motor and general insurance use both products for advisor onboarding, transparent policy disclosures, renewal handling and delicate claims care.',
+        q: 'Which insurance lines fit Bien?',
+        a: 'Life, health, motor, and general—onboarding, disclosures, renewals, and claims practice.',
       },
       {
-        q: 'How does Bien Skilluna help distributed agent networks?',
-        a: 'Skilluna combines recommended courses, instructor-led sessions, peer community and verifiable certificates in one accessible experience so distributed advisors stay aligned with current products.',
-      },
-      {
-        q: 'Does AI replace human claims judgement?',
-        a: 'No. AI helps teams practise communication and spot learning gaps. Human advisors, underwriters and claims specialists remain in full control of every real customer decision.',
+        q: 'Does AI replace claims judgement?',
+        a: 'No. Practice and learning support humans; specialists decide every real claim.',
       },
     ],
   },
@@ -215,45 +201,42 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     shortName: 'Automobile',
     name: 'Automobile & Dealerships',
     navSub: 'Showroom walk-ins & service estimates',
-    seoTitle: 'Automobile Dealership Training & Roleplay: Bien Skilluna & BienElevate',
+    seoTitle: 'Dealership Training & Roleplay: Skilluna & Elevate',
     seoDescription:
-      'Prepare dealership sales consultants and after-sales service advisors with product mastery in Bien Skilluna and realistic walk-in and estimate rehearsal in BienElevate.',
+      'Showroom and service advisors: model knowledge in Skilluna and walk-in or estimate conversations in Elevate.',
     eyebrow: 'Industry solution · Automobile',
     headline: 'Turn every showroom walk-in and',
     headlineAccent: 'service bay into lasting loyalty.',
-    lede: 'Modern buyers walk into dealerships having already researched trims, EV range and competitor pricing online. Bien Skilluna keeps showroom and workshop teams sharp on every model launch, while BienElevate prepares them to handle trade-in negotiations and service estimates calmly out loud.',
+    lede: 'Buyers arrive informed. Skilluna keeps teams current on models and service; Elevate rehearses trade-ins and estimate conversations.',
     accent: 'amber',
     stakesTitle: 'Great vehicles still lose deals in five awkward minutes',
     stakesCopy:
-      'New model launches, EV transitions and rising workshop expectations leave little margin for guesswork. Dealership groups need fast model readiness across locations alongside real spoken practice for pricing and repair conversations.',
+      'Launches and EV shifts leave little margin for guesswork. Networks need fast readiness plus practice for price and repair talks.',
     useCases: [
       {
         title: 'Showroom walk-ins and variant framing',
         role: 'Dealership sales consultants',
         products: 'both',
         summary:
-          'Master new trims, safety features and EV comparisons in Bien Skilluna, then rehearse buyer questions and feature value framing with Lumora.',
+          'Master trims and EV comparisons in Skilluna; rehearse buyer questions in Elevate.',
       },
       {
         title: 'Trade-in and discount negotiations',
         role: 'Sales executives & showroom leads',
         products: 'elevate',
-        summary:
-          'Practise holding value calmly when a buyer compares competitor discounts or challenges a used-car valuation.',
+        summary: 'Hold value when buyers cite rival discounts or trade-in gaps.',
       },
       {
         title: 'Service-desk repair estimates',
         role: 'After-sales service advisors',
         products: 'both',
-        summary:
-          'Explain preventive maintenance, genuine parts and labour estimates clearly so vehicle owners trust the workshop recommendation.',
+        summary: 'Service estimates and parts value—clear enough to earn workshop trust.',
       },
       {
         title: 'Multi-dealership launch certification',
         role: 'OEM & dealer group training leads',
         products: 'skilluna',
-        summary:
-          'Track launch readiness across every showroom, spot knowledge gaps by dealership and certify sales and service roles quickly.',
+        summary: 'Launch readiness and certification across showrooms and workshops.',
       },
     ],
     skillunaImpact: [
@@ -262,7 +245,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
       'Help advisors plan career progression from executive to team lead and workshop head',
     ],
     elevateImpact: [
-      'Rehearse tough showroom objections, finance queries and trade-in pushback out loud',
+      'Rehearse showroom objections, finance questions, and trade-in pushback in text, voice, or video',
       'Practise defending service-desk repair estimates clearly without sounding scripted',
       'Deliver concise debriefs in seconds between customer visits on the showroom floor',
     ],
@@ -281,16 +264,12 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     },
     faqs: [
       {
-        q: 'Can OEMs and multi-city dealer groups roll this out across branches?',
-        a: 'Yes. Bien Skilluna connects courses, assessments, career paths and manager views across locations, while BienElevate lets sales and service staff rehearse realistic customer scenarios tailored to your vehicles.',
+        q: 'Can dealer groups roll out across branches?',
+        a: 'Yes—Skilluna for learning and manager views; Elevate for showroom and service conversations.',
       },
       {
-        q: 'How does this help after-sales service advisors?',
-        a: 'Service advisors often face price resistance when presenting repair estimates. Rehearsing those conversations out loud helps them explain safety, warranty and parts clearly rather than rushing or discounting.',
-      },
-      {
-        q: 'Is it practical for busy dealership staff with limited desk time?',
-        a: 'Yes. Focused learning modules in Skilluna and short spoken rehearsals with instant coaching in BienElevate fit naturally around showroom traffic.',
+        q: 'Does it fit busy floor staff?',
+        a: 'Short Skilluna modules and focused Elevate sessions fit between customer visits.',
       },
     ],
   },
@@ -299,45 +278,42 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     shortName: 'Education & Universities',
     name: 'Education & Universities',
     navSub: 'Admissions, parent talks & campus placements',
-    seoTitle: 'Education & University Readiness: Bien Skilluna & BienElevate',
+    seoTitle: 'Education & Universities: Skilluna & Elevate',
     seoDescription:
-      'Support schools, coaching institutes, edtech teams and universities with structured skill pathways in Bien Skilluna and spoken interview, admissions and parent-talk practice in BienElevate.',
+      'Schools and universities: skill pathways in Skilluna and placement, admissions, or parent conversations in Elevate.',
     eyebrow: 'Industry solution · Education & Universities',
     headline: 'Prepare students for careers and',
     headlineAccent: 'staff for every family conversation.',
-    lede: 'From schools and coaching institutes to universities and placement cells, institutions serve two vital journeys: equipping counsellors and educators for empathetic parent conversations, and preparing students to speak with clarity in vivas and campus interviews.',
+    lede: 'Counsellors need parent conversations; students need interview clarity. Skilluna tracks skills; Elevate rehearses vivas and panels privately.',
     accent: 'cobalt',
     stakesTitle: 'Academic marks alone rarely win the interview room',
     stakesCopy:
-      'Capable students often freeze during their first live technical or HR interview, while admissions and teaching staff navigate deeply personal parent expectations every week. Safe, repeatable practice transforms confidence on both sides.',
+      'Strong grades do not guarantee interview poise. Staff and students need safe, repeatable conversation practice.',
     useCases: [
       {
         title: 'Campus placement interview practice',
         role: 'Final-year students & placement cells',
         products: 'both',
         summary:
-          'Map industry skill gaps in Bien Skilluna and let students rehearse real HR, case and role interviews out loud with instant phrasing feedback.',
+          'Map skill gaps in Skilluna; students rehearse HR, case, and role interviews in Elevate with phrasing feedback.',
       },
       {
         title: 'Academic viva and presentation prep',
         role: 'University cohorts & faculty',
         products: 'elevate',
-        summary:
-          'Give learners a private space to defend projects, answer follow-up questions and refine spoken clarity before panel assessments.',
+        summary: 'Private viva prep—defend projects and sharpen follow-up answers.',
       },
       {
         title: 'Admissions counselling conversations',
         role: 'School, edtech & university counsellors',
         products: 'both',
-        summary:
-          'Align counsellors on programme outcomes in Skilluna and rehearse guiding prospective students and parents honestly through choices and fees.',
+        summary: 'Programme alignment in Skilluna; honest admissions and fee talks in Elevate.',
       },
       {
         title: 'Sensitive parent-teacher meetings',
         role: 'Educators & academic coordinators',
         products: 'elevate',
-        summary:
-          'Practise sharing constructive academic or behavioural feedback with care, structure and calm collaboration.',
+        summary: 'Constructive parent-teacher feedback—structured and collaborative.',
       },
     ],
     skillunaImpact: [
@@ -346,9 +322,9 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
       'Issue verifiable skill certificates graduates can share alongside applications',
     ],
     elevateImpact: [
-      'Let students rehearse placement interviews and vivas privately until answers feel natural',
-      'Prepare admissions counsellors for parent questions around outcomes, curriculum and fees',
-      'Help educators rehearse delicate parent-teacher discussions with constructive phrasing',
+      'Private placement and viva rehearsal',
+      'Admissions counsellors rehearse parent questions on fees and outcomes',
+      'Educators practise delicate parent-teacher conversations',
     ],
     livePreview: {
       scenarioLabel: 'Campus placement panel follow-up',
@@ -365,16 +341,12 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     },
     faqs: [
       {
-        q: 'Can universities use Bien for both student placement readiness and staff training?',
-        a: 'Yes. Placement cells pair Bien Skilluna career tracks and verifiable certificates with BienElevate spoken interview practice, while admissions and faculty teams rehearse parent and prospective-student conversations.',
+        q: 'Can universities use Bien for students and staff?',
+        a: 'Yes—placement paths and certificates in Skilluna; interviews and parent talks in Elevate.',
       },
       {
-        q: 'Can students share proof of completed skills with recruiters?',
-        a: 'Yes. Certificates completed in Bien Skilluna include a public verification page so recruiters and institutions can confirm completion directly.',
-      },
-      {
-        q: 'Is BienElevate helpful for shy or first-generation interviewees?',
-        a: 'Yes. Because learners practise privately out loud with Lumora and receive gentle, concrete phrasing notes, they build poise before facing a real interview panel.',
+        q: 'Can graduates share verified skills?',
+        a: 'Skilluna certificates include a public verification page for recruiters.',
       },
     ],
   },
@@ -383,45 +355,42 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     shortName: 'Aviation',
     name: 'Aviation & Airport Operations',
     navSub: 'Gate delays, rebooking & de-escalation',
-    seoTitle: 'Aviation Frontline Training & Roleplay: Bien Skilluna & BienElevate',
+    seoTitle: 'Aviation Frontline: Skilluna & Elevate',
     seoDescription:
-      'Prepare airline, airport and ground-handling teams with verifiable procedure mastery in Bien Skilluna and calm, realistic de-escalation rehearsal in BienElevate.',
+      'Airport and airline teams: verified procedures in Skilluna and de-escalation practice in Elevate.',
     eyebrow: 'Industry solution · Aviation',
     headline: 'Calm composure at the gate when',
     headlineAccent: 'every minute is under pressure.',
-    lede: 'Airlines, airport teams and ground handlers operate where schedule disruptions, missed connections and anxious travellers collide in full public view. Bien Skilluna keeps procedures and service standards verified across shifts, while BienElevate lets staff rehearse high-stress passenger moments out loud.',
+    lede: 'Delays and missed connections happen in public. Skilluna verifies procedures; Elevate rehearses calm passenger updates and de-escalation.',
     accent: 'emerald',
     stakesTitle: 'When a flight delays, tone matters as much as policy',
     stakesCopy:
-      'Frontline airport teams must apply exact rebooking and care rules while defusing tense queues in seconds. Annual classroom refreshers fade quickly without practical spoken rehearsal.',
+      'Teams must apply rebooking rules while defusing queues in seconds. Classroom refreshers fade without practice.',
     useCases: [
       {
         title: 'Gate delays and missed connections',
         role: 'Gate agents & airport customer care',
         products: 'both',
         summary:
-          'Verify rebooking and passenger-rights procedures in Skilluna, then rehearse delivering clear updates to frustrated travellers with Lumora.',
+          'Verify procedures in Skilluna; rehearse clear updates to frustrated travellers in Elevate.',
       },
       {
         title: 'High-stress passenger de-escalation',
         role: 'Ground handling & cabin teams',
         products: 'elevate',
-        summary:
-          'Practise lowering tension respectfully during baggage issues, seating disputes or weather holds without escalating conflict.',
+        summary: 'De-escalate baggage, seating, and weather disputes without inflaming conflict.',
       },
       {
         title: 'Consistent SOP & service certification',
         role: 'Aviation training & quality leads',
         products: 'skilluna',
-        summary:
-          'Track station-by-station capability across shifts with structured assessments, manager views and verifiable certificates.',
+        summary: 'SOP assessments, manager views, and certificates by station and shift.',
       },
       {
         title: 'Frontline supervisor coaching',
         role: 'Duty managers & station leads',
         products: 'both',
-        summary:
-          'Prepare new shift leads for escalated passenger hand-offs and concise post-shift team debriefs.',
+        summary: 'Supervisors rehearse escalated hand-offs and post-shift debriefs.',
       },
     ],
     skillunaImpact: [
@@ -430,7 +399,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
       'Maintain verifiable completion records backed by structured assessments',
     ],
     elevateImpact: [
-      'Rehearse tense gate-delay, baggage and rebooking interactions safely out loud',
+      'Rehearse gate delays, baggage issues, and rebooking in text, voice, or video',
       'Coach steady pacing, clear next steps and empathetic phrasing under pressure',
       'Adapt real airline service guidelines into repeatable pre-shift practice scenarios',
     ],
@@ -449,16 +418,12 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     },
     faqs: [
       {
-        q: 'How does voice rehearsal help airport and airline teams?',
-        a: 'Frontline aviation staff deal with time-pressured spoken interactions where calmness and clear next steps prevent escalation. Practising those scenarios out loud builds muscle memory before peak travel disruption.',
+        q: 'How does conversation practice help airport teams?',
+        a: 'Elevate builds calm phrasing and clear next steps before peak disruption—without live passengers on the line.',
       },
       {
-        q: 'Can station managers track training readiness across multiple shifts?',
-        a: 'Yes. Bien Skilluna provides manager views showing role capability, active development plans and verified certificate status across distributed station teams.',
-      },
-      {
-        q: 'Does Bien Technologies also support critical customer-facing portals and booking websites?',
-        a: 'Yes. Engineering and operations teams can pair Bien Vitalis to monitor passenger portals, APIs, domains and security certificates from multiple locations.',
+        q: 'Can managers track readiness across shifts?',
+        a: 'Skilluna manager views show capability, plans, and verified certificates by team.',
       },
     ],
   },
@@ -467,45 +432,42 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     shortName: 'Enterprise Teams',
     name: 'Enterprise Sales, Support & Leadership',
     navSub: 'Sales, support, retail, healthcare & managers',
-    seoTitle: 'Enterprise Sales, Support & Manager Readiness: Bien Skilluna & BienElevate',
+    seoTitle: 'Enterprise Sales, Support & Managers: Skilluna & Elevate',
     seoDescription:
-      'Equip B2B sales, customer support, retail, healthcare, hospitality, telecom and people managers with Bien Skilluna skill pathways and BienElevate AI voice coaching.',
+      'B2B sales, support, retail, healthcare, and managers: Skilluna pathways plus Elevate roleplay in text, voice, or video.',
     eyebrow: 'Industry solution · Enterprise & Cross-Sector',
     headline: 'Ready teams across sales, support,',
     headlineAccent: 'retail, healthcare and leadership.',
-    lede: 'Every growing organisation shares the same turning points: ramping new hires quickly, sharpening sales discovery, resolving customer friction gracefully and helping new managers run honest performance reviews. Bien Skilluna and BienElevate turn those moments into repeatable team strengths.',
+    lede: 'Onboarding, sales, support, and management conversations scale poorly when expertise stays in a few people. Skilluna and Elevate make readiness repeatable.',
     accent: 'cobalt',
     stakesTitle: 'Growth slows whenever capability lives in only a few people',
     stakesCopy:
-      'Whether you run B2B sales, healthcare patient care, hospitality front desks, retail stores, telecom support or IT services, scaling quality depends on turning what your best people know into something every team member can learn, practise and prove.',
+      'Scaling quality means every team member can learn, practise, and prove—not only your top performers.',
     useCases: [
       {
         title: 'Sales discovery and objection handling',
         role: 'Account executives & BDRs',
         products: 'both',
         summary:
-          'Pair product and competitive positioning courses in Skilluna with out-loud buyer pushback rehearsal before real pipeline calls.',
+          'Product courses in Skilluna; buyer pushback practice in Elevate before pipeline calls.',
       },
       {
         title: 'Customer support & service recovery',
         role: 'Support, retail, telecom & hospitality',
         products: 'both',
-        summary:
-          'Build calm complaint resolution and front-desk standards across distributed teams with practical assessments and spoken practice.',
+        summary: 'Support standards in Skilluna; recovery conversations in Elevate.',
       },
       {
         title: 'Healthcare & patient communication',
         role: 'Front-desk & care coordination staff',
         products: 'elevate',
-        summary:
-          'Practise clear, reassuring spoken communication for appointments, billing clarity and sensitive patient follow-ups.',
+        summary: 'Appointments, billing, and sensitive follow-ups—clear and reassuring.',
       },
       {
         title: 'Manager feedback & new-hire onboarding',
         role: 'People managers & HR leaders',
         products: 'both',
-        summary:
-          'Guide new hires through structured onboarding plans and help managers practise performance reviews and tough coaching talks privately first.',
+        summary: 'Onboarding plans in Skilluna; review and coaching practice in Elevate.',
       },
     ],
     skillunaImpact: [
@@ -514,7 +476,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
       'Give employees clear internal career pathways backed by verified capability',
     ],
     elevateImpact: [
-      'Turn internal sales playbooks, support standards and HR guides into spoken practice',
+      'Map sales playbooks, support standards, and HR guides into Elevate scenarios',
       'Help new hires reach conversation confidence in days instead of learning on live buyers',
       'Give managers a private partner to rehearse performance reviews and sensitive discussions',
     ],
@@ -533,16 +495,12 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     },
     faqs: [
       {
-        q: 'Which enterprise functions see the quickest impact?',
-        a: 'Sales teams preparing for pricing and discovery calls, customer support teams handling escalations, new-hire onboarding cohorts and first-time managers running performance reviews typically see immediate value.',
+        q: 'Which functions see impact first?',
+        a: 'Sales discovery, support escalations, onboarding cohorts, and manager feedback conversations.',
       },
       {
-        q: 'Does this work for sectors such as retail, healthcare, hospitality, telecom and IT services?',
-        a: 'Yes. Both Bien Skilluna and BienElevate adapt cleanly to your own internal roles, guides and customer conversations across customer-facing and internal enterprise functions.',
-      },
-      {
-        q: 'How can our leadership team evaluate the suite?',
-        a: 'You can book a direct walkthrough of Bien Skilluna and BienElevate with our team, or try Lumora out loud immediately at no cost on BienElevate.',
+        q: 'How do we evaluate the suite?',
+        a: 'Book a walkthrough with our team, or start free at bienelevate.com.',
       },
     ],
   },
@@ -577,7 +535,7 @@ export const SHOWCASE_REELS: ShowcaseReel[] = [
     category: 'Learning, Skills & Verified Capability',
     headline: 'Watch training turn into visible capability.',
     summary:
-      'Follow how a team moves from scattered courses to clear skill gaps, guided practice, assessed mastery and publicly verifiable proof.',
+      'From courses to skill gaps, assessment, and certificates anyone can verify.',
     accent: 'amber',
     beats: [
       {
@@ -616,44 +574,40 @@ export const SHOWCASE_REELS: ShowcaseReel[] = [
   },
   {
     id: 'elevate',
-    product: 'BienElevate',
-    category: 'AI Voice Practice & Live Roleplay · Lumora',
+    product: 'Bien Elevate',
+    category: 'AI workplace practice',
     headline: 'Watch a tough conversation become calm readiness.',
     summary:
-      'See how individuals and customer-facing teams rehearse real calls out loud with Lumora, get specific phrasing notes in seconds and walk in composed.',
+      'Choose a scenario, practise in text, voice, or video, and get structured coaching before go-live.',
     accent: 'cobalt',
     beats: [
       {
         step: '01',
         label: 'Choose moment',
-        title: 'Pick an industry conversation or bring your own team playbook',
-        caption:
-          'Choose from BFSI, insurance, automobile, education, aviation and enterprise scenarios, or shape practice around your real guidelines.',
-        callout: 'Ready scenarios + custom guides',
+        title: 'Pick a template or custom scenario',
+        caption: 'Industry scenarios or your own prompts—role, stakes, difficulty.',
+        callout: 'Templates + custom prompts',
       },
       {
         step: '02',
-        label: 'Speak out loud',
-        title: 'Talk naturally while Lumora listens and pushes back',
-        caption:
-          'No typing multiple-choice scripts. Speak naturally into a realistic dialogue where the other person questions, pauses and pushes back.',
-        callout: 'Live spoken voice dialogue',
+        label: 'Practise',
+        title: 'Talk naturally while the AI pushes back',
+        caption: 'Real-time dialog that responds to what you say—not a script.',
+        callout: 'Text, voice, or video',
       },
       {
         step: '03',
-        label: 'Hear the debrief',
-        title: 'Get specific phrasing coaching seconds after the call',
-        caption:
-          'See an illustrative score alongside concrete notes on what landed, where tone slipped and sharper phrasing to try next.',
-        callout: 'Specific "Say it better" notes',
+        label: 'Debrief',
+        title: 'Get coaching after the session',
+        caption: 'Scores and concrete phrasing to use on the next attempt.',
+        callout: 'Structured feedback',
       },
       {
         step: '04',
         label: 'Walk in ready',
-        title: 'Rehearse twice privately before the live customer hears you',
-        caption:
-          'Teams step into showroom floors, branch desks, claims calls, gates and interviews sounding clear, natural and prepared.',
-        callout: 'Composed under live pressure',
+        title: 'Repeat until the moment feels familiar',
+        caption: 'Private practice before customers, panels, or teams hear you.',
+        callout: 'Composed under pressure',
       },
     ],
   },
@@ -661,23 +615,19 @@ export const SHOWCASE_REELS: ShowcaseReel[] = [
 
 export const HOME_FAQS = [
   {
-    q: 'How do Bien Skilluna and BienElevate complement each other?',
-    a: 'Bien Skilluna builds structured capability through courses, skill-gap views, development plans, assessments, community and verifiable certificates. BienElevate adds out-loud AI voice rehearsal with Lumora so people practise applying that knowledge in real conversations before stepping in front of customers or panels.',
+    q: 'How do Skilluna and Elevate work together?',
+    a: 'Bien Skilluna builds and verifies knowledge and skills. Bien Elevate lets people practise applying that knowledge in realistic workplace conversations with structured feedback.',
   },
   {
-    q: 'Which industries is Bien Technologies built for?',
-    a: 'Our solutions support Banking and Financial Services (BFSI), Insurance, Automobile dealerships, Education and Universities, Aviation, and cross-industry enterprise teams across sales, customer support, retail, healthcare, hospitality and people management.',
+    q: 'Which industries do you support?',
+    a: 'Banking and financial services, insurance, automotive, education, aviation, and enterprise sales, support, and management teams—with your own courses and playbooks where you provide them.',
   },
   {
-    q: 'Can our organisation use its own internal policies, courses and playbooks?',
-    a: 'Yes. Organisations can structure their own courses, role skills and instructor-led sessions in Bien Skilluna, and turn real internal sales, service or policy guidelines into tailored spoken practice sessions on BienElevate.',
+    q: 'Can we use our own content?',
+    a: 'Organisations can structure courses and roles in Bien Skilluna. For Elevate, confirm with our team how your internal guidelines map to practice scenarios.',
   },
   {
-    q: 'How does Bien Technologies keep AI accountable and people in control?',
-    a: 'Every product is built around human judgement. AI surfaces skill gaps, recommends learning and offers concrete phrasing notes, while learners, managers and leaders make every hiring, promotion, assessment and customer decision inside private customer workspaces.',
-  },
-  {
-    q: 'Where does Bien Vitalis fit alongside Skilluna and BienElevate?',
-    a: 'Bien Vitalis is our dedicated operations and reliability product for teams that need to know quickly when websites, customer portals, domains or security certificates go down. It keeps the digital doors open while Skilluna and BienElevate prepare the people behind them.',
+    q: 'How do you keep AI accountable?',
+    a: 'Private workspaces, explainable feedback, and human sign-off on decisions that affect people. See our Responsible AI principles for detail.',
   },
 ] as const;

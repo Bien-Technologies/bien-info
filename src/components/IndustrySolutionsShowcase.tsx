@@ -42,7 +42,7 @@ export function IndustrySolutionsShowcase() {
             <span className="iris">your industry runs on.</span>
           </h2>
           <p className="section-lede">
-            Watch a real customer moment from each industry: the pushback teams face, the BienElevate phrasing that turns it around and the Bien Skilluna track behind it.
+            Six sectors. Real pushback. Clearer phrasing—with Skilluna behind the knowledge where you need it.
           </p>
         </div>
 
@@ -141,7 +141,7 @@ export function IndustrySolutionsShowcase() {
                       className="inline-link"
                       href={elevateUrl('enterprise', `home-industry-${ind.slug}`)}
                       rel="noopener"
-                      aria-label={`BienElevate for ${ind.shortName} teams, on bienelevate.com`}
+                      aria-label={`Bien Elevate for ${ind.shortName} teams, on bienelevate.com`}
                     >
                       For teams on bienelevate.com
                       <ArrowUpRightIcon size={13} />
@@ -181,7 +181,7 @@ export function IndustrySolutionsShowcase() {
                     </div>
 
                     <div className="industry-coaching-box is-better m-better">
-                      <p className="say-label">✓ Say it better · BienElevate coaching</p>
+                      <p className="say-label">✓ Say it better · Bien Elevate coaching</p>
                       <p className="say-text">&ldquo;{ind.livePreview.betterPhrase}&rdquo;</p>
                     </div>
                   </div>

@@ -208,7 +208,7 @@ export function HeroOrbStage() {
                 aria-label={activeSignal.ariaLabel}
                 style={{ fontSize: '13px', padding: '2px 0' }}
               >
-                Explore BienElevate
+                Explore Bien Elevate
                 <ArrowUpRightIcon size={12} />
               </a>
             ) : (

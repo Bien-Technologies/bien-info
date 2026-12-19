@@ -263,7 +263,7 @@ export function SuiteHighlight() {
                   <div className="sim-bar">
                     <span className="ill-tag">Illustrative debrief moment</span>
                     <span className="mono" style={{ fontSize: '11px', color: 'var(--brand-deep)' }}>
-                      Agent 01 · Lumora
+                      Bien Elevate
                     </span>
                   </div>
                   <div className="elevate-mini">
@@ -272,7 +272,7 @@ export function SuiteHighlight() {
                         <img
                           className="persona-img"
                           src="/art/elevate/priya-card.webp"
-                          alt="Priya Raman, illustrative HR Director voice partner on BienElevate"
+                          alt="Priya Raman, illustrative HR Director roleplay partner on Bien Elevate"
                           width={46}
                           height={46}
                           loading="lazy"
@@ -329,7 +329,7 @@ export function SuiteHighlight() {
                     </div>
                   </div>
                   <p className="scope-note">
-                    BienElevate has its own complete website at bienelevate.com. Try Lumora out loud free with no credit card.
+                    Full product site at bienelevate.com. Start free—no credit card required.
                   </p>
                 </div>
               )}

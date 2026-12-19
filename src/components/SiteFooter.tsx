@@ -20,7 +20,7 @@ export function SiteFooter() {
               />
             </Link>
             <p className="footer-desc">
-              {SITE.tagline} Workforce learning, AI voice rehearsal and dependable operations software, designed and engineered in Delhi-NCR, India.
+              {SITE.tagline} Workforce learning, AI conversation practice, and operations software—engineered in Delhi-NCR, India.
             </p>
             <address className="footer-address">
               {SITE.addressLines.map((line) => (
@@ -39,7 +39,7 @@ export function SiteFooter() {
                 <a
                   href={elevateUrl('home', 'footer')}
                   rel="noopener"
-                  aria-label="bienelevate.com, opens BienElevate"
+                  aria-label="bienelevate.com, opens Bien Elevate"
                 >
                   bienelevate.com
                   <ArrowUpRightIcon size={12} />
@@ -73,6 +73,9 @@ export function SiteFooter() {
             <ul className="footer-links">
               <li>
                 <Link href="/responsible-ai/">Responsible AI</Link>
+              </li>
+              <li>
+                <Link href="/blog/">Blog</Link>
               </li>
               <li>
                 <Link href="/company/">About Bien Technologies</Link>

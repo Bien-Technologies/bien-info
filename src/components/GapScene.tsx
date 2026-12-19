@@ -10,7 +10,7 @@ const DESCRIPTIONS: Record<ReadinessGapCard['id'], string> = {
   capability:
     'Animation: a checklist of watched videos and ticked boxes turns into skill bars rising to a role goal and a verified certificate.',
   rehearsal:
-    'Animation: someone silently reading a script turns into a live voice rehearsal with Lumora, followed by a phrasing tip.',
+    'Animation: someone silently reading a script turns into live conversation practice, followed by a phrasing tip.',
   trust:
     'Animation: a black box giving an unexplained score turns into a suggestion with its reasons shown, which a person approves inside a private workspace.',
 };
@@ -100,7 +100,7 @@ function RehearsalAfter() {
       <circle className="s-halo" cx="278" cy="104" r="24" />
       <circle cx="278" cy="104" r="18" fill="#3b93f7" />
       <path d="M278 94l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff" />
-      <text className="s-text small" x="278" y="138" textAnchor="middle">Lumora</text>
+      <text className="s-text small" x="278" y="138" textAnchor="middle">Elevate</text>
 
       {wave.map((h, i) => (
         <rect

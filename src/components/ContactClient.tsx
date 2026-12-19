@@ -27,7 +27,7 @@ export function ContactClient() {
   const subject = industry
     ? `${industry.shortName} suite walkthrough`
     : isSuite
-      ? 'Bien Skilluna and BienElevate walkthrough'
+      ? 'Bien Skilluna and Bien Elevate walkthrough'
       : isSkilluna
         ? 'Bien Skilluna walkthrough'
         : isVitalis
@@ -37,7 +37,7 @@ export function ContactClient() {
   const contextHeading = industry
     ? `Book a ${industry.shortName} walkthrough`
     : isSuite
-      ? 'Book a Bien Skilluna & BienElevate walkthrough'
+      ? 'Book a Bien Skilluna & Bien Elevate walkthrough'
       : isSkilluna
         ? 'Request a Bien Skilluna walkthrough'
         : isVitalis
@@ -45,14 +45,14 @@ export function ContactClient() {
           : 'Talk directly with the team';
 
   const contextCopy = industry
-    ? `Tell us about your ${industry.shortName} teams, courses or customer conversations. We will prepare a focused session showing Bien Skilluna and BienElevate on real scenarios from your sector.`
+    ? `Tell us about your ${industry.shortName} teams and frontline conversations—we will prepare a focused Skilluna and Elevate session.`
     : isSuite
-      ? 'Share your learning goals, roles or high-stakes team conversations. We reply directly and arrange a focused live walkthrough of Bien Skilluna and BienElevate.'
+      ? 'Share your roles and learning goals. We reply directly and arrange a Skilluna and Elevate walkthrough.'
       : isSkilluna
-        ? 'Send us an email about your learning programmes, skill mapping or certificate verification goals. We will arrange a focused walkthrough.'
+        ? 'Email your learning, skill-mapping, or certificate goals—we will arrange a walkthrough.'
         : isVitalis
-          ? 'Send us an email with the websites, portals or certificates you want to monitor. We reply directly without routing you through a ticketing queue.'
-          : 'Write or call the people designing and building Bien Technologies. No contact form that pretends to submit into a black box.';
+          ? 'Email what you need monitored—sites, portals, or certificates. Direct reply, no ticket queue.'
+          : 'Email or call the team directly. No contact form black box.';
 
   const mailtoPrimary = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
 
@@ -84,9 +84,7 @@ export function ContactClient() {
             <article className="info-card is-tinted">
               <ProductBrandLogo product="skilluna" variant="light" height={32} />
               <h3>Bien Skilluna walkthrough</h3>
-              <p>
-                See courses, recommendations, skill-gap views, development plans, verifiable certificates, career paths and manager views in action.
-              </p>
+              <p>Courses, skill gaps, plans, certificates, careers, and manager views.</p>
               <div style={{ marginTop: 'auto', paddingTop: '12px' }}>
                 <a
                   className="inline-link arrow-right"
@@ -100,9 +98,9 @@ export function ContactClient() {
 
             <article className="info-card is-tinted">
               <ProductBrandLogo product="elevate" variant="light" height={32} />
-              <h3>BienElevate voice roleplay</h3>
+              <h3>Bien Elevate practice</h3>
               <p>
-                Book an enterprise voice roleplay demo or try speaking out loud with Lumora free immediately on BienElevate.
+                Book an Elevate walkthrough or start free practice at bienelevate.com.
               </p>
               <div style={{ marginTop: 'auto', paddingTop: '12px', display: 'flex', flexWrap: 'wrap', gap: '10px 18px' }}>
                 <a
@@ -118,9 +116,9 @@ export function ContactClient() {
                   className="inline-link"
                   href={elevateUrl('try', 'contact-elevate-try')}
                   rel="noopener"
-                  aria-label="Try it free, on vocixa.com"
+                  aria-label="Start free, on bienelevate.com"
                 >
-                  Try it free
+                  Start free
                   <ArrowUpRightIcon size={13} />
                 </a>
               </div>
@@ -129,9 +127,7 @@ export function ContactClient() {
             <article className="info-card">
               <ProductBrandLogo product="vitalis" variant="light" height={32} />
               <h3>Bien Vitalis operations demo</h3>
-              <p>
-                Walk through multi-location uptime checks, SSL and domain tracking, on-call rotations, status pages and SLO reporting.
-              </p>
+              <p>Multi-region uptime, certificates, on-call, status pages, and SLOs.</p>
               <div style={{ marginTop: 'auto', paddingTop: '12px' }}>
                 <a
                   className="inline-link arrow-right"
@@ -163,7 +159,7 @@ export function ContactClient() {
               </span>
               <h3>Industry playbooks &amp; IT reviews</h3>
               <p>
-                Explore sector playbooks across BFSI, insurance, automobile, education, aviation and enterprise teams, or review our Responsible AI and technical platform documentation.
+                Six industry guides, plus Responsible AI and platform specifications.
               </p>
               <div style={{ marginTop: 'auto', paddingTop: '12px', display: 'flex', flexWrap: 'wrap', gap: '12px 18px' }}>
                 <Link className="inline-link arrow-right" href="/solutions/">

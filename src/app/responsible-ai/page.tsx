@@ -9,14 +9,14 @@ import { ArrowRightIcon } from '@/components/Icons';
 
 const ROW_PRODUCT_ID: Record<string, ProductId> = {
   'Bien Skilluna': 'skilluna',
-  BienElevate: 'elevate',
+  'Bien Elevate': 'elevate',
   'Bien Vitalis': 'vitalis',
 };
 
 export const metadata: Metadata = {
   title: 'Responsible AI and engineering trust',
   description:
-    'How Bien Technologies builds Responsible AI across Bien Skilluna, BienElevate and Bien Vitalis: human judgement in front, isolated workspaces, verifiable outputs and honest scope.',
+    'Responsible AI across Skilluna, Elevate, and Vitalis: people in control, private workspaces, explainable feedback, honest scope.',
   alternates: { canonical: 'https://bientechnologies.com/responsible-ai/' },
 };
 
@@ -31,7 +31,7 @@ export default function ResponsibleAIPage() {
               AI at the core, <span className="iris">people in control.</span>
             </h1>
             <p className="sub-hero-lede">
-              Technology that supports human judgement requires architectural discipline, not slogans. Here are the concrete principles and technical safeguards that govern every Bien Technologies product.
+              Principles and safeguards built into our products—not slogans on a slide.
             </p>
             <div className="hero-actions">
               <MagneticButton href="/contact/" label="Request an architecture review" />
@@ -61,7 +61,7 @@ export default function ResponsibleAIPage() {
               How we keep AI <span className="iris">accountable and clear.</span>
             </h2>
             <p className="section-lede">
-              Every principle below maps directly to engineering choices in our codebase, identity layer and interface standards.
+              Each principle maps to engineering, identity, and interface choices.
             </p>
           </div>
 
@@ -122,7 +122,7 @@ export default function ResponsibleAIPage() {
                 Review our <span className="iris">architecture directly.</span>
               </h2>
               <p className="contact-card-copy">
-                We do not display unverified compliance badges. If your security, legal or engineering team wants a walkthrough of tenant isolation, identity flows or data boundaries, write to us directly.
+                No unverified compliance badges. Security or legal teams can request a walkthrough of tenancy, identity, and data boundaries.
               </p>
               <div style={{ marginTop: '16px' }}>
                 <Link className="inline-link arrow-right" href="/platform/">

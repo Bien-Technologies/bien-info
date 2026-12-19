@@ -19,9 +19,9 @@ import { ProductBrandLogo } from '@/components/ProductBrandLogo';
 import { ArrowRightIcon, ArrowUpRightIcon, PlayCircleIcon } from '@/components/Icons';
 
 export const metadata: Metadata = {
-  title: 'Bien Technologies: Workforce Learning, AI Voice Roleplay & Practical AI',
+  title: 'Bien Technologies | Workforce learning & AI conversation practice',
   description:
-    'Bien Technologies builds Bien Skilluna for verified skills and learning and BienElevate for out-loud AI voice roleplay across BFSI, insurance, automobile, education, aviation and enterprise teams.',
+    'Bien Skilluna for skills and certificates. Bien Elevate for AI workplace roleplay and coaching. Bien Vitalis for uptime monitoring. Built in India for global teams.',
   alternates: { canonical: 'https://bientechnologies.com/' },
 };
 
@@ -54,7 +54,7 @@ export default function HomePage() {
 
         <div className="container-x hero-grid">
           <div>
-            <span className="line-eyebrow">Workforce learning, voice readiness &amp; practical AI</span>
+            <span className="line-eyebrow">Workforce learning · conversation practice · practical AI</span>
 
             <h1 id="hero-heading" className="display hero-title">
               <span className="word-mask">
@@ -76,7 +76,7 @@ export default function HomePage() {
             </h1>
 
             <p className="hero-lede">
-              Most training stops at slides and tick-boxes. Bien Technologies pairs Bien Skilluna for structured learning and verified skills with BienElevate for out-loud AI voice rehearsal, so teams walk into customer calls, branches, showrooms and interviews genuinely ready.
+              Skilluna builds verifiable capability. Bien Elevate practises the conversations that follow—in text, voice, or video—before the stakes are real.
             </p>
 
             <div className="hero-actions">
@@ -95,12 +95,12 @@ export default function HomePage() {
               </span>
               <span>
                 <i aria-hidden="true" />
-                AI at the core, people in control
+                People stay in control of every decision
               </span>
             </div>
 
             <a className="hero-scroll-hook" href="#showcase-cinema">
-              <span>Watch Bien Skilluna and BienElevate in action</span>
+              <span>Watch Bien Skilluna and Bien Elevate in action</span>
               <span className="cue-arrow" aria-hidden="true">
                 &darr;
               </span>
@@ -124,13 +124,13 @@ export default function HomePage() {
       <section id="products" className="section section-white" aria-labelledby="products-heading">
         <div className="container-x">
           <div className="section-head-center" data-reveal>
-            <span className="center-eyebrow">Flagship product suite</span>
+            <span className="center-eyebrow">Product suite</span>
             <h2 id="products-heading" className="display section-title">
-              Two flagship products for{' '}
+              Two products for{' '}
               <span className="iris">human readiness.</span>
             </h2>
             <p className="section-lede">
-              Use Bien Skilluna and BienElevate independently or together: build measurable role capability in Skilluna, then practise applying it in realistic spoken conversations with Lumora.
+              Skilluna for learning and proof. Elevate for workplace practice and coaching—together or standalone.
             </p>
           </div>
 
@@ -141,13 +141,13 @@ export default function HomePage() {
                 <ProductBrandLogo product="skilluna" variant="light" height={40} />
                 <span className="status-badge is-gold">
                   <i aria-hidden="true" />
-                  Flagship · Learning &amp; Skills
+                  Learning &amp; skills
                 </span>
               </div>
 
               <h3 className="display product-tagline">Turn learning into capability.</h3>
               <p className="product-desc">
-                Courses, smart recommendations, skill-gap views, development plans, assessments, verifiable certificates, career paths, community and manager views in one coherent home.
+                Courses, skill gaps, development plans, assessments, verifiable certificates, and manager views—in one place.
               </p>
 
               <div className="product-well">
@@ -158,19 +158,19 @@ export default function HomePage() {
                 <li>
                   <span className="beat-num">01</span>
                   <span>
-                    <strong>Close skill gaps visibly:</strong> compare where teams stand today against target role goals.
+                    <strong>See gaps vs role goals</strong>
                   </span>
                 </li>
                 <li>
                   <span className="beat-num">02</span>
                   <span>
-                    <strong>Grow together:</strong> combine recommended courses, instructor-led sessions and peer community.
+                    <strong>Learn with courses and community</strong>
                   </span>
                 </li>
                 <li>
                   <span className="beat-num">03</span>
                   <span>
-                    <strong>Prove learning landed:</strong> back completed journeys with certificates anyone can verify online.
+                    <strong>Prove completion with public verification</strong>
                   </span>
                 </li>
               </ul>
@@ -193,13 +193,13 @@ export default function HomePage() {
                 <ProductBrandLogo product="elevate" variant="light" height={40} />
                 <span className="status-badge">
                   <i aria-hidden="true" />
-                  Flagship · AI Voice Roleplay
+                  AI workplace practice
                 </span>
               </div>
 
-              <h3 className="display product-tagline">Talk it through. Walk in ready.</h3>
+              <h3 className="display product-tagline">Practise the conversation. Walk in ready.</h3>
               <p className="product-desc">
-                An AI roleplay coach you speak to out loud. Lumora (Agent 01) plays the buyer, customer, parent or interviewer, pushes back naturally and returns specific phrasing coaching in seconds.
+                AI roleplay with structured feedback on clarity, tone, and phrasing—before customers, candidates, or teams hear you.
               </p>
 
               <div className="product-well">
@@ -209,7 +209,7 @@ export default function HomePage() {
                       <img
                         className="persona-img"
                         src="/art/elevate/priya-card.webp"
-                        alt="Priya Raman, illustrative HR Director voice partner on BienElevate"
+                        alt="Priya Raman, illustrative HR Director roleplay partner on Bien Elevate"
                         width={42}
                         height={42}
                         loading="lazy"
@@ -271,19 +271,19 @@ export default function HomePage() {
                 <li>
                   <span className="beat-num">01</span>
                   <span>
-                    <strong>Choose the real moment:</strong> practise loans, claims, showroom talks, interviews or custom team scenarios.
+                    <strong>Choose the moment</strong>
                   </span>
                 </li>
                 <li>
                   <span className="beat-num">02</span>
                   <span>
-                    <strong>Speak naturally out loud:</strong> handle realistic pushback privately before customers hear you.
+                    <strong>Practise in text, voice, or video</strong>
                   </span>
                 </li>
                 <li>
                   <span className="beat-num">03</span>
                   <span>
-                    <strong>Sharpen in seconds:</strong> receive clear coaching notes on tone, clarity and sharper phrasing.
+                    <strong>Get coaching you can act on</strong>
                   </span>
                 </li>
               </ul>
@@ -293,27 +293,18 @@ export default function HomePage() {
                   className="inline-link"
                   href={elevateUrl('home', 'home-elevate')}
                   rel="noopener"
-                  aria-label="Explore BienElevate, on bienelevate.com"
+                  aria-label="Explore Bien Elevate, on bienelevate.com"
                 >
-                  Explore BienElevate
+                  Explore Bien Elevate
                   <ArrowUpRightIcon size={13} />
                 </a>
                 <a
                   className="inline-link"
                   href={elevateUrl('try', 'home-elevate-try')}
                   rel="noopener"
-                  aria-label="Try it free, on vocixa.com"
+                  aria-label="Start free, on bienelevate.com"
                 >
-                  Try it free
-                  <ArrowUpRightIcon size={13} />
-                </a>
-                <a
-                  className="inline-link"
-                  href={elevateUrl('enterprise', 'home-elevate-enterprise')}
-                  rel="noopener"
-                  aria-label="For organisations, on bienelevate.com"
-                >
-                  For organisations
+                  Start free
                   <ArrowUpRightIcon size={13} />
                 </a>
               </div>
@@ -331,9 +322,9 @@ export default function HomePage() {
             </div>
 
             <div className="vitalis-sec-copy">
-              <h3 className="display">Downtime happens. Know before your customers do.</h3>
+              <h3 className="display">Know when systems fail—before customers do.</h3>
               <p>
-                Built for engineering and operations teams: keep websites, customer portals, domains and security certificates watched from multiple locations, with calm alerting, on-call schedules and public status pages.
+                Multi-region uptime, certificates, on-call, and status pages for operations teams.
               </p>
             </div>
 
@@ -370,7 +361,7 @@ export default function HomePage() {
               <span className="iris">you book a call.</span>
             </h2>
             <p className="section-lede" style={{ textAlign: 'left' }}>
-              Evaluating Bien Skilluna, BienElevate or Bien Vitalis for your organisation? Here is what leadership and L&amp;D teams ask us first.
+              Common questions from L&amp;D and leadership before a walkthrough.
             </p>
             <div style={{ marginTop: '24px', display: 'flex', flexWrap: 'wrap', gap: '12px 20px', alignItems: 'center' }}>
               <Link className="inline-link arrow-right" href="/solutions/">
@@ -397,17 +388,17 @@ export default function HomePage() {
             <div>
               <span className="line-eyebrow">Talk directly to the team</span>
               <h2 id="contact-heading" className="display contact-card-title">
-                Ready to see Bien on <span className="iris">your real scenarios?</span>
+                See Bien on <span className="iris">your scenarios</span>
               </h2>
               <p className="contact-card-copy">
-                Write or call the people designing and building Bien Technologies. We will walk you through Bien Skilluna, BienElevate or your industry use cases directly without a sales maze.
+                Email or call us for Skilluna, Elevate, or sector walkthroughs.
               </p>
               <p className="contact-office-line">
                 <strong>Office:</strong> {SITE.addressFull}
               </p>
             </div>
 
-            <CopyEmailAction subject="Bien Skilluna and BienElevate walkthrough" />
+            <CopyEmailAction subject="Bien Skilluna and Bien Elevate walkthrough" />
           </div>
         </div>
       </section>

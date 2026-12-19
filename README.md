@@ -58,10 +58,14 @@ nginx-redirects.conf   The same redirects for Nginx
 | `/contact/` | Contact |
 | `/privacy/` | Privacy policy (draft) |
 | `/accessibility/` | Accessibility statement (draft) |
+| `/blog/` | Insights & Ideas blog |
+| `/blog/<slug>/` | Blog article (Sanity CMS) |
 
 ## Editing content
 
 Most text lives in `src/data/site.ts` and `src/data/solutions.ts`, so you can update copy without touching components. A new entry in `solutions.ts` gets its own page automatically. If it appears in the home page industry tour, also add an icon for it in `src/components/IndustryMomentScene.tsx`.
+
+**Blog** content is managed in Sanity Studio — see [`docs/BLOG_CMS.md`](docs/BLOG_CMS.md). Starter draft outlines: [`docs/BLOG_STARTER_DRAFTS.md`](docs/BLOG_STARTER_DRAFTS.md).
 
 ## Animations
 

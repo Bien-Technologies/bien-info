@@ -29,12 +29,12 @@ export default function PrivacyPage() {
         <div className="container-x prose-stack">
           <h2>What this website collects</h2>
           <p>
-            This informational website for Bien Technologies does not run advertising trackers and does not use hidden lead-capture forms. When you choose to email {SITE.email} or call {SITE.phoneDisplay}, your message is handled directly by our team to respond to your enquiry.
+            This site does not use advertising trackers or hidden lead-capture forms. Email and phone enquiries go directly to our team.
           </p>
 
           <h2>Product workspaces</h2>
           <p>
-            Customer workspaces in Bien Skilluna, BienElevate and Bien Vitalis are tenant-isolated with separate PostgreSQL databases per product and explicit role permissions. Product-specific privacy notices and data-processing agreements apply when an organisation creates a workspace.
+            Skilluna, Elevate, and Vitalis workspaces are tenant-isolated with separate databases per product and role-based access. Product privacy notices and DPAs apply when you create a workspace.
           </p>
 
           <h2>Contact for privacy questions</h2>

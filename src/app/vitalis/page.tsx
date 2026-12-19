@@ -11,7 +11,7 @@ import { ArrowRightIcon } from '@/components/Icons';
 export const metadata: Metadata = {
   title: 'Bien Vitalis: Intelligent monitoring and uptime reliability',
   description:
-    'Website, portal, SSL/TLS, domain and uptime monitoring from multiple locations, with alerting, on-call, incidents, maintenance, status pages and SLOs in one place.',
+    'Multi-region uptime, certificates, on-call, incidents, status pages, and SLOs—one monitoring workspace.',
   alternates: { canonical: 'https://bientechnologies.com/vitalis/' },
 };
 
@@ -19,17 +19,17 @@ const THREE_STEPS = [
   {
     num: '01',
     title: 'Watch',
-    desc: 'Check websites, portals, multi-step APIs, TCP, DNS, ICMP, SSL/TLS certificates and domain renewals from multiple locations and private probes.',
+    desc: 'HTTP(S), APIs, TCP, DNS, ICMP, SSL/TLS, and domains—from multi-region and private probes.',
   },
   {
     num: '02',
     title: 'Alert',
-    desc: 'Confirm failures by quorum and re-checks, then route grouped alerts through on-call schedules, overrides and escalation policies.',
+    desc: 'Quorum confirmation, then grouped alerts through schedules, overrides, and escalations.',
   },
   {
     num: '03',
     title: 'Communicate',
-    desc: 'Run incident timelines, maintenance windows, change freezes, postmortems, public or private status pages and SLO reports from one workspace.',
+    desc: 'Incidents, maintenance, postmortems, status pages, and SLO reports in one workspace.',
   },
 ] as const;
 
@@ -47,7 +47,7 @@ export default function VitalisPage() {
               Downtime happens. <span className="iris">Know quickly.</span>
             </h1>
             <p className="sub-hero-lede">
-              Website, portal, SSL/TLS, domain and uptime monitoring for teams that need to know first, with alerting, on-call, incidents, maintenance, status pages and SLOs in one place.
+              Know when sites, portals, certificates, or domains fail—before customers do. Alerting, on-call, and status pages in one place.
             </p>
             <div className="hero-actions">
               <MagneticButton href="/contact/?product=vitalis" label="See Bien Vitalis in action" />
@@ -79,7 +79,7 @@ export default function VitalisPage() {
               Watch, alert and <span className="iris">communicate clearly.</span>
             </h2>
             <p className="section-lede">
-              A customer reports an outage before your team sees it. A certificate expires unnoticed. Nobody knows who is on call. Bien Vitalis connects every step from detection to status update.
+              Customers learn about outages first. Certificates expire quietly. Vitalis connects detection to clear communication.
             </p>
           </div>
 
@@ -106,7 +106,7 @@ export default function VitalisPage() {
               Every capability <span className="iris">under one roof.</span>
             </h2>
             <p className="section-lede">
-              Inspect checks, certificates, quorum probes, on-call rotations, incidents, status pages, SLOs and monitoring-as-code automation.
+              Checks, certificates, probes, on-call, incidents, status pages, SLOs, and automation—as explored below.
             </p>
           </div>
 
@@ -126,7 +126,7 @@ export default function VitalisPage() {
                 What Bien Vitalis is not
               </h2>
               <p>
-                Saying plainly what a product leaves out saves engineering teams evaluation time. Bien Vitalis is focused strictly on external reliability and incident coordination:
+                Focused on external reliability and incident coordination—not everything under observability:
               </p>
               <ul className="check-list">
                 {VITALIS_NOT_IN_SCOPE.map((item) => (
@@ -148,7 +148,7 @@ export default function VitalisPage() {
                 OpenAPI, CLI, Terraform and MCP
               </h2>
               <p>
-                Keep monitors, escalation policies and status components versioned alongside your infrastructure. Import existing rotations from Opsgenie and Grafana OnCall, display live operations on TV and web wallboards, and connect AI assistants cleanly through the Bien Vitalis MCP server.
+                OpenAPI, CLI, and Terraform for monitors and escalations. Opsgenie and Grafana OnCall importers. MCP for AI assistants.
               </p>
               <div style={{ marginTop: 'auto', paddingTop: '14px' }}>
                 <Link className="inline-link arrow-right" href="/platform/">
@@ -166,7 +166,7 @@ export default function VitalisPage() {
                 See Bien Vitalis <span className="iris">in action.</span>
               </h2>
               <p className="contact-card-copy">
-                Tell us which websites, portals, APIs or domains matter most to your team and we will arrange a direct walkthrough.
+                Tell us what you need to watch—we will arrange a direct walkthrough.
               </p>
             </div>
             <CopyEmailAction subject="Bien Vitalis demo" />

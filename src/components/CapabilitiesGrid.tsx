@@ -6,7 +6,7 @@ const CAPABILITIES = [
   {
     kicker: '01 · Applied AI & Learning',
     title: 'Skills & Voice Systems',
-    desc: 'Skill-gap mapping, career plans and verifiable certificates in Bien Skilluna alongside out-loud voice rehearsal with Lumora (Agent 01).',
+    desc: 'Skill gaps, career plans, and verifiable certificates in Skilluna—plus conversation practice in Elevate.',
     image: '/art/icon-3d-voice.jpg',
     alt: '3D frosted sapphire and aqua acoustic glass arcs embracing a floating faceted crystal gem',
     tint: 'tint-amber',

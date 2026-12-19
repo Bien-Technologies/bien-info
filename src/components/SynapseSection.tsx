@@ -16,7 +16,7 @@ export function SynapseSection() {
             Intelligence that moves <span className="iris">business forward.</span>
           </h2>
           <p className="section-lede">
-            &ldquo;Bien&rdquo; means good in French. We design calm, accessible interfaces and engineer the learning intelligence, applied voice AI and distributed monitoring systems beneath them so every layer works as one.
+            &ldquo;Bien&rdquo; means good in French. Calm interfaces on top—learning intelligence, conversation AI, and distributed monitoring underneath, built as one platform.
           </p>
         </div>
 
@@ -69,7 +69,7 @@ export function SynapseSection() {
                   <h3 className="point-title">Structured capability &amp; skills</h3>
                 </div>
                 <p className="point-desc">
-                  Bien Skilluna maps skill gaps against role goals, connects recommended courses and backs completed capability with verifiable certificates.
+                  Skill gaps vs role goals, recommended courses, and verifiable certificates in Bien Skilluna.
                 </p>
               </article>
 
@@ -80,10 +80,10 @@ export function SynapseSection() {
               >
                 <div className="point-head">
                   <span className="point-dot" style={{ background: 'var(--aqua)' }} aria-hidden="true" />
-                  <h3 className="point-title">Applied voice AI &amp; agents</h3>
+                  <h3 className="point-title">Conversation AI &amp; agents</h3>
                 </div>
                 <p className="point-desc">
-                  Real-time spoken dialogue with Lumora (Agent 01) on BienElevate, natural pushback, structured coaching debriefs and MCP server support.
+                  Bien Elevate roleplay in text, voice, or video—pushback, pacing, and structured debriefs.
                 </p>
               </article>
             </div>
@@ -114,7 +114,7 @@ export function SynapseSection() {
                   <h3 className="point-title">Multi-region quorum checks</h3>
                 </div>
                 <p className="point-desc">
-                  Bien Vitalis confirms website, portal, TCP, DNS, ICMP, SSL/TLS and domain checks across locations before paging on-call engineers.
+                  Multi-region uptime, certificates, and domain checks in Bien Vitalis—quorum before paging on-call.
                 </p>
               </article>
 
@@ -128,7 +128,7 @@ export function SynapseSection() {
                   <h3 className="point-title">Shared reactive foundation</h3>
                 </div>
                 <p className="point-desc">
-                  Spring Boot and WebFlux, separate PostgreSQL per product, Redis, OIDC/SAML SSO, ES256 signed tokens, OpenAPI and WCAG 2.1 AA design.
+                  Spring Boot/WebFlux, PostgreSQL per product, Redis, OIDC/SAML SSO, OpenAPI, WCAG 2.1 AA.
                 </p>
               </article>
             </div>

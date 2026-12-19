@@ -11,7 +11,7 @@ import { ProductBrandLogo } from '@/components/ProductBrandLogo';
 export const metadata: Metadata = {
   title: 'About Bien Technologies',
   description:
-    'Bien Technologies is a software product company in Delhi-NCR, India, building Bien Skilluna, BienElevate and Bien Vitalis on one shared engineering platform.',
+    'Delhi-NCR product company behind Skilluna, Elevate, and Vitalis on one shared engineering platform.',
   alternates: { canonical: 'https://bientechnologies.com/company/' },
 };
 
@@ -26,7 +26,7 @@ export default function CompanyPage() {
               Useful first. <span className="iris">Impressive second.</span>
             </h1>
             <p className="sub-hero-lede">
-              &ldquo;Bien&rdquo; means good in French. Based in Delhi-NCR, India, we design and build focused software platforms that respect human judgement, stay clear about what they do and share one disciplined engineering core.
+              A Delhi-NCR product company building Skilluna, Elevate, and Vitalis on one engineering core—with human judgement in front.
             </p>
             <div className="hero-actions">
               <MagneticButton href="/contact/" label="Talk to the Bien team" />
@@ -59,7 +59,7 @@ export default function CompanyPage() {
               </span>
               <h3>Three products on one platform</h3>
               <p>
-                We build software across learning capability (Bien Skilluna), out-loud voice rehearsal (BienElevate) and operational reliability (Bien Vitalis). More products are on the way.
+                Skilluna for learning and proof. Elevate for workplace conversation practice. Vitalis for uptime and ops.
               </p>
               <div style={{ marginTop: '12px', display: 'flex', flexWrap: 'wrap', gap: '12px 20px', alignItems: 'center' }}>
                 <Link className="inline-link arrow-right" href="/skilluna/">
@@ -71,10 +71,10 @@ export default function CompanyPage() {
                   className="inline-link"
                   href={elevateUrl('home', 'company')}
                   rel="noopener"
-                  aria-label="Explore BienElevate, on bienelevate.com"
+                  aria-label="Explore Bien Elevate, on bienelevate.com"
                 >
                   <ProductBrandLogo product="elevate" variant="symbol" height={20} decorative />
-                  Explore BienElevate
+                  Explore Bien Elevate
                   <ArrowUpRightIcon size={13} />
                 </a>
                 <Link className="inline-link arrow-right" href="/vitalis/">
@@ -110,7 +110,7 @@ export default function CompanyPage() {
                 Start a direct <span className="iris">conversation.</span>
               </h2>
               <p className="contact-card-copy">
-                Reach our team directly by email or telephone to discuss Bien Skilluna, Bien Vitalis or our shared platform.
+                Email or call about Skilluna, Elevate, Vitalis, or platform architecture.
               </p>
             </div>
             <CopyEmailAction subject="Bien Technologies enquiry" />

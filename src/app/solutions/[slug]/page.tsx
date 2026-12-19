@@ -110,9 +110,9 @@ export default async function IndustryDetailPage({
                 className="btn-pill-outline"
                 href={elevateUrl('enterprise', `solution-${ind.slug}-hero`)}
                 rel="noopener"
-                aria-label={`Explore BienElevate for ${ind.shortName}, on bienelevate.com`}
+                aria-label={`Explore Bien Elevate for ${ind.shortName}, on bienelevate.com`}
               >
-                <span>Explore BienElevate</span>
+                <span>Explore Bien Elevate</span>
                 <ArrowUpRightIcon size={14} />
               </a>
             </div>
@@ -140,10 +140,10 @@ export default async function IndustryDetailPage({
                   <span className="uc-role-pill">{uc.role}</span>
                   <span className={`uc-prod-pill is-${uc.products}`}>
                     {uc.products === 'both'
-                      ? 'Skilluna + BienElevate'
+                      ? 'Skilluna + Bien Elevate'
                       : uc.products === 'skilluna'
                         ? 'Bien Skilluna'
-                        : 'BienElevate'}
+                        : 'Bien Elevate'}
                   </span>
                 </div>
                 <h3>{uc.title}</h3>
@@ -160,7 +160,7 @@ export default async function IndustryDetailPage({
           <div className="section-head-center" data-reveal>
             <span className="center-eyebrow">Connected readiness suite</span>
             <h2 id="ind-pairing-heading" className="display section-title">
-              How Bien Skilluna and BienElevate{' '}
+              How Bien Skilluna and Bien Elevate{' '}
               <span className="iris">work together in {ind.shortName}.</span>
             </h2>
           </div>
@@ -189,7 +189,7 @@ export default async function IndustryDetailPage({
 
             <article className="info-card">
               <ProductBrandLogo product="elevate" variant="light" height={34} />
-              <h3 style={{ marginTop: '6px' }}>Out-loud voice practice with Lumora</h3>
+              <h3 style={{ marginTop: '6px' }}>Workplace conversation practice</h3>
               <ul className="solution-hub-list">
                 {ind.elevateImpact.map((point) => (
                   <li key={point}>
@@ -213,7 +213,7 @@ export default async function IndustryDetailPage({
                   className="inline-link"
                   href={elevateUrl('enterprise', `solution-${ind.slug}-elevate`)}
                   rel="noopener"
-                  aria-label={`BienElevate for ${ind.shortName}, on bienelevate.com`}
+                  aria-label={`Bien Elevate for ${ind.shortName}, on bienelevate.com`}
                 >
                   Explore on bienelevate.com
                   <ArrowUpRightIcon size={13} />
@@ -222,9 +222,9 @@ export default async function IndustryDetailPage({
                   className="inline-link"
                   href={elevateUrl('try', `solution-${ind.slug}-try`)}
                   rel="noopener"
-                  aria-label="Try Lumora free, on vocixa.com"
+                  aria-label="Start free, on bienelevate.com"
                 >
-                  Try Lumora free
+                  Start free
                   <ArrowUpRightIcon size={13} />
                 </a>
               </div>
@@ -242,7 +242,7 @@ export default async function IndustryDetailPage({
               Practical answers for <span className="iris">{ind.shortName} leaders.</span>
             </h2>
             <p className="section-lede" style={{ textAlign: 'left' }}>
-              Want to see your own internal scenarios or training guides inside Bien? Reach our team directly for a live session.
+              Questions about your scenarios or content? Email us for a live walkthrough.
             </p>
           </div>
 
@@ -286,7 +286,7 @@ export default async function IndustryDetailPage({
                 Bring {ind.shortName} readiness <span className="iris">to your team.</span>
               </h2>
               <p className="contact-card-copy">
-                Write or call our Delhi-NCR team directly to see Bien Skilluna and BienElevate configured around your real frontline moments.
+                Email or call for a walkthrough shaped around your {ind.shortName} frontline moments.
               </p>
             </div>
             <CopyEmailAction subject={`${ind.shortName} walkthrough enquiry`} />

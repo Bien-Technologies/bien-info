@@ -3,20 +3,31 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "concurrently -n web,studio -c blue,magenta \"npm:dev:web\" \"npm:studio\"",
+    "blog:index": "tsx scripts/generate-blog-search-index.ts",
+    "build": "npm run blog:index && next build",
     "start": "next start",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "studio": "npm run dev --prefix sanity",
+    "dev:web": "next dev",
+    "predev": "npm run blog:index || echo Blog index update failed, starting with the old one"
   },
   "dependencies": {
+    "@portabletext/react": "^3.2.1",
+    "@portabletext/types": "^2.0.13",
+    "@sanity/client": "^6.28.0",
+    "@sanity/image-url": "^1.1.0",
     "next": "15.5.29",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },
   "devDependencies": {
+    "@next/env": "15.5.29",
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.19.3",
     "typescript": "^5.8.3"
   },
   "overrides": {

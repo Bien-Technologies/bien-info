@@ -31,3 +31,8 @@ desktop.ini
 # Large design source files, kept outside the repo
 brand_assets/
 social_banners/
+
+# Generated files
+sanity/.sanity/
+sanity/dist/
+public/blog-search-index.json

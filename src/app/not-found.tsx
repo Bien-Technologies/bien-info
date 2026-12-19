@@ -34,15 +34,15 @@ export default function NotFound() {
 
           <article className="info-card">
             <ProductBrandLogo product="elevate" variant="light" height={32} />
-            <p>Voice-first AI roleplay coaching with Lumora on its own full website.</p>
+            <p>AI workplace conversation practice on its own full website.</p>
             <a
               className="inline-link"
               href={elevateUrl('home', 'not-found')}
               rel="noopener"
-              aria-label="Explore BienElevate, on bienelevate.com"
+              aria-label="Explore Bien Elevate, on bienelevate.com"
               style={{ marginTop: 'auto' }}
             >
-              Explore BienElevate
+              Explore Bien Elevate
               <ArrowUpRightIcon size={13} />
             </a>
           </article>

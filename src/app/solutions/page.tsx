@@ -9,9 +9,9 @@ import { CopyEmailAction } from '@/components/CopyEmailAction';
 import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon } from '@/components/Icons';
 
 export const metadata: Metadata = {
-  title: 'Industry Solutions & Use Cases: Workforce Learning & AI Voice Roleplay',
+  title: 'Industry Solutions: Skilluna & Elevate',
   description:
-    'Explore how Bien Skilluna and BienElevate prepare frontline teams across BFSI, insurance, automobile dealerships, education, universities, aviation and enterprise sales and support.',
+    'Six sector guides—BFSI, insurance, automobile, education, aviation, and enterprise—pairing Skilluna learning with Elevate conversation practice.',
   alternates: { canonical: 'https://bientechnologies.com/solutions/' },
 };
 
@@ -41,19 +41,19 @@ const SOLUTIONS_JSON_LD = {
 const FUNCTIONAL_GOALS = [
   {
     title: 'Sales & revenue teams',
-    desc: 'Close product knowledge gaps in Skilluna, then practise discovery, value framing and pricing pushback out loud before pipeline calls.',
+    desc: 'Product knowledge in Skilluna. Discovery and objections in Elevate before pipeline calls.',
   },
   {
     title: 'Customer care, claims & collections',
-    desc: 'Build steady empathy and policy clarity so agents resolve difficult calls respectfully without escalating tension.',
+    desc: 'Policy clarity and calm, empathetic practice for difficult calls.',
   },
   {
     title: 'Faster new-hire onboarding',
-    desc: 'Replace passive slide decks with guided role plans, verified assessments and private voice rehearsal before day one on the floor.',
+    desc: 'Role plans, assessments, and private conversation practice before day one.',
   },
   {
     title: 'Managers & campus readiness',
-    desc: 'Help people managers rehearse performance reviews and help university cohorts practise placement interviews and vivas privately.',
+    desc: 'Performance reviews and interview prep in a private practice space.',
   },
 ] as const;
 
@@ -79,7 +79,7 @@ export default function SolutionsHubPage() {
               Ready teams for the moments <span className="iris">your sector depends on.</span>
             </h1>
             <p className="sub-hero-lede">
-              Every industry carries its own frontline pressure: transparent banking disclosures, empathetic insurance claims, dealership service estimates, campus placements and delayed airport gates. Explore how Bien Skilluna and BienElevate work together across six sectors.
+              Skilluna builds capability. Elevate rehearses the conversations—across six frontline sectors.
             </p>
             <div className="hero-actions">
               <MagneticButton href="/contact/?product=suite" label="Book an industry walkthrough" />
@@ -87,9 +87,9 @@ export default function SolutionsHubPage() {
                 className="btn-pill-outline"
                 href={elevateUrl('enterprise', 'solutions-hub-elevate')}
                 rel="noopener"
-                aria-label="BienElevate for organisations, on bienelevate.com"
+                aria-label="Bien Elevate for organisations, on bienelevate.com"
               >
-                <span>BienElevate for teams</span>
+                <span>Bien Elevate for teams</span>
                 <ArrowUpRightIcon size={14} />
               </a>
             </div>
@@ -108,9 +108,9 @@ export default function SolutionsHubPage() {
             </div>
             <div className="hub-pair-card is-elevate">
               <ProductBrandLogo product="elevate" variant="light" height={34} eager />
-              <p className="hub-pair-title">Rehearse real conversations out loud</p>
+              <p className="hub-pair-title">Rehearse real workplace conversations</p>
               <p className="hub-pair-copy">
-                Voice-first AI roleplay with Lumora tuned to industry situations and your own internal playbooks.
+                AI workplace roleplay—text, voice, or video—with coaching after each session.
               </p>
             </div>
           </div>
@@ -126,7 +126,7 @@ export default function SolutionsHubPage() {
               Six sectors. <span className="iris">Concrete everyday use cases.</span>
             </h2>
             <p className="section-lede">
-              Open any industry playbook to inspect real customer conversations, matching Skilluna learning paths and tailored voice coaching moments.
+              Open a sector guide for use cases, Skilluna paths, and Elevate practice moments.
             </p>
           </div>
 
@@ -192,7 +192,7 @@ export default function SolutionsHubPage() {
                 See Bien shaped around <span className="iris">your real team.</span>
               </h2>
               <p className="contact-card-copy">
-                Share the roles, courses or customer conversations that matter most to your organisation. We will prepare a focused walkthrough for your leadership team.
+                Tell us your roles and frontline moments—we will prepare a focused walkthrough.
               </p>
             </div>
             <CopyEmailAction subject="Bien industry solutions walkthrough" />

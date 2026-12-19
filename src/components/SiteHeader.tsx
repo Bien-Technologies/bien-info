@@ -139,7 +139,7 @@ export function SiteHeader() {
                       <div>
                         <p className="mega-title">Bien Skilluna</p>
                         <p className="mega-sub">
-                          Courses, skill-gap views, development plans, peer community, career paths and verifiable certificates.
+                          Courses, skill gaps, development plans, careers, and verifiable certificates.
                         </p>
                       </div>
                       <span className="mega-tag is-amber">Flagship</span>
@@ -149,7 +149,7 @@ export function SiteHeader() {
                       className="mega-item is-featured is-cobalt"
                       href={elevateNavHref}
                       rel="noopener"
-                      aria-label="Explore BienElevate, on bienelevate.com"
+                      aria-label="Explore Bien Elevate, on bienelevate.com"
                       onClick={() => setOpenMega(null)}
                     >
                       <span className="mega-icon-well" aria-hidden="true">
@@ -157,18 +157,18 @@ export function SiteHeader() {
                       </span>
                       <div>
                         <p className="mega-title">
-                          BienElevate
+                          Bien Elevate
                           <ArrowUpRightIcon size={13} />
                         </p>
                         <p className="mega-sub">
-                          Voice-first AI roleplay with Lumora for sales, service, claims, admissions and interviews.
+                          Workplace roleplay—text, voice, or video—for sales, service, claims, and interviews.
                         </p>
                       </div>
                       <span className="mega-tag is-cobalt">Flagship</span>
                     </a>
 
                     <div className="mega-footnote">
-                      <span>Better together:</span> build verified skills in Skilluna and practise real conversations out loud in BienElevate.
+                      <span>Better together:</span> verified skills in Skilluna, conversation practice in Elevate.
                     </div>
                   </div>
 
@@ -268,7 +268,7 @@ export function SiteHeader() {
                     <div className="mega-side-card">
                       <p className="mega-side-title">See how Bien fits your frontline</p>
                       <p className="mega-sub">
-                        Explore industry playbooks pairing Bien Skilluna learning journeys with BienElevate voice practice.
+                        Sector guides that pair Skilluna learning with Elevate roleplay.
                       </p>
                       <Link
                         className="inline-link arrow-right"
@@ -284,19 +284,19 @@ export function SiteHeader() {
                       <a
                         href={elevateUrl('enterprise', 'nav-solutions-enterprise')}
                         rel="noopener"
-                        aria-label="Enterprise voice roleplay, on bienelevate.com"
+                        aria-label="Elevate for organisations, on bienelevate.com"
                         onClick={() => setOpenMega(null)}
                       >
-                        BienElevate for organisations
+                        Bien Elevate for organisations
                         <ArrowUpRightIcon size={12} />
                       </a>
                       <a
                         href={elevateUrl('try', 'nav-solutions-try')}
                         rel="noopener"
-                        aria-label="Try Lumora free, on vocixa.com"
+                        aria-label="Start free, on bienelevate.com"
                         onClick={() => setOpenMega(null)}
                       >
-                        Try Lumora voice AI free
+                        Start free on Bien Elevate
                         <ArrowUpRightIcon size={12} />
                       </a>
                     </div>
@@ -312,6 +312,14 @@ export function SiteHeader() {
             aria-current={isActive('/responsible-ai/') ? 'page' : undefined}
           >
             Responsible AI
+          </Link>
+
+          <Link
+            className={`nav-link${isActive('/blog/') || isPrefix('/blog/') ? ' is-current' : ''}`}
+            href="/blog/"
+            aria-current={isActive('/blog/') ? 'page' : undefined}
+          >
+            Blog
           </Link>
 
           <Link
@@ -363,10 +371,10 @@ export function SiteHeader() {
             <a
               href={elevateNavHref}
               rel="noopener"
-              aria-label="Explore BienElevate, on bienelevate.com"
+              aria-label="Explore Bien Elevate, on bienelevate.com"
               onClick={() => setMenuOpen(false)}
             >
-              <span>BienElevate</span>
+              <span>Bien Elevate</span>
               <ArrowUpRightIcon size={14} />
             </a>
           </li>
@@ -402,6 +410,11 @@ export function SiteHeader() {
           <li>
             <Link href="/responsible-ai/" onClick={() => setMenuOpen(false)}>
               Responsible AI
+            </Link>
+          </li>
+          <li>
+            <Link href="/blog/" onClick={() => setMenuOpen(false)}>
+              Blog
             </Link>
           </li>
           <li>

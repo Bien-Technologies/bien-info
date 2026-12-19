@@ -31,7 +31,7 @@ export function ProductBrandLogo({
       : product === 'skilluna'
         ? 'Bien Skilluna symbol'
         : product === 'elevate'
-          ? 'BienElevate symbol'
+          ? 'Bien Elevate symbol'
           : 'Bien Vitalis symbol';
     const w = product === 'vitalis' ? Math.round(height * 1.38) : Math.round(height * 1.05);
 
@@ -54,7 +54,7 @@ export function ProductBrandLogo({
     return (
       <img
         src={src}
-        alt="BienElevate"
+        alt="Bien Elevate"
         width={Math.round(height * 2.2)}
         height={height}
         style={{ height: `${height}px`, width: 'auto', objectFit: 'contain' }}

@@ -7,7 +7,7 @@ const STEPS = [
     num: '01',
     tag: 'Map',
     title: 'Start with real roles and frontline moments',
-    desc: 'Focus on the skills, product knowledge and customer conversations that matter most to your teams instead of generic content libraries.',
+    desc: 'Start from the roles, skills, and customer moments that matter—not generic content libraries.',
     flipped: false,
     icon: (
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c2410c" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -20,7 +20,7 @@ const STEPS = [
     num: '02',
     tag: 'Tailor',
     title: 'Bring in your own courses, policies and playbooks',
-    desc: 'Organise structured learning journeys and role profiles in Bien Skilluna while turning internal guidelines into realistic voice practice on BienElevate.',
+    desc: 'Your courses and playbooks in Skilluna; your scenarios for conversation practice in Elevate.',
     flipped: true,
     icon: (
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0a6cd8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -32,7 +32,7 @@ const STEPS = [
     num: '03',
     tag: 'Practise',
     title: 'Let people learn together and rehearse privately',
-    desc: 'Learners combine guided courses, instructor-led clinics and peer community with out-loud voice rehearsal so confidence grows before live calls.',
+    desc: 'Learn together in Skilluna. Rehearse privately in Elevate before live calls.',
     flipped: false,
     icon: (
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0a7d5c" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -44,7 +44,7 @@ const STEPS = [
     num: '04',
     tag: 'Prove',
     title: 'See real readiness across every location and team',
-    desc: 'Verify mastery with assessments and publicly verifiable certificates while managers track progress and support clear career growth.',
+    desc: 'Assessments and verifiable certificates. Managers see progress and career paths.',
     flipped: true,
     icon: (
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0d1b3e" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

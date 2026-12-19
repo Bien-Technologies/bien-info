@@ -1,0 +1,71 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/elevate/:path*",
+      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
+      "statusCode": 301
+    },
+    {
+      "source": "/bienelevate",
+      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
+      "statusCode": 301
+    },
+    {
+      "source": "/bienelevate/",
+      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
+      "statusCode": 301
+    },
+    {
+      "source": "/roleplay",
+      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
+      "statusCode": 301
+    },
+    {
+      "source": "/roleplay/",
+      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
+      "statusCode": 301
+    },
+    {
+      "source": "/try",
+      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect#/signup",
+      "statusCode": 302
+    },
+    {
+      "source": "/try/",
+      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect#/signup",
+      "statusCode": 302
+    },
+    {
+      "source": "/vitals",
+      "destination": "/vitalis/",
+      "statusCode": 301
+    },
+    {
+      "source": "/vitals/",
+      "destination": "/vitalis/",
+      "statusCode": 301
+    },
+    {
+      "source": "/monitoring",
+      "destination": "/vitalis/",
+      "statusCode": 301
+    },
+    {
+      "source": "/monitoring/",
+      "destination": "/vitalis/",
+      "statusCode": 301
+    },
+    {
+      "source": "/demo",
+      "destination": "/contact/",
+      "statusCode": 302
+    },
+    {
+      "source": "/demo/",
+      "destination": "/contact/",
+      "statusCode": 302
+    }
+  ]
+}

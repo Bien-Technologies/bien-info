@@ -9,19 +9,19 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
   title: {
-    default: 'Bien Technologies: Workforce Learning, AI Voice Roleplay & Practical AI',
+    default: 'Bien Technologies | Workforce learning & AI conversation practice',
     template: '%s | Bien Technologies',
   },
   description:
-    'Bien Technologies builds Bien Skilluna for verified workforce skills and BienElevate for out-loud AI voice roleplay across BFSI, insurance, automobile, education, aviation and enterprise teams.',
+    'Bien Skilluna for skills and certificates. Bien Elevate for AI workplace roleplay and coaching. Bien Vitalis for uptime monitoring.',
   openGraph: {
     type: 'website',
     siteName: SITE.name,
     locale: 'en_GB',
     url: `${SITE.domain}/`,
-    title: 'Bien Technologies: Workforce Learning, AI Voice Roleplay & Practical AI',
+    title: 'Bien Technologies | Workforce learning & AI conversation practice',
     description:
-      'Build the skill. Rehearse the moment. Makers of Bien Skilluna, BienElevate and Bien Vitalis.',
+      'Build the skill. Rehearse the moment. Skilluna, Elevate, and Vitalis.',
     images: [
       {
         url: '/og/bien-og-1200x630.png',
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Bien Technologies: Workforce Learning, AI Voice Roleplay & Practical AI',
+    title: 'Bien Technologies | Workforce learning & AI conversation practice',
     description:
-      'Build the skill. Rehearse the moment. Makers of Bien Skilluna, BienElevate and Bien Vitalis.',
+      'Build the skill. Rehearse the moment. Skilluna, Elevate, and Vitalis.',
     images: ['/og/bien-og-1200x630.png'],
   },
   icons: {
@@ -74,17 +74,17 @@ const JSON_LD = {
       operatingSystem: 'Web',
       url: `${SITE.domain}/skilluna/`,
       description:
-        'A learning and capability platform combining courses, recommendations, skill-gap views, development plans, assessments, verifiable certificates, career paths, community and manager views.',
+        'Learning and capability: courses, skill gaps, plans, assessments, verifiable certificates, and manager views.',
       publisher: { '@id': `${SITE.domain}/#organization` },
     },
     {
       '@type': 'SoftwareApplication',
-      name: 'BienElevate',
+      name: 'Bien Elevate',
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
       url: 'https://bienelevate.com/',
       description:
-        'An AI roleplay coach you talk to out loud. Practise the conversations your work depends on with a voice partner that pushes back, then get specific coaching in seconds.',
+        'AI workplace conversation practice with structured coaching—in text, voice, or video.',
       publisher: { '@id': `${SITE.domain}/#organization` },
     },
     {

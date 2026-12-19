@@ -47,11 +47,11 @@ export function ProductShowcaseCinema() {
         <div className="section-head-center" data-reveal>
           <span className="center-eyebrow">Watch it work · Flagship showcase</span>
           <h2 id="cinema-heading" className="display section-title">
-            See how capability and composure{' '}
-            <span className="iris">actually come together.</span>
+            See Skilluna and Elevate{' '}
+            <span className="iris">work</span>
           </h2>
           <p className="section-lede">
-            Watch either flagship product play through a real four-step journey, or click any scene to inspect how teams move from learning into live confidence.
+            Two short walkthroughs: capability in Skilluna, practice and coaching in Elevate.
           </p>
         </div>
 
@@ -319,7 +319,7 @@ export function ProductShowcaseCinema() {
               {reel.id === 'elevate' && (
                 <div className="cinema-scene-card is-elevate">
                   <div className="cinema-loop-strip is-3">
-                    {['Choose moment', 'Speak out loud', 'Get debrief', 'Walk in ready'].map((label, sIdx) => (
+                    {['Choose moment', 'Roleplay live', 'Get debrief', 'Walk in ready'].map((label, sIdx) => (
                       <div
                         key={label}
                         className={`cinema-loop-pill${sIdx <= beatIdx ? ' is-done' : ''}${sIdx === beatIdx ? ' is-current' : ''}`}
@@ -344,7 +344,7 @@ export function ProductShowcaseCinema() {
                       <div className="cinema-course-row is-highlighted">
                         <span className="cinema-badge-sm is-cobalt">Custom team guides</span>
                         <h4>Bring your own internal playbooks and policies</h4>
-                        <p>Turn real product guidelines and customer situations into spoken practice quickly.</p>
+                        <p>Turn product guidelines and customer situations into practice scenarios quickly.</p>
                       </div>
                     </div>
                   )}
@@ -355,7 +355,7 @@ export function ProductShowcaseCinema() {
                         <img
                           className="persona-img"
                           src="/art/elevate/priya-card.webp"
-                          alt="Priya Raman, illustrative HR Director voice partner on BienElevate"
+                          alt="Priya Raman, illustrative HR Director roleplay partner on Bien Elevate"
                           width={46}
                           height={46}
                           loading="lazy"
@@ -363,7 +363,7 @@ export function ProductShowcaseCinema() {
                         />
                         <div>
                           <p className="persona-name">Priya Raman · HR Director</p>
-                          <p className="persona-role">Lumora (Agent 01) · Listening &amp; responding live</p>
+                          <p className="persona-role">Bien Elevate · Listening &amp; responding live</p>
                         </div>
                         <div className="voice-wave" aria-hidden="true">
                           {[14, 24, 34, 20, 38, 28, 18, 32, 22, 16].map((h, idx) => (
@@ -380,11 +380,11 @@ export function ProductShowcaseCinema() {
 
                       <div className="cinema-dialogue-stack">
                         <div className="dialogue-bubble is-lumora">
-                          <span>Lumora pushes back</span>
+                          <span>AI counterpart pushes back</span>
                           <p>&ldquo;Based on the scope, I was expecting closer to fifteen per cent off.&rdquo;</p>
                         </div>
                         <div className="dialogue-bubble is-user">
-                          <span>You speak naturally out loud</span>
+                          <span>You respond in text, voice, or video</span>
                           <p>&ldquo;Let us align on the twelve-month rollout first so I can show where we can adjust pricing fairly.&rdquo;</p>
                         </div>
                       </div>
@@ -513,9 +513,9 @@ export function ProductShowcaseCinema() {
                       className="btn-pill-ink"
                       href={elevateUrl('home', 'home-cinema-elevate')}
                       rel="noopener"
-                      aria-label="Explore BienElevate, on bienelevate.com"
+                      aria-label="Explore Bien Elevate, on bienelevate.com"
                     >
-                      <span>Explore BienElevate</span>
+                      <span>Explore Bien Elevate</span>
                       <span className="btn-circle" aria-hidden="true">
                         <ArrowUpRightIcon size={12} />
                       </span>
@@ -524,9 +524,9 @@ export function ProductShowcaseCinema() {
                       className="inline-link"
                       href={elevateUrl('try', 'home-cinema-try')}
                       rel="noopener"
-                      aria-label="Try Lumora free, on vocixa.com"
+                      aria-label="Start free, on bienelevate.com"
                     >
-                      Try Lumora free
+                      Start free
                       <ArrowUpRightIcon size={13} />
                     </a>
                   </>

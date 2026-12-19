@@ -29,7 +29,7 @@ export default function SkillunaPage() {
               Turn learning into <span className="iris">capability.</span>
             </h1>
             <p className="sub-hero-lede">
-              Courses, assessments and certificates in one learning experience. Connect training directly to skill-gap views, development plans, career paths, community and manager views.
+              One learning experience: courses, skill gaps, plans, certificates, careers, and manager visibility.
             </p>
             <div className="hero-actions">
               <MagneticButton href="/contact/?product=skilluna" label="Request a Skilluna walkthrough" />
@@ -60,7 +60,7 @@ export default function SkillunaPage() {
               Is your training <span className="iris">changing anything?</span>
             </h2>
             <p className="section-lede">
-              Connect learning to skills, roles and development plans through a clear four-stage loop where every step leads naturally to the next.
+              Learn, Practise, Assess, and Certify—one loop from courses to proof.
             </p>
           </div>
 
@@ -87,7 +87,7 @@ export default function SkillunaPage() {
               Know the gap. <span className="iris">Then close it.</span>
             </h2>
             <p className="section-lede">
-              Explore how courses, skill-gap views, verifiable certificates, career paths and community work together on one shared platform.
+              Six modules that connect learning to measurable skill on one platform.
             </p>
           </div>
 
@@ -105,7 +105,7 @@ export default function SkillunaPage() {
                 Ready to see <span className="iris">Bien Skilluna?</span>
               </h2>
               <p className="contact-card-copy">
-                Backed by isolated customer workspaces, separate PostgreSQL storage, OIDC and SAML single sign-on, explicit roles and WCAG 2.1 AA accessibility.
+                Tenant isolation, OIDC/SAML SSO, explicit roles, and WCAG 2.1 AA—on the shared Bien platform.
               </p>
               <div style={{ marginTop: '18px' }}>
                 <Link className="inline-link arrow-right" href="/platform/">

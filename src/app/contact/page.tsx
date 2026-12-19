@@ -5,7 +5,7 @@ import { ContactClient } from '@/components/ContactClient';
 export const metadata: Metadata = {
   title: 'Contact Bien Technologies',
   description:
-    'Contact Bien Technologies in Noida, Delhi-NCR directly by email or phone for Bien Skilluna, Bien Vitalis, Responsible AI architecture reviews or BienElevate hand-off.',
+    'Email or call Bien Technologies in Noida for Skilluna, Elevate, Vitalis, or platform architecture walkthroughs.',
   alternates: { canonical: 'https://bientechnologies.com/contact/' },
 };
 

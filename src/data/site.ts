@@ -21,13 +21,17 @@ export type ElevateDest = 'home' | 'try' | 'enterprise' | 'contact';
 
 const ELEVATE_BASE: Record<ElevateDest, string> = {
   home: 'https://bienelevate.com/',
-  try: 'https://vocixa.com/',
+  try: 'https://bienelevate.com/',
   enterprise: 'https://bienelevate.com/enterprise/',
   contact: 'https://bienelevate.com/contact/',
 };
 
 export function elevateUrl(dest: ElevateDest, slot: string): string {
-  return `${ELEVATE_BASE[dest]}?utm_source=bientechnologies.com&utm_medium=referral&utm_content=${encodeURIComponent(slot)}`;
+  const qs = `utm_source=bientechnologies.com&utm_medium=referral&utm_content=${encodeURIComponent(slot)}`;
+  if (dest === 'try') {
+    return `https://bienelevate.com/?${qs}#/signup`;
+  }
+  return `${ELEVATE_BASE[dest]}?${qs}`;
 }
 
 export interface HeroHookSignal {
@@ -54,14 +58,14 @@ export const HERO_HOOK_SIGNALS: HeroHookSignal[] = [
   },
   {
     id: 'elevate',
-    shortLabel: 'Rehearse out loud',
-    product: 'BienElevate',
+    shortLabel: 'Practise conversations',
+    product: 'Bien Elevate',
     accent: 'cobalt',
     gapLine: 'Teams walk into sales pitches, claims calls and interviews without a real dry run.',
-    readyLine: 'Speak out loud with Lumora, handle realistic pushback and get clear phrasing advice in seconds.',
+    readyLine: 'Practise in text, voice, or video—handle pushback and get clear coaching before go-live.',
     href: elevateUrl('home', 'hero-signal'),
     external: true,
-    ariaLabel: 'Explore BienElevate, on bienelevate.com',
+    ariaLabel: 'Explore Bien Elevate, on bienelevate.com',
   },
 ];
 
@@ -91,12 +95,11 @@ export const READINESS_GAPS: ReadinessGapCard[] = [
     product: 'skilluna',
     productLabel: 'Bien Skilluna',
     accent: 'amber',
-    symptomTitle: 'Most learning tools stop at video views and tick-boxes.',
+    symptomTitle: 'Courses complete; capability stays invisible.',
     symptomCopy:
-      'Teams finish disconnected modules, yet nobody can tell how current skills compare against role goals or what to learn next.',
+      'Modules get checked off, but skills against role goals stay unclear and the next step is vague.',
     closedTitle: 'Turn learning into visible, verifiable capability.',
-    closedCopy:
-      'Bien Skilluna links courses, skill-gap views, development plans, peer community, career paths and certificates anyone can verify publicly.',
+    closedCopy: 'Skill gaps, plans, assessments, and certificates anyone can verify.',
     proofPoint: 'Learn · Practise · Assess · Certify',
     href: '/skilluna/',
     ctaLabel: 'Explore Bien Skilluna',
@@ -104,21 +107,21 @@ export const READINESS_GAPS: ReadinessGapCard[] = [
   {
     id: 'rehearsal',
     num: '02',
-    gapName: 'Reading scripts vs. speaking ready',
+    gapName: 'Scripts vs. conversation-ready',
     product: 'elevate',
-    productLabel: 'BienElevate',
+    productLabel: 'Bien Elevate',
     accent: 'cobalt',
-    symptomTitle: 'Reading a playbook never prepares you for a live pushback.',
+    symptomTitle: 'Scripts do not prepare you for live pushback.',
     symptomCopy:
-      'People rehearse matches and presentations, yet still step into customer escalations, loan negotiations and interviews completely cold.',
-    closedTitle: 'Practise out loud before the real stakes arrive.',
+      'People still step into escalations, negotiations, and interviews without a realistic rehearsal.',
+    closedTitle: 'Practise before the real stakes arrive.',
     closedCopy:
-      'Lumora (Agent 01) plays the customer, buyer or panelist, responds naturally in voice and gives concrete phrasing advice in seconds.',
-    proofPoint: 'Choose · Speak · Debrief',
+      'Roleplay in text, voice, or video—structured feedback before go-live.',
+    proofPoint: 'Choose · Practise · Debrief',
     href: elevateUrl('home', 'home-gap-elevate'),
-    ctaLabel: 'Explore BienElevate',
+    ctaLabel: 'Explore Bien Elevate',
     external: true,
-    ariaLabel: 'Explore BienElevate, on bienelevate.com',
+    ariaLabel: 'Explore Bien Elevate, on bienelevate.com',
   },
   {
     id: 'trust',
@@ -127,12 +130,11 @@ export const READINESS_GAPS: ReadinessGapCard[] = [
     product: 'bien',
     productLabel: 'Bien standard',
     accent: 'emerald',
-    symptomTitle: 'Flashy AI tools promise magic while hiding how decisions happen.',
+    symptomTitle: 'Black-box AI erodes trust.',
     symptomCopy:
-      'Leaders cannot adopt tools that invent claims, score people without explanation or mix private organisational data across workspaces.',
-    closedTitle: 'Practical AI built with people firmly in control.',
-    closedCopy:
-      'Every Bien product explains its feedback plainly, protects private customer workspaces and keeps human leaders and learners in front.',
+      'Unclear scores and mixed workspaces make leaders hesitate to adopt AI with their teams.',
+    closedTitle: 'Practical AI with people firmly in control.',
+    closedCopy: 'Clear feedback, private workspaces, and human sign-off on decisions that matter.',
     proofPoint: 'Private · Explainable · Human-led',
     href: '/responsible-ai/',
     ctaLabel: 'Read Responsible AI',
@@ -173,12 +175,12 @@ export const SUITE_HIGHLIGHT_TABS: HighlightTab[] = [
     accent: 'amber',
     headline: 'Turn learning into capability.',
     summary:
-      'Connect courses, skill-gap views, development plans, assessments, verifiable certificates, career paths and community in one learning experience.',
+      'Courses, skill gaps, development plans, assessments, verifiable certificates, and manager views in one place.',
     bullets: [
-      'Four-stage capability loop: Learn, Practise, Assess and Certify',
-      'Skill-gap views comparing today against target role goals',
-      'Certificates published with a public page to verify them',
-      'Course recommendations, instructor-led sessions and manager views',
+      'Learn, Practise, Assess, and Certify',
+      'Skill gaps vs target role goals',
+      'Public certificate verification',
+      'Recommendations, instructor-led sessions, manager views',
     ],
     primaryCta: {
       label: 'Explore Bien Skilluna',
@@ -192,30 +194,30 @@ export const SUITE_HIGHLIGHT_TABS: HighlightTab[] = [
   {
     id: 'elevate',
     index: '02',
-    product: 'BienElevate',
+    product: 'Bien Elevate',
     goalLabel: 'Rehearse high-stakes talks',
-    pillarLabel: 'Voice AI rehearsal',
+    pillarLabel: 'AI workplace practice',
     accent: 'cobalt',
-    headline: 'Talk it through. Walk in ready.',
+    headline: 'Practise the conversation. Walk in ready.',
     summary:
-      'An AI roleplay coach you talk to out loud. Lumora (Agent 01) plays the other person, pushes back naturally and gives specific coaching in seconds.',
+      'AI roleplay for workplace dialogs—structured feedback on clarity, tone, and what to say next.',
     bullets: [
-      'Choose the conversation, say it out loud and get the debrief',
-      'Voice-first rehearsal for interviews, pitches and workplace talks',
-      'Specific phrasing feedback in seconds for any industry or role',
-      'Free to try with no credit card on its own dedicated site',
+      'Choose · Practise · Debrief',
+      'Text, voice, and video practice',
+      'Structured coaching after each session',
+      'Start free at bienelevate.com',
     ],
     primaryCta: {
-      label: 'Explore BienElevate',
+      label: 'Explore Bien Elevate',
       href: elevateUrl('home', 'home-highlight'),
       external: true,
-      ariaLabel: 'Explore BienElevate, on bienelevate.com',
+      ariaLabel: 'Explore Bien Elevate, on bienelevate.com',
     },
     secondaryCta: {
-      label: 'Try it free',
+      label: 'Start free',
       href: elevateUrl('try', 'home-highlight-try'),
       external: true,
-      ariaLabel: 'Try it free, on vocixa.com',
+      ariaLabel: 'Start free, on bienelevate.com',
     },
   },
   {
@@ -255,10 +257,10 @@ export interface SkillunaModule {
 }
 
 export const SKILLUNA_STEPS = [
-  { num: '01', name: 'Learn', note: 'Structured courses and guided journeys matched to role priorities.' },
-  { num: '02', name: 'Practise', note: 'Applied learning activities and instructor-led sessions with peers.' },
-  { num: '03', name: 'Assess', note: 'Check real understanding and compare today against goal skills.' },
-  { num: '04', name: 'Certify', note: 'Issue certificates backed by a public page to verify completion.' },
+  { num: '01', name: 'Learn', note: 'Courses and journeys matched to role priorities.' },
+  { num: '02', name: 'Practise', note: 'Applied activities and instructor-led sessions.' },
+  { num: '03', name: 'Assess', note: 'Measure understanding against goal skills.' },
+  { num: '04', name: 'Certify', note: 'Certificates with a public verification page.' },
 ] as const;
 
 export const SKILLUNA_MODULES: SkillunaModule[] = [
@@ -267,12 +269,10 @@ export const SKILLUNA_MODULES: SkillunaModule[] = [
     num: '01',
     label: 'Learning journeys',
     headline: 'Turn learning into capability.',
-    summary:
-      'Courses, assessments and certificates brought together in one coherent learning experience rather than scattered portals.',
+    summary: 'Courses, assessments, and certificates in one learning home—not scattered portals.',
     details: [
-      'Guided progression from Learn to Practise, Assess and Certify',
-      'Courses, journeys and community arranged in one place',
-      'Built for organisations treating learning as core strategy',
+      'Learn → Practise → Assess → Certify in one place',
+      'Journeys, courses, and community together',
     ],
   },
   {
@@ -280,65 +280,40 @@ export const SKILLUNA_MODULES: SkillunaModule[] = [
     num: '02',
     label: 'Skill gaps & plans',
     headline: 'Know the gap. Then close it.',
-    summary:
-      'Skill-gap views compare where capability sits today against role goals, feeding development plans that point clearly to the next step.',
-    details: [
-      'Visual Today versus Goal comparison across target skills',
-      'Actionable development plans linked directly to learning paths',
-      'Connects training investment to measurable skills and roles',
-    ],
+    summary: 'Compare today vs role goals, then follow development plans to the next step.',
+    details: ['Today vs goal skill views', 'Plans linked to learning paths'],
   },
   {
     id: 'catalogue',
     num: '03',
     label: 'Course catalogue',
     headline: 'Your next skill starts here.',
-    summary:
-      'A structured course catalogue with recommendations that helps people find the right module without hunting through static lists.',
-    details: [
-      'Organised catalogue with recommended next courses highlighted',
-      'Aligned to role needs and active development plans',
-      'Clear navigation designed for comfortable everyday reading',
-    ],
+    summary: 'A structured catalogue with recommendations aligned to roles and plans.',
+    details: ['Recommended next courses highlighted', 'Aligned to active development plans'],
   },
   {
     id: 'certificate',
     num: '04',
     label: 'Verifiable certificates',
     headline: 'Proof that learning landed.',
-    summary:
-      'Recognise completed assessments and journeys with certificates that carry a public verification page.',
-    details: [
-      'Public verification page confirms authentic completion',
-      'Tied to assessed capability rather than passive attendance',
-      'Unique verification codes that anyone can confirm cleanly',
-    ],
+    summary: 'Certificates tied to assessed completion, with public verification.',
+    details: ['Anyone can verify completion online', 'Based on assessment, not attendance alone'],
   },
   {
     id: 'career',
     num: '05',
     label: 'Career paths',
     headline: 'See where you can go next.',
-    summary:
-      'Let people explore internal roles, compare required skills against their current profile and plan a realistic career path.',
-    details: [
-      'Side-by-side skill comparison from current role to next role',
-      'Transparent stepping stones linking learning to mobility',
-      'Shared view for learners and managers planning growth together',
-    ],
+    summary: 'Explore internal roles and compare skills for the next career step.',
+    details: ['Current vs next-role skill comparison', 'Shared view for learners and managers'],
   },
   {
     id: 'together',
     num: '06',
     label: 'Community & managers',
     headline: 'Nobody grows alone.',
-    summary:
-      'Combine self-paced study with peer community, instructor-led sessions and manager views so progress stays supported across teams.',
-    details: [
-      'Community discussions and shared learning spaces',
-      'Instructor-led sessions scheduled alongside digital courses',
-      'Manager views showing team progress and development alignment',
-    ],
+    summary: 'Community, instructor-led sessions, and manager views on one platform.',
+    details: ['Peer community alongside courses', 'Manager visibility of team progress'],
   },
 ];
 
@@ -359,13 +334,8 @@ export const VITALIS_SCREENS: VitalisScreen[] = [
     label: 'Multi-protocol checks',
     banner: 'One monitor, many checks.',
     kicker: 'HTTP/2 · HTTP/3 · API · TCP · DNS · ICMP',
-    description:
-      'Run HTTP(S) and keyword checks, multi-step API workflows, redirect chain validation, HTTP/2 and HTTP/3, TCP, ICMP, DNS and heartbeat checks from one monitor.',
-    bullets: [
-      'HTTP(S), keyword validation and redirect chain inspection',
-      'Multi-step API checks alongside HTTP/2 and HTTP/3 support',
-      'TCP port, ICMP ping, DNS record and heartbeat monitoring',
-    ],
+    description: 'HTTP(S), APIs, TCP, DNS, ICMP, and heartbeats—from one monitor.',
+    bullets: ['HTTP/2 and HTTP/3, keywords, redirect chains', 'Multi-step API workflows'],
     image: '/art/vitalis/checks.webp',
     alt: 'Bien Vitalis illustration showing one monitor connected to HTTP, Keyword, TCP, DNS, ICMP, SSL and Domain checks',
   },
@@ -374,13 +344,8 @@ export const VITALIS_SCREENS: VitalisScreen[] = [
     label: 'Certificates & domains',
     banner: 'Certificates expire. Plan ahead.',
     kicker: 'TLS · OCSP · HSTS · CAA · RDAP · DNSSEC',
-    description:
-      'Track expiry, certificate chain and hostname validity, weak protocols and ciphers, OCSP, HSTS and security headers, CAA, RDAP domain expiry, DNS drift and DNSSEC.',
-    bullets: [
-      'Expiry alerts, chain integrity, hostname checks and weak cipher flags',
-      'OCSP, HSTS, security headers and CAA record verification',
-      'Domain expiry via RDAP, DNS drift detection and DNSSEC checks',
-    ],
+    description: 'TLS expiry, chain health, weak ciphers, domain expiry, DNS drift, DNSSEC.',
+    bullets: ['OCSP, HSTS, CAA, and security headers', 'RDAP domain expiry alerts'],
     image: '/art/vitalis/certificates.webp',
     alt: 'Bien Vitalis illustration of a certificate shield with padlock and expiry progress ring',
   },
@@ -389,13 +354,8 @@ export const VITALIS_SCREENS: VitalisScreen[] = [
     label: 'Probe network',
     banner: 'Checked from where it matters.',
     kicker: 'QUORUM · PRIVATE PROBES · EGRESS IPS · SSRF',
-    description:
-      'Multi-region probes with quorum and confirmation re-checks ensure one noisy location never wakes anyone up, alongside private probes inside your own network.',
-    bullets: [
-      'Multi-location quorum with confirmation re-checks before alerting',
-      'Private probes for internal portals behind firewalls',
-      'Published egress IPs for allow-lists and SSRF blocklist on by default',
-    ],
+    description: 'Multi-region quorum and private probes—fewer false alarms.',
+    bullets: ['Confirmation re-checks before paging', 'Egress IPs and SSRF blocklist by default'],
     image: '/art/vitalis/locations.webp',
     alt: 'Bien Vitalis illustration of a globe showing distributed probe check points',
   },
@@ -404,13 +364,8 @@ export const VITALIS_SCREENS: VitalisScreen[] = [
     label: 'Alerting & on-call',
     banner: 'The right person gets the alert.',
     kicker: 'SCHEDULES · ESCALATIONS · VOICE · IMPORTERS',
-    description:
-      'Route grouped alerts across email, in-app, web push, Slack, Microsoft Teams, signed webhooks, SMS and voice paging with acknowledge, schedules and overrides.',
-    bullets: [
-      'Email, in-app, web push, Slack, Microsoft Teams, webhooks, SMS and voice',
-      'On-call schedules, overrides, escalation policies and alert grouping',
-      'Direct importers from Opsgenie and Grafana OnCall',
-    ],
+    description: 'Grouped alerts to email, Slack, Teams, SMS, voice, and webhooks—with on-call routing.',
+    bullets: ['Schedules, escalations, overrides', 'Opsgenie and Grafana OnCall importers'],
     image: '/art/vitalis/on_call.webp',
     alt: 'Bien Vitalis illustration of an on-call team rotation arranged around an alert bell',
   },
@@ -419,13 +374,8 @@ export const VITALIS_SCREENS: VitalisScreen[] = [
     label: 'Incidents & maintenance',
     banner: 'From alert to postmortem.',
     kicker: 'ALERT · INVESTIGATE · RESOLVE · POSTMORTEM',
-    description:
-      'Coordinate severity levels, major-incident mode, live timelines and structured postmortems alongside maintenance windows, change freezes and a downtime ledger.',
-    bullets: [
-      'Severity tracking, major-incident mode, timeline and postmortems',
-      'Planned maintenance windows and change-freeze protection',
-      'Clear downtime ledger tying outages to resolution notes',
-    ],
+    description: 'Incidents, maintenance windows, change freezes, timelines, and postmortems.',
+    bullets: ['Major-incident mode and severity tracking', 'Downtime ledger with resolution notes'],
     image: '/art/vitalis/incident.webp',
     alt: 'Bien Vitalis illustration tracing alert, investigate, resolve and postmortem stages',
   },
@@ -434,13 +384,8 @@ export const VITALIS_SCREENS: VitalisScreen[] = [
     label: 'Status pages',
     banner: 'Tell people what is happening.',
     kicker: 'PUBLIC · PRIVATE · CUSTOM DOMAINS · SNAPSHOTS',
-    description:
-      'Publish public or private status pages with custom domains, subscriber updates, clean themes and static snapshots so customers hear from you first.',
-    bullets: [
-      'Public and private status pages with custom domains',
-      'Subscriber notifications and branded light or dark themes',
-      'Static snapshots for resilient communication during incidents',
-    ],
+    description: 'Public or private status pages with custom domains and subscriber updates.',
+    bullets: ['Branded themes and static snapshots', 'You communicate before speculation spreads'],
     image: '/art/vitalis/status_page.webp',
     alt: 'Bien Vitalis illustration of a status page showing service component health',
   },
@@ -449,13 +394,8 @@ export const VITALIS_SCREENS: VitalisScreen[] = [
     label: 'SLOs & SLA reports',
     banner: 'Reliability you can measure.',
     kicker: 'SLOS · BURN RATE · UPTIME · SLA REPORTS',
-    description:
-      'Define service level objectives with burn-rate tracking and generate clear uptime and SLA reports for engineering reviews and stakeholders.',
-    bullets: [
-      'Service level objectives with error-budget burn-rate monitoring',
-      'Clean uptime histories and exportable SLA reports',
-      'TV and web wallboard views for live operations screens',
-    ],
+    description: 'SLOs with burn-rate tracking, uptime history, and exportable SLA reports.',
+    bullets: ['Error-budget monitoring', 'TV and web wallboards'],
     image: '/art/vitalis/objectives.webp',
     alt: 'Bien Vitalis illustration of an SLO reliability gauge and uptime trend bars',
   },
@@ -464,13 +404,8 @@ export const VITALIS_SCREENS: VitalisScreen[] = [
     label: 'Automation & MCP',
     banner: 'Monitoring as code and AI-ready.',
     kicker: 'OPENAPI · CLI · TERRAFORM · MCP · WALLBOARD',
-    description:
-      'Manage monitors and schedules via a public OpenAPI REST API, CLI and Terraform provider, plus an MCP server so AI assistants can work cleanly with Bien Vitalis.',
-    bullets: [
-      'Public REST API documented with OpenAPI and signed webhooks',
-      'Monitoring as code with a dedicated CLI and Terraform provider',
-      'MCP server for AI assistants plus TV and web wallboards',
-    ],
+    description: 'OpenAPI, CLI, Terraform, signed webhooks, and MCP for assistants.',
+    bullets: ['Monitoring as code', 'AI assistants via MCP'],
     image: '/art/vitalis/pulse.webp',
     alt: 'Bien Vitalis illustration of a steady heartbeat signal trace detecting an alert dip',
   },
@@ -501,7 +436,7 @@ export const RESPONSIBLE_AI_PILLARS: ResponsibleAIPillar[] = [
     title: 'Human judgement stays in front',
     summary: 'AI prepares, coaches and highlights gaps. People make every decision.',
     detail:
-      'Across Bien Skilluna, BienElevate and Bien Vitalis, AI supports preparation, learning guidance and incident clarity without replacing human sign-off on hiring, promotions, evaluations or customer actions.',
+      'AI supports learning, practice, and incident clarity. People sign off on hiring, evaluations, and customer actions.',
   },
   {
     num: '02',
@@ -509,7 +444,7 @@ export const RESPONSIBLE_AI_PILLARS: ResponsibleAIPillar[] = [
     title: 'Private customer workspaces',
     summary: 'Every organisation stays separated in its own protected workspace.',
     detail:
-      'Your internal courses, team practice sessions, playbooks and progress records stay strictly inside your organisation workspace and are never pooled across customers.',
+      'Courses, practice, playbooks, and progress stay in your workspace—never pooled across customers.',
   },
   {
     num: '03',
@@ -517,7 +452,7 @@ export const RESPONSIBLE_AI_PILLARS: ResponsibleAIPillar[] = [
     title: 'Explainable, inspectable feedback',
     summary: 'No black-box scores without clear context or proof.',
     detail:
-      'BienElevate pairs debrief feedback with specific alternative phrasing; Bien Skilluna backs certificates with a public verification page; Bien Vitalis confirms outages across locations before waking teams.',
+      'Elevate debriefs include clear phrasing notes. Skilluna certificates are publicly verifiable. Vitalis confirms outages across probes before paging.',
   },
   {
     num: '04',
@@ -525,7 +460,7 @@ export const RESPONSIBLE_AI_PILLARS: ResponsibleAIPillar[] = [
     title: 'Enterprise sign-in and clear roles',
     summary: 'Single sign-on with explicit permissions for admins, managers and learners.',
     detail:
-      'Organisations control exactly who can publish courses, review team progress or manage workspaces using standard enterprise sign-in and least-privilege roles.',
+      'OIDC/SAML sign-in and least-privilege roles control who publishes, reviews progress, or administers workspaces.',
   },
   {
     num: '05',
@@ -533,7 +468,7 @@ export const RESPONSIBLE_AI_PILLARS: ResponsibleAIPillar[] = [
     title: 'Honest scope, zero inflated claims',
     summary: 'We state plainly what each product does, and what it leaves out.',
     detail:
-      'We label illustrative previews openly, publish clear product boundaries and never invent customer counts, ratings or unverified badges. Detailed technical documentation is reviewed directly with your IT team.',
+      'Illustrative previews are labelled. Product boundaries are published plainly. We do not invent logos, counts, or unverified badges.',
   },
   {
     num: '06',
@@ -541,7 +476,7 @@ export const RESPONSIBLE_AI_PILLARS: ResponsibleAIPillar[] = [
     title: 'Calm, accessible experience for everyone',
     summary: 'Designed for clear reading, keyboard use and respectful motion.',
     detail:
-      'Responsible software includes who can comfortably learn and work in it. Every Bien interface targets WCAG 2.1 AA legibility, plain language and full support for reduced-motion preferences.',
+      'Interfaces target WCAG 2.1 AA, plain language, keyboard navigation, and reduced-motion support.',
   },
 ];
 
@@ -553,8 +488,8 @@ export const RESPONSIBLE_AI_PRODUCT_MATRIX = [
     safeguard: 'Private customer workspaces, explicit workspace roles and publicly verifiable certificates',
   },
   {
-    product: 'BienElevate',
-    aiRole: 'Out-loud conversational roleplay with Lumora (Agent 01) and specific phrasing debriefs',
+    product: 'Bien Elevate',
+    aiRole: 'Workplace conversation roleplay with structured coaching debriefs',
     humanControl: 'Individuals practise privately and decide what phrasing fits; leaders shape real scenarios',
     safeguard: 'Clear illustrative labelling on examples, private workspaces and enterprise single sign-on',
   },
@@ -569,7 +504,7 @@ export const RESPONSIBLE_AI_PRODUCT_MATRIX = [
 export const PLATFORM_SPECS = [
   {
     label: 'Application runtime',
-    value: 'Reactive Java services built on Spring Boot with WebFlux, non-blocking end to end across the Bien product family.',
+    value: 'Spring Boot and WebFlux reactive services across Skilluna, Elevate, and Vitalis.',
   },
   {
     label: 'Data storage & caching',
@@ -586,12 +521,12 @@ export const PLATFORM_SPECS = [
   {
     label: 'Workspace roles',
     value:
-      'Explicit roles per workspace: admins, managers and learners in Bien Skilluna and BienElevate; admin, SRE, on-call, change approver, status editor and viewer in Bien Vitalis.',
+      'Explicit roles per workspace: admins, managers and learners in Bien Skilluna and Bien Elevate; admin, SRE, on-call, change approver, status editor and viewer in Bien Vitalis.',
   },
   {
     label: 'Open interfaces',
     value:
-      'REST APIs described in OpenAPI, signed webhooks, a CLI and Terraform provider, Opsgenie and Grafana OnCall importers, and an MCP server so AI assistants can work with Bien Vitalis.',
+      'OpenAPI REST, signed webhooks, CLI, Terraform, Opsgenie/Grafana importers, and MCP for Vitalis assistants.',
   },
   {
     label: 'Probe security',
@@ -612,7 +547,7 @@ export const ETHOS_PRINCIPLES = [
     sub: 'Every screen exists to sharpen a real human moment',
     question: 'Why does Bien lead with clarity instead of visual noise?',
     answer:
-      'Software people return to every week feels calm, direct and respectful of their time. Whether a branch manager is checking skill gaps in Bien Skilluna or a rep is rehearsing a tough negotiation in BienElevate, clarity always comes ahead of spectacle.',
+      'Weekly software should feel calm and direct. Skill gaps in Skilluna or practice in Elevate—clarity beats spectacle.',
     image: '/art/ethos-01-craft.jpg',
     alt: 'Precision crystal optical lens resting on a scored white architectural grid focusing a blue light beam to a single sharp focal point',
   },
@@ -621,9 +556,9 @@ export const ETHOS_PRINCIPLES = [
     badge: 'Principle 02 of 04',
     title: 'Built to work together',
     sub: 'One standard of privacy, sign-in and care across every product',
-    question: 'Why build Bien Skilluna, BienElevate and Bien Vitalis on one core?',
+    question: 'Why build Bien Skilluna, Bien Elevate and Bien Vitalis on one core?',
     answer:
-      'Instead of stitching together acquired tools with mismatched experiences, every Bien product grows from the same foundation. Teams get consistent enterprise sign-in, private workspaces and calm design as their needs expand.',
+      'One foundation: consistent sign-in, private workspaces, and the same design standards as you add products.',
     image: '/art/ethos-02-platform.jpg',
     alt: 'Sapphire crystal monolith base branching through translucent glass conduits supporting floating optical spheres and prisms',
   },
@@ -634,7 +569,7 @@ export const ETHOS_PRINCIPLES = [
     sub: 'AI prepares and coaches while people make the call',
     question: 'How does Bien keep teams in control of AI?',
     answer:
-      'We build AI to sharpen confidence rather than replace human judgement. Bien Skilluna connects recommendations to real manager and career conversations, and BienElevate returns concrete phrasing suggestions that you choose how to use.',
+      'AI sharpens confidence; people decide. Skilluna informs manager and career choices; Elevate suggests phrasing you can accept or ignore.',
     image: '/art/ethos-03-control.jpg',
     alt: 'Minimalist matte-white and brushed silver precision rotary dial with cobalt indicator notch guiding a translucent aqua glass wave',
   },
@@ -645,7 +580,7 @@ export const ETHOS_PRINCIPLES = [
     sub: 'Clear value inside; bloat kept out by design',
     question: 'Why be upfront about what each product does and leaves out?',
     answer:
-      'Honest boundaries save leadership teams weeks of evaluation. Each Bien product focuses deeply on one real outcome: verified capability in Skilluna, spoken readiness in BienElevate and dependable uptime visibility in Bien Vitalis.',
+      'Clear boundaries speed evaluation. Skilluna: verified capability. Elevate: conversation practice. Vitalis: uptime visibility.',
     image: '/art/ethos-04-focus.jpg',
     alt: 'Sapphire-bevelled crystal aperture frame holding a sharp emerald-aqua signal wave in focus while muted cubes blur outside',
   },

@@ -29,17 +29,17 @@ export default function AccessibilityPage() {
         <div className="container-x prose-stack">
           <h2>Our target standard</h2>
           <p>
-            Bien Technologies targets Web Content Accessibility Guidelines (WCAG) 2.1 Level AA across our products (Bien Skilluna, BienElevate and Bien Vitalis) and across this website.
+            We target WCAG 2.1 Level AA across Skilluna, Elevate, Vitalis, and this website.
           </p>
 
           <h2>Measures built into this site</h2>
           <p>
-            Every page provides a skip-to-content link, semantic header, navigation, main and footer landmarks, single h1 heading hierarchy, visible keyboard focus outlines, Escape-key closing for menus, descriptive link labels for external destinations, colour contrast meeting AA thresholds and full support for the prefers-reduced-motion media setting.
+            Skip links, semantic landmarks, visible focus, keyboard menus (Escape to close), AA contrast, and reduced-motion support on this site.
           </p>
 
           <h2>Report an accessibility issue</h2>
           <p>
-            If any part of this website or a Bien product is difficult to read or operate with assistive technology or keyboard navigation, please contact us at {SITE.email} or {SITE.phoneDisplay}.
+            Accessibility issues with this site or our products: {SITE.email} or {SITE.phoneDisplay}.
           </p>
 
           <div style={{ marginTop: '12px' }}>

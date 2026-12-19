@@ -33,7 +33,7 @@ export function ResponsibleAISection() {
             Practical AI, <span className="iris">with people firmly in control.</span>
           </h2>
           <p className="section-lede">
-            Great leaders ask how AI handles privacy, fairness and human sign-off before bringing it to their teams. Filter our principles below to see how Bien keeps every product transparent and calm.
+            AI that coaches and explains—people decide. Filter principles below for privacy, workspaces, and clear feedback.
           </p>
         </div>
 

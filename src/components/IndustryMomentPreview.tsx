@@ -19,7 +19,7 @@ export function IndustryMomentPreview({ industry }: { industry: IndustrySolution
           aria-pressed={showBetter}
           onClick={() => setShowBetter((v) => !v)}
         >
-          <span>{showBetter ? 'See cold habit' : 'See Lumora phrasing'}</span>
+          <span>{showBetter ? 'See cold habit' : 'See Elevate phrasing'}</span>
           <SwitchIcon size={11} />
         </button>
       </div>
@@ -40,7 +40,7 @@ export function IndustryMomentPreview({ industry }: { industry: IndustrySolution
 
         <div className={`industry-coaching-box${showBetter ? ' is-better' : ' is-cold'}`}>
           <p className="say-label">
-            {showBetter ? 'Say it better · BienElevate coaching' : 'Common cold-call habit'}
+            {showBetter ? 'Say it better · Bien Elevate coaching' : 'Common cold-call habit'}
           </p>
           <p className="say-text">
             {showBetter ? `“${livePreview.betterPhrase}”` : livePreview.weakHabit}

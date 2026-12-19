@@ -10,7 +10,7 @@ import { ArrowRightIcon } from '@/components/Icons';
 export const metadata: Metadata = {
   title: 'Shared platform and engineering architecture',
   description:
-    'How Bien Skilluna, BienElevate and Bien Vitalis are engineered on one reactive Java platform: Spring Boot WebFlux, PostgreSQL per product, Redis, OIDC/SAML SSO, ES256 tokens, OpenAPI and WCAG 2.1 AA.',
+    'Shared Bien platform: Spring Boot WebFlux, PostgreSQL per product, Redis, OIDC/SAML SSO, OpenAPI, and WCAG 2.1 AA.',
   alternates: { canonical: 'https://bientechnologies.com/platform/' },
 };
 
@@ -25,7 +25,7 @@ export default function PlatformPage() {
               How every Bien product <span className="iris">is built.</span>
             </h1>
             <p className="sub-hero-lede">
-              Bien Skilluna, BienElevate and Bien Vitalis run on one shared engineering foundation designed for tenant isolation, explicit identity control, open APIs and calm accessibility.
+              One foundation for Skilluna, Elevate, and Vitalis: tenant isolation, enterprise sign-in, open APIs, and accessibility.
             </p>
             <div className="hero-actions">
               <MagneticButton href="/contact/" label="Talk to our engineering team" />
@@ -55,7 +55,7 @@ export default function PlatformPage() {
               Verified architecture, <span className="iris">plainly stated.</span>
             </h2>
             <p className="section-lede">
-              Every line below reflects what is built in the platform today, with no buzzword filler and no unverified third-party claims.
+              Architecture we ship today—stated plainly.
             </p>
           </div>
 
@@ -73,7 +73,7 @@ export default function PlatformPage() {
               <ProductBrandLogo product="skilluna" variant="light" height={32} />
               <h3>Capability &amp; verification</h3>
               <p>
-                Structured courses, recommendations, skill-gap views, development plans, assessments, career paths, community and verifiable certificates backed by non-guessable identifiers.
+                Courses, skill gaps, plans, assessments, careers, community, and verifiable certificates.
               </p>
               <Link className="inline-link arrow-right" href="/skilluna/" style={{ marginTop: 'auto' }}>
                 Explore Bien Skilluna
@@ -83,9 +83,9 @@ export default function PlatformPage() {
 
             <article className="info-card">
               <ProductBrandLogo product="elevate" variant="light" height={32} />
-              <h3>Real-time voice &amp; rubrics</h3>
+              <h3>Conversation practice &amp; rubrics</h3>
               <p>
-                Real-time voice conversation with rubric-based scoring powered by Lumora (Agent 01). Full product details live on bienelevate.com.
+                Real-time conversation practice with rubric-based session feedback on Bien Elevate. Details on bienelevate.com.
               </p>
               <Link className="inline-link arrow-right" href="/#products" style={{ marginTop: 'auto' }}>
                 See product overview
@@ -97,7 +97,7 @@ export default function PlatformPage() {
               <ProductBrandLogo product="vitalis" variant="light" height={32} />
               <h3>Quorum &amp; automation</h3>
               <p>
-                Multi-region quorum probes, confirmation re-checks, private probes, published egress IPs, default SSRF blocklist, signed webhooks, CLI, Terraform provider, importers and MCP server.
+                Multi-region quorum, private probes, signed webhooks, CLI, Terraform, importers, and MCP for Vitalis.
               </p>
               <Link className="inline-link arrow-right" href="/vitalis/" style={{ marginTop: 'auto' }}>
                 Explore Bien Vitalis
@@ -113,7 +113,7 @@ export default function PlatformPage() {
                 Ask the people <span className="iris">who built it.</span>
               </h2>
               <p className="contact-card-copy">
-                Whether you need SSO setup guidance, Terraform details or an architecture walkthrough, write to us directly.
+                SSO, Terraform, or architecture questions—email us directly.
               </p>
             </div>
             <CopyEmailAction subject="Bien Technologies platform architecture" />
