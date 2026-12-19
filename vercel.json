@@ -3,6 +3,16 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/elevate",
+      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
+      "statusCode": 301
+    },
+    {
+      "source": "/elevate/",
+      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
+      "statusCode": 301
+    },
+    {
       "source": "/elevate/:path*",
       "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
       "statusCode": 301
