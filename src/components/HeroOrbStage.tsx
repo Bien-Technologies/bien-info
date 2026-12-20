@@ -58,7 +58,7 @@ export function HeroOrbStage() {
         x: Math.cos(theta) * rad,
         y: py,
         z: Math.sin(theta) * rad,
-        hue: i % 4 === 0 ? '194, 65, 12' : i % 4 === 1 ? '10, 108, 216' : i % 4 === 2 ? '10, 125, 92' : '224, 142, 27',
+        hue: i % 4 === 0 ? '198, 163, 107' : i % 4 === 1 ? '22, 125, 120' : i % 4 === 2 ? '60, 139, 120' : '23, 43, 58',
         phase: i * 0.21,
       });
     }
@@ -104,7 +104,7 @@ export function HeroOrbStage() {
 
       ctx.beginPath();
       ctx.arc(cx, cy, baseRadius * (1.03 + 0.015 * Math.sin(t * 0.0012)), 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(13, 27, 62, 0.12)';
+      ctx.strokeStyle = 'rgba(23, 43, 58, 0.12)';
       ctx.lineWidth = 1;
       ctx.stroke();
 

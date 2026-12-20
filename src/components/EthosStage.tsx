@@ -54,20 +54,20 @@ export function EthosStage() {
                 />
                 {idx === 0 && (
                   <svg className="ethos-hud" viewBox="0 0 400 400" aria-hidden="true">
-                    <circle className="hud-ring" cx="200" cy="245" r="24" fill="none" stroke="#16b9e8" strokeWidth="1.6" />
-                    <circle className="hud-ring delay" cx="200" cy="245" r="24" fill="none" stroke="#0a6cd8" strokeWidth="1.2" />
-                    <path d="M180 245h12M208 245h12M200 225v12M200 253v12" stroke="rgba(10,108,216,0.55)" strokeWidth="1.3" strokeLinecap="round" />
+                    <circle className="hud-ring" cx="200" cy="245" r="24" fill="none" stroke="#3c8b78" strokeWidth="1.6" />
+                    <circle className="hud-ring delay" cx="200" cy="245" r="24" fill="none" stroke="#146f6b" strokeWidth="1.2" />
+                    <path d="M180 245h12M208 245h12M200 225v12M200 253v12" stroke="rgba(22, 125, 120,0.55)" strokeWidth="1.3" strokeLinecap="round" />
                   </svg>
                 )}
                 {idx === 1 && (
                   <svg className="ethos-hud" viewBox="0 0 400 400" aria-hidden="true">
                     <path className="hud-conduit" d="M190 296 C 188 225, 134 218, 128 148" />
-                    <path className="hud-conduit" style={{ animationDelay: '-1.3s', stroke: '#22c79a' }} d="M212 296 C 216 225, 268 218, 274 148" />
+                    <path className="hud-conduit" style={{ animationDelay: '-1.3s', stroke: '#5fb39c' }} d="M212 296 C 216 225, 268 218, 274 148" />
                   </svg>
                 )}
                 {idx === 2 && (
                   <svg className="ethos-hud" viewBox="0 0 400 400" aria-hidden="true">
-                    <ellipse cx="200" cy="252" rx="102" ry="52" fill="none" stroke="rgba(10,108,216,0.22)" strokeWidth="1.2" strokeDasharray="4 6" />
+                    <ellipse cx="200" cy="252" rx="102" ry="52" fill="none" stroke="rgba(22, 125, 120,0.22)" strokeWidth="1.2" strokeDasharray="4 6" />
                     <ellipse className="hud-dial-arc" cx="200" cy="252" rx="102" ry="52" />
                   </svg>
                 )}

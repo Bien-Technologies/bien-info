@@ -37,24 +37,24 @@ export function IndustryMomentScene({ industry }: { industry: IndustrySolution }
 
       {/* Customer */}
       <circle className="m-ring" cx="66" cy="52" r="34" />
-      <circle cx="66" cy="52" r="25" fill="#fcd9b6" />
-      <circle cx="57" cy="46" r="3" fill="#0d1b3e" />
-      <circle cx="75" cy="46" r="3" fill="#0d1b3e" />
+      <circle cx="66" cy="52" r="25" fill="#eadec8" />
+      <circle cx="57" cy="46" r="3" fill="#172b3a" />
+      <circle cx="75" cy="46" r="3" fill="#172b3a" />
       <path className="m-mouth m-frown" d="M56 65Q66 56 76 65" />
       <path className="m-mouth m-smile" d="M55 59Q66 71 77 59" />
       <text className="m-label" x="66" y="109" textAnchor="middle">{personaName}</text>
 
       {/* Industry */}
-      <circle cx="220" cy="52" r="32" fill="#0d1b3e" />
+      <circle cx="220" cy="52" r="32" fill="#172b3a" />
       <g className="m-icon" transform="translate(220 52)">
         {INDUSTRY_ICONS[industry.slug]}
       </g>
       <text className="m-label" x="220" y="109" textAnchor="middle">{industry.shortName}</text>
 
       {/* Team member */}
-      <circle cx="374" cy="52" r="34" fill="#e8f1fc" stroke="#0a6cd8" strokeWidth="2.5" />
-      <circle cx="374" cy="42" r="11" fill="#0a6cd8" />
-      <path d="M354 72c0-24 40-24 40 0z" fill="#0a6cd8" />
+      <circle cx="374" cy="52" r="34" fill="#f5f7f6" stroke="#146f6b" strokeWidth="2.5" />
+      <circle cx="374" cy="42" r="11" fill="#146f6b" />
+      <path d="M354 72c0-24 40-24 40 0z" fill="#146f6b" />
       <text className="m-label" x="374" y="109" textAnchor="middle">Your team</text>
     </svg>
   );

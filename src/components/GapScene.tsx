@@ -35,16 +35,16 @@ function RehearsalAfter() {
   return (
     <>
       <g className="s-pop">
-        <rect x="124" y="40" width="148" height="28" rx="14" fill="#1d3566" />
+        <rect x="124" y="40" width="148" height="28" rx="14" fill="#24414f" />
         <text className="s-text" x="198" y="58" textAnchor="middle">“Why so expensive?”</text>
       </g>
 
-      <circle cx="42" cy="90" r="13" fill="#fdba74" />
-      <path d="M20 125c0-30 44-30 44 0z" fill="#fdba74" />
+      <circle cx="42" cy="90" r="13" fill="#c6a36b" />
+      <path d="M20 125c0-30 44-30 44 0z" fill="#c6a36b" />
       <text className="s-text small" x="42" y="138" textAnchor="middle">You</text>
 
       <circle className="s-halo" cx="278" cy="104" r="24" />
-      <circle cx="278" cy="104" r="18" fill="#3b93f7" />
+      <circle cx="278" cy="104" r="18" fill="#167d78" />
       <path d="M278 94l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff" />
       <text className="s-text small" x="278" y="138" textAnchor="middle">Elevate</text>
 
@@ -58,12 +58,12 @@ function RehearsalAfter() {
           width="5"
           height={h}
           rx="2.5"
-          fill={i < 6 ? '#fdba74' : '#38bdf8'}
+          fill={i < 6 ? '#c6a36b' : '#5fb39c'}
         />
       ))}
 
       <g className="s-pop late">
-        <rect x="48" y="146" width="224" height="28" rx="14" fill="#0f3b34" stroke="#22c79a" strokeOpacity="0.6" />
+        <rect x="48" y="146" width="224" height="28" rx="14" fill="#15352c" stroke="#5fb39c" strokeOpacity="0.6" />
         <text className="s-text green" x="160" y="164" textAnchor="middle">✓ Tip: lead with the outcome</text>
       </g>
     </>
@@ -75,7 +75,7 @@ function TrustBefore() {
     <>
       <path className="s-flow dim" d="M30 100H108" />
       <path className="s-flow dim" d="M212 100H290" />
-      <rect x="112" y="52" width="96" height="96" rx="16" fill="#02040a" stroke="#64748b" strokeWidth="1.5" />
+      <rect x="112" y="52" width="96" height="96" rx="16" fill="#101d27" stroke="#7b878e" strokeWidth="1.5" />
       <text className="s-question" x="160" y="117" textAnchor="middle">?</text>
       <text className="s-text dim small" x="56" y="88" textAnchor="middle">Your data</text>
       <text className="s-text dim small" x="262" y="88" textAnchor="middle">Score: 42</text>
@@ -89,21 +89,21 @@ function TrustAfter() {
     <>
       <rect className="s-private" x="10" y="38" width="300" height="118" rx="16" />
 
-      <rect x="24" y="50" width="150" height="94" rx="12" fill="#1d3566" />
+      <rect x="24" y="50" width="150" height="94" rx="12" fill="#24414f" />
       <text className="s-text" x="38" y="70">Suggestion + why</text>
       {[88, 108, 128].map((y, i) => (
         <g key={y} className="s-reason" style={{ animationDelay: `${i * 0.3}s` }}>
-          <circle cx="42" cy={y} r="4.5" fill="#22c79a" />
-          <path d={`M54 ${y}h${[98, 74, 86][i]}`} stroke="#9ec5f8" strokeWidth="6" strokeLinecap="round" />
+          <circle cx="42" cy={y} r="4.5" fill="#5fb39c" />
+          <path d={`M54 ${y}h${[98, 74, 86][i]}`} stroke="#a7cfc9" strokeWidth="6" strokeLinecap="round" />
         </g>
       ))}
 
       <path className="s-flow" d="M180 97H222" />
 
-      <circle cx="258" cy="80" r="14" fill="#fdba74" />
-      <path d="M234 117c0-32 48-32 48 0z" fill="#fdba74" />
+      <circle cx="258" cy="80" r="14" fill="#c6a36b" />
+      <path d="M234 117c0-32 48-32 48 0z" fill="#c6a36b" />
       <g className="s-pop late">
-        <circle cx="282" cy="68" r="12" fill="#22c79a" />
+        <circle cx="282" cy="68" r="12" fill="#5fb39c" />
         <path d="M276 68l4 4 8-8" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
       </g>
       <text className="s-text small" x="258" y="136" textAnchor="middle">You decide</text>

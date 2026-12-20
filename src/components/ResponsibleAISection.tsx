@@ -17,12 +17,12 @@ export function ResponsibleAISection() {
 
   const orbitStroke =
     filter === 'human'
-      ? '#c2410c'
+      ? '#167d78'
       : filter === 'isolation'
-        ? '#0a6cd8'
+        ? '#146f6b'
         : filter === 'verification'
-          ? '#0a7d5c'
-          : '#16b9e8';
+          ? '#2c705f'
+          : '#3c8b78';
 
   return (
     <section id="responsible-ai" className="section section-soft" aria-labelledby="rai-heading">
@@ -60,7 +60,7 @@ export function ResponsibleAISection() {
                   cy="200"
                   r="164"
                   fill="none"
-                  stroke="rgba(13, 27, 62, 0.1)"
+                  stroke="rgba(23, 43, 58, 0.1)"
                   strokeWidth="1.2"
                   strokeDasharray="6 8"
                 />
@@ -76,7 +76,7 @@ export function ResponsibleAISection() {
                     strokeLinecap="round"
                   />
                   <circle cx="200" cy="58" r="4.5" fill={orbitStroke} />
-                  <circle cx="342" cy="200" r="3.5" fill="#0a7d5c" />
+                  <circle cx="342" cy="200" r="3.5" fill="#2c705f" />
                 </g>
               </svg>
               <img

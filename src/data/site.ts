@@ -2,8 +2,8 @@ export const SITE = {
   name: 'Bien Technologies',
   domain: 'https://bientechnologies.com',
   email: 'sales@bientechnologies.com',
-  phoneDisplay: '+91-9615681568',
-  phoneHref: 'tel:+919615681568',
+  phoneDisplay: '+91-9012762644',
+  phoneHref: 'tel:+919012762644',
   city: 'New Delhi and Noida, India',
   addressShort: 'iThum IT Park, Sector 62, Noida, India',
   addressLines: [

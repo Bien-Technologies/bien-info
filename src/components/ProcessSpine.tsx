@@ -10,7 +10,7 @@ const STEPS = [
     desc: 'Start from the roles, skills, and customer moments that matter—not generic content libraries.',
     flipped: false,
     icon: (
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c2410c" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#167d78" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="4" width="18" height="16" rx="3" />
         <path d="M3 10h18M9 10v10" />
       </svg>
@@ -23,7 +23,7 @@ const STEPS = [
     desc: 'Your playbooks and scenarios for conversation practice in Elevate.',
     flipped: true,
     icon: (
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0a6cd8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#146f6b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4" />
       </svg>
     ),
@@ -35,7 +35,7 @@ const STEPS = [
     desc: 'Rehearse privately in Elevate before live calls.',
     flipped: false,
     icon: (
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0a7d5c" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2c705f" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 12h4l2.5-6 4 12 2.5-6H21" />
       </svg>
     ),
@@ -47,7 +47,7 @@ const STEPS = [
     desc: 'Structured feedback on clarity, tone, and what to say next.',
     flipped: true,
     icon: (
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0d1b3e" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#172b3a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 3 4.5 6.5v5.2c0 4.6 3.2 8.7 7.5 9.8 4.3-1.1 7.5-5.2 7.5-9.8V6.5L12 3Z" />
         <path d="m9 12 2 2 4-4" />
       </svg>

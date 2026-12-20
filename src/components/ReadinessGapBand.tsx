@@ -13,7 +13,7 @@ export function ReadinessGapBand() {
   return (
     <section
       id="why-bien"
-      className={`midnight-band on-dark${paused ? ' is-paused' : ''}`}
+      className={`midnight-band${paused ? ' is-paused' : ''}`}
       aria-labelledby="gap-heading"
     >
       <div className="container-x midnight-inner">
@@ -43,7 +43,7 @@ export function ReadinessGapBand() {
               <div className="gap-brand-row">
                 {item.product === 'bien' ? (
                   <img
-                    src="/brand/bien-logo-dark.svg"
+                    src="/brand/bien-logo-vivid.svg"
                     alt="Bien Technologies"
                     width={118}
                     height={26}
@@ -52,7 +52,7 @@ export function ReadinessGapBand() {
                     decoding="async"
                   />
                 ) : (
-                  <ProductBrandLogo product={item.product} variant="dark" height={28} />
+                  <ProductBrandLogo product={item.product} variant="light" height={28} />
                 )}
               </div>
 
@@ -64,7 +64,6 @@ export function ReadinessGapBand() {
                     href={item.href}
                     rel="noopener"
                     aria-label={item.ariaLabel}
-                    style={{ color: '#fdba74', borderColor: 'rgba(253, 186, 116, 0.35)' }}
                   >
                     {item.ctaLabel}
                     <ArrowUpRightIcon size={12} />
@@ -73,7 +72,6 @@ export function ReadinessGapBand() {
                   <Link
                     className="inline-link arrow-right"
                     href={item.href}
-                    style={{ color: '#fdba74', borderColor: 'rgba(253, 186, 116, 0.35)' }}
                   >
                     {item.ctaLabel}
                     <ArrowRightIcon size={13} />

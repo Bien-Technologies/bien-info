@@ -165,12 +165,12 @@ export function ProductShowcaseCinema() {
                           style={{ transform: 'rotate(-90deg)', flexShrink: 0 }}
                           aria-hidden="true"
                         >
-                          <circle cx="32" cy="32" r="26" stroke="#eef3fa" strokeWidth="7" fill="none" />
+                          <circle cx="32" cy="32" r="26" stroke="#f3f5f4" strokeWidth="7" fill="none" />
                           <circle
                             cx="32"
                             cy="32"
                             r="26"
-                            stroke="#0a6cd8"
+                            stroke="#146f6b"
                             strokeWidth="7"
                             fill="none"
                             strokeLinecap="round"

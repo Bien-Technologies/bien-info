@@ -12,6 +12,27 @@ export const HAS_CONTACT_FORM = Boolean(ACCESS_KEY);
 export const INTERESTS = ['BienElevate', 'BienVitalis', 'Both products', 'Something else'] as const;
 export type Interest = (typeof INTERESTS)[number];
 
+// Browser checks: no blank values, a domain with a dot, and 7 to 15 digits for the optional phone
+const NOT_BLANK = String.raw`.*\S.*`;
+const EMAIL = String.raw`[^@\s]+@[^@\s]+\.[^@\s]{2,}`;
+const PHONE = String.raw`\+?(?:[ \-]*\d){7,15}[ \-]*`;
+
+// Placeholder and disposable-inbox domains, and throwaway names, that we cannot reply to
+const DUMMY_DOMAINS = new Set(
+  ('example.com example.org example.net test.com test.in abc.com xyz.com asdf.com dummy.com fake.com ' +
+    'mailinator.com guerrillamail.com guerrillamail.net sharklasers.com 10minutemail.com temp-mail.org tempmail.com ' +
+    'tempmail.net tempmailo.com yopmail.com trashmail.com getnada.com nada.email dispostable.com maildrop.cc ' +
+    'throwawaymail.com fakeinbox.com mintemail.com mohmal.com emailondeck.com moakt.com spamgourmet.com mailnesia.com').split(' '),
+);
+const DUMMY_NAMES = new Set(['test', 'testing', 'dummy', 'fake', 'abc', 'abcd', 'xyz', 'asdf', 'qwerty', 'aaa', 'na', 'none']);
+
+function emailProblem(value: string) {
+  const [name, domain = ''] = value.trim().toLowerCase().split('@');
+  return DUMMY_DOMAINS.has(domain) || DUMMY_NAMES.has(name)
+    ? 'Please use a real email address that we can reply to.'
+    : '';
+}
+
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 export function ContactForm({ subject, defaultInterest }: { subject: string; defaultInterest: Interest }) {
@@ -54,24 +75,48 @@ export function ContactForm({ subject, defaultInterest }: { subject: string; def
       <div className="contact-form-row">
         <label>
           Full name
-          <input type="text" name="name" autoComplete="name" maxLength={100} required />
+          <input type="text" name="name" autoComplete="name" maxLength={100} pattern={NOT_BLANK} title="Please enter your name." required />
         </label>
         <label>
           Work email
-          <input type="email" name="email" autoComplete="email" maxLength={150} required />
+          <input
+            type="email"
+            name="email"
+            autoComplete="email"
+            maxLength={150}
+            pattern={EMAIL}
+            title="Please enter a full email address, such as name@company.com."
+            onChange={(e) => e.target.setCustomValidity(emailProblem(e.target.value))}
+            required
+          />
         </label>
       </div>
 
       <div className="contact-form-row">
         <label>
           Company
-          <input type="text" name="company" autoComplete="organization" maxLength={120} required />
+          <input
+            type="text"
+            name="company"
+            autoComplete="organization"
+            maxLength={120}
+            pattern={NOT_BLANK}
+            title="Please enter your company name."
+            required
+          />
         </label>
         <label>
           <span>
             Phone <em>(optional)</em>
           </span>
-          <input type="tel" name="phone" autoComplete="tel" maxLength={30} />
+          <input
+            type="tel"
+            name="phone"
+            autoComplete="tel"
+            maxLength={30}
+            pattern={PHONE}
+            title="Use 7 to 15 digits. You may add +, spaces or hyphens."
+          />
         </label>
       </div>
 
@@ -90,6 +135,9 @@ export function ContactForm({ subject, defaultInterest }: { subject: string; def
           name="message"
           rows={4}
           maxLength={3000}
+          onChange={(e) =>
+            e.target.setCustomValidity(e.target.value && !e.target.value.trim() ? 'Please write a message.' : '')
+          }
           placeholder="Your team size, the conversations you want to practise, or the systems you need to monitor."
           required
         />
