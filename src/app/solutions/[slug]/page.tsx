@@ -2,272 +2,148 @@ import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { SITE, elevateUrl } from '@/data/site';
-import { INDUSTRY_SOLUTIONS, getIndustryBySlug } from '@/data/solutions';
-import { MagneticButton } from '@/components/MagneticButton';
-import { ProductBrandLogo } from '@/components/ProductBrandLogo';
-import { IndustryMomentPreview } from '@/components/IndustryMomentPreview';
-import { FaqAccordion } from '@/components/FaqAccordion';
-import { CopyEmailAction } from '@/components/CopyEmailAction';
-import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon } from '@/components/Icons';
+import { SITE, contactHref, elevateUrl } from '@/data/site';
+import { SOLUTIONS, getSolution } from '@/data/solutions';
+import { SectionHead, CtaBand } from '@/components/Blocks';
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return INDUSTRY_SOLUTIONS.map((ind) => ({ slug: ind.slug }));
+  return SOLUTIONS.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const ind = getIndustryBySlug(slug);
-  if (!ind) return { title: 'Industry Solution' };
-
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const s = getSolution((await params).slug);
+  if (!s) return { title: 'Solutions' };
+  const url = `${SITE.domain}/solutions/${s.slug}/`;
   return {
-    title: ind.seoTitle,
-    description: ind.seoDescription,
-    alternates: { canonical: `${SITE.domain}/solutions/${ind.slug}/` },
-    openGraph: {
-      title: ind.seoTitle,
-      description: ind.seoDescription,
-      url: `${SITE.domain}/solutions/${ind.slug}/`,
-    },
+    title: s.metaTitle,
+    description: s.summary,
+    alternates: { canonical: url },
   };
 }
 
-export default async function IndustryDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const ind = getIndustryBySlug(slug);
-  if (!ind) notFound();
-
-  const otherIndustries = INDUSTRY_SOLUTIONS.filter((item) => item.slug !== ind.slug);
-
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.domain}/` },
-          { '@type': 'ListItem', position: 2, name: 'Solutions', item: `${SITE.domain}/solutions/` },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: ind.name,
-            item: `${SITE.domain}/solutions/${ind.slug}/`,
-          },
-        ],
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: ind.faqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.q,
-          acceptedAnswer: { '@type': 'Answer', text: faq.a },
-        })),
-      },
-    ],
-  };
+export default async function SolutionPage({ params }: { params: Promise<{ slug: string }> }) {
+  const s = getSolution((await params).slug);
+  if (!s) notFound();
+  const demoHref = contactHref({ product: 'elevate', type: 'demo', industry: s.slug });
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
-      {/* Industry Hero + Watchable Live Moment Preview */}
-      <section className="sub-hero" aria-labelledby="ind-hero-heading">
-        <div className="container-x sub-hero-grid">
+      <section className="page-hero" aria-labelledby="solution-heading">
+        <div className="wrap split is-center">
           <div>
             <nav className="breadcrumb" aria-label="Breadcrumb">
               <Link href="/">Home</Link>
               <span aria-hidden="true">/</span>
               <Link href="/solutions/">Solutions</Link>
               <span aria-hidden="true">/</span>
-              <span>{ind.shortName}</span>
+              <span aria-current="page">{s.name}</span>
             </nav>
-
-            <span className="line-eyebrow">{ind.eyebrow}</span>
-            <h1 id="ind-hero-heading" className="display sub-hero-title">
-              {ind.headline} <span className="iris">{ind.headlineAccent}</span>
+            <span className="kicker is-elevate">
+              {s.kind === 'industry' ? 'Industry solution' : 'Business function solution'} · Bien Elevate
+            </span>
+            <h1 id="solution-heading" className="h-page">
+              {s.headline}
             </h1>
-            <p className="sub-hero-lede">{ind.lede}</p>
-
-            <div className="hero-actions">
-              <MagneticButton
-                href={`/contact/?product=suite&industry=${ind.slug}`}
-                label={`Book a ${ind.shortName} walkthrough`}
-              />
-              <a
-                className="btn-pill-outline"
-                href={elevateUrl('enterprise', `solution-${ind.slug}-hero`)}
-                rel="noopener"
-                aria-label={`Explore Bien Elevate for ${ind.shortName}, on bienelevate.com`}
-              >
-                <span>Explore Bien Elevate</span>
-                <ArrowUpRightIcon size={14} />
+            <p className="lede">{s.summary}</p>
+            <div className="actions">
+              <Link className="btn btn-primary" href={demoHref}>
+                {s.cta}
+              </Link>
+              <a className="btn btn-secondary" href={elevateUrl('home', `solution-${s.slug}`)}>
+                Explore Bien Elevate
               </a>
             </div>
           </div>
 
-          <IndustryMomentPreview industry={ind} />
+          <figure className="console">
+            <div className="console-bar">
+              <strong>{s.demo.scenario}</strong>
+              <span className="pill">Practice</span>
+            </div>
+            <div className="console-body">
+              <div className="bubble">
+                <b>{s.demo.counterpart} (AI)</b>
+                {s.demo.line}
+              </div>
+              <div className="bubble me">
+                <b>Your response</b>
+                {s.demo.reply}
+              </div>
+              <div className="feedback">
+                <strong>Coaching feedback</strong>
+                <p className="muted">{s.demo.feedback}</p>
+              </div>
+            </div>
+            <figcaption className="console-note">Illustrative example, not customer data.</figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* Real-World Use Cases in This Sector */}
-      <section className="section section-white" aria-labelledby="ind-usecases-heading">
-        <div className="container-x">
-          <div className="section-head-center" data-reveal>
-            <span className="center-eyebrow">Frontline use cases</span>
-            <h2 id="ind-usecases-heading" className="display section-title">
-              {ind.stakesTitle}
-            </h2>
-            <p className="section-lede">{ind.stakesCopy}</p>
+      <section className="section" aria-labelledby="challenge-heading">
+        <div className="wrap split">
+          <SectionHead title={s.challengeTitle} id="challenge-heading">
+            {s.challenge}
+          </SectionHead>
+          <div>
+            <h3 className="h-item">Who it is for</h3>
+            <p className="muted">{s.audience}</p>
           </div>
+        </div>
+      </section>
 
-          <div className="cards-2" style={{ marginTop: '44px' }} data-reveal>
-            {ind.useCases.map((uc) => (
-              <article key={uc.title} className="info-card">
-                <div className="uc-card-top">
-                  <span className="uc-role-pill">{uc.role}</span>
-                  <span className={`uc-prod-pill is-${uc.products}`}>
-                    Bien Elevate
-                  </span>
-                </div>
-                <h3>{uc.title}</h3>
-                <p>{uc.summary}</p>
-              </article>
+      <section className="section warm" aria-labelledby="scenarios-heading">
+        <div className="wrap">
+          <SectionHead title="Practical scenarios" id="scenarios-heading" />
+          <div className="columns">
+            {s.scenarios.map((item) => (
+              <div key={item.title}>
+                <h3 className="h-item">{item.title}</h3>
+                <p>{item.detail}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* BienElevate in this sector */}
-      <section className="section section-soft" aria-labelledby="ind-pairing-heading">
-        <div className="container-x">
-          <div className="section-head-center" data-reveal>
-            <span className="center-eyebrow">Conversation readiness</span>
-            <h2 id="ind-pairing-heading" className="display section-title">
-              How Bien Elevate{' '}
-              <span className="iris">helps in {ind.shortName}.</span>
-            </h2>
-          </div>
-
-          <div className="cards-2" style={{ marginTop: '44px' }} data-reveal>
-            <article className="info-card">
-              <ProductBrandLogo product="elevate" variant="light" height={34} />
-              <h3 style={{ marginTop: '6px' }}>Workplace conversation practice</h3>
-              <ul className="solution-hub-list">
-                {ind.elevateImpact.map((point) => (
-                  <li key={point}>
-                    <span className="highlight-check" aria-hidden="true">
-                      <CheckIcon size={12} />
-                    </span>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-              <div
-                style={{
-                  marginTop: 'auto',
-                  paddingTop: '14px',
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: '12px 20px',
-                }}
-              >
-                <a
-                  className="inline-link"
-                  href={elevateUrl('enterprise', `solution-${ind.slug}-elevate`)}
-                  rel="noopener"
-                  aria-label={`Bien Elevate for ${ind.shortName}, on bienelevate.com`}
-                >
-                  Explore on bienelevate.com
-                  <ArrowUpRightIcon size={13} />
-                </a>
-                <a
-                  className="inline-link"
-                  href={elevateUrl('try', `solution-${ind.slug}-try`)}
-                  rel="noopener"
-                  aria-label="Start free, on bienelevate.com"
-                >
-                  Start free
-                  <ArrowUpRightIcon size={13} />
-                </a>
-              </div>
-            </article>
-          </div>
+      <section className="section" aria-labelledby="workflow-heading">
+        <div className="wrap split">
+          <SectionHead title="How the practice works" id="workflow-heading" />
+          <ol className="steps">
+            {s.workflow.map((w) => (
+              <li key={w.title}>
+                <strong>{w.title}</strong>
+                <p>{w.detail}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* Industry-Specific SEO FAQs */}
-      <section className="section section-white" aria-labelledby="ind-faq-heading">
-        <div className="container-x faq-layout">
-          <div data-reveal>
-            <span className="line-eyebrow">{ind.shortName} questions</span>
-            <h2 id="ind-faq-heading" className="display section-title" style={{ textAlign: 'left' }}>
-              Practical answers for <span className="iris">{ind.shortName} leaders.</span>
-            </h2>
-            <p className="section-lede" style={{ textAlign: 'left' }}>
-              Questions about your scenarios or content? Email us for a live walkthrough.
-            </p>
-          </div>
-
-          <div data-reveal>
-            <FaqAccordion items={ind.faqs} idPrefix={`faq-${ind.slug}`} />
-          </div>
-        </div>
-      </section>
-
-      {/* Cross-Industry SEO Mesh */}
-      <section className="section section-paper" aria-labelledby="other-ind-heading">
-        <div className="container-x">
-          <div className="section-head-center" data-reveal>
-            <span className="center-eyebrow">More industry playbooks</span>
-            <h2 id="other-ind-heading" className="display section-title">
-              Explore other sectors <span className="iris">served by Bien.</span>
-            </h2>
-          </div>
-
-          <div className="industry-seo-grid" style={{ marginTop: '36px' }} data-reveal>
-            {otherIndustries.map((item) => (
-              <Link
-                key={item.slug}
-                href={`/solutions/${item.slug}/`}
-                className="industry-seo-card"
-              >
-                <span className="industry-seo-kicker">{item.shortName}</span>
-                <h4>{item.navSub}</h4>
-                <span className="industry-seo-link">
-                  Read solution
-                  <ArrowRightIcon size={13} />
-                </span>
+      <section className="section-tight ruled" aria-labelledby="related-heading">
+        <div className="wrap">
+          <h2 className="h-sub" id="related-heading">
+            Related solutions
+          </h2>
+          <div className="link-row">
+            {s.related.map((slug) => (
+              <Link key={slug} className="link" href={`/solutions/${slug}/`}>
+                {getSolution(slug)?.name}
               </Link>
             ))}
-          </div>
-
-          <div className="contact-card" style={{ marginTop: '52px' }} data-reveal>
-            <div>
-              <span className="line-eyebrow">Direct team walkthrough</span>
-              <h2 className="display contact-card-title">
-                Bring {ind.shortName} readiness <span className="iris">to your team.</span>
-              </h2>
-              <p className="contact-card-copy">
-                Email or call for a walkthrough shaped around your {ind.shortName} frontline moments.
-              </p>
-            </div>
-            <CopyEmailAction subject={`${ind.shortName} walkthrough enquiry`} />
+            <Link className="link" href="/solutions/">
+              All solutions
+            </Link>
           </div>
         </div>
       </section>
+
+      <CtaBand
+        title={`Plan practice for ${s.name.toLowerCase()}`}
+        text="Tell us the conversations your team finds hardest and we will prepare a walkthrough around them."
+        primary={[s.cta, demoHref]}
+      />
     </>
   );
 }

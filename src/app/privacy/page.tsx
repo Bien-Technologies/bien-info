@@ -1,53 +1,67 @@
 import type { Metadata } from 'next';
 import React from 'react';
 import { SITE } from '@/data/site';
-import { MagneticButton } from '@/components/MagneticButton';
 
 export const metadata: Metadata = {
-  title: 'Privacy policy (Draft, to be reviewed)',
-  description:
-    'Draft privacy policy notice for bientechnologies.com, awaiting formal legal review by Bien Technologies.',
-  alternates: { canonical: 'https://bientechnologies.com/privacy/' },
+  title: 'Website privacy notice',
+  description: 'What bientechnologies.com collects, how contact form enquiries are processed and how to reach us about privacy.',
+  alternates: { canonical: `${SITE.domain}/privacy/` },
 };
 
 export default function PrivacyPage() {
   return (
     <>
-      <section className="sub-hero" aria-labelledby="privacy-heading">
-        <div className="container-x">
-          <span className="line-eyebrow">Legal notice</span>
-          <h1 id="privacy-heading" className="display sub-hero-title">
-            Privacy policy
+      <section className="page-hero" aria-labelledby="privacy-heading">
+        <div className="wrap wrap-narrow">
+          <span className="kicker">Legal</span>
+          <h1 id="privacy-heading" className="h-page">
+            Website privacy notice
           </h1>
-          <p className="draft-banner">
-            <strong>Draft, to be reviewed:</strong> This page is a plain placeholder prepared for legal review by Bien Technologies before final sign-off.
-          </p>
+          <p className="lede">This notice covers this website. Product workspaces have their own terms.</p>
         </div>
       </section>
 
       <section className="section">
-        <div className="container-x prose-stack">
+        <div className="wrap wrap-narrow blog-prose" style={{ marginTop: 0 }}>
           <h2>What this website collects</h2>
           <p>
-            This site does not use advertising trackers or hidden lead-capture forms. Email and phone enquiries go directly to our team. If you use the form on our contact page, the details you enter (name, work email, company, optional phone number, product interest and message) are sent to our inbox through Web3Forms, a third-party form service.
+            The website does not set advertising or analytics trackers of its own. Like most websites,
+            our hosting provider processes technical request data, such as your IP address and browser
+            type, to deliver pages and protect the service.
+          </p>
+          <p>
+            Fonts are loaded from Google Fonts and blog content and images are served by Sanity, so
+            your browser makes requests to those providers when you view pages that use them.
+          </p>
+
+          <h2>Contact form</h2>
+          <p>
+            If you send an enquiry, we receive your name, work email, company name, optional phone
+            number, enquiry type, product of interest and message. Web3Forms, a third-party form
+            service, delivers these details to our inbox. We use them to respond to your enquiry and to
+            continue the conversation you asked for.
+          </p>
+
+          <h2>Retention and your choices</h2>
+          <p>
+            Enquiries are kept in our business email. You can ask us what we hold about you, ask us to
+            correct it or ask us to delete it, by writing to the address below.
           </p>
 
           <h2>Product workspaces</h2>
           <p>
-            Elevate and Vitalis workspaces are tenant-isolated with separate databases per product and role-based access. Product privacy notices and DPAs apply when you create a workspace.
+            Data that you or your organisation put into Bien Elevate or Bien Vitalis is handled under
+            that product&apos;s terms and your organisation&apos;s agreement, not under this website
+            notice. Bien Elevate publishes its privacy information on bienelevate.com.
           </p>
 
-          <h2>Contact for privacy questions</h2>
+          <h2>Privacy contact</h2>
           <p>
-            Bien Technologies, {SITE.addressFull}. Email {SITE.email} or telephone {SITE.phoneDisplay}.
+            Bien Technologies, {SITE.addressFull}. Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>{' '}
+            or telephone <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>.
           </p>
-
-          <div style={{ marginTop: '12px' }}>
-            <MagneticButton href="/contact/" label="Contact Bien Technologies" />
-          </div>
         </div>
       </section>
     </>
   );
 }
-

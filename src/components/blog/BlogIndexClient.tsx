@@ -56,7 +56,7 @@ export function BlogIndexClient({
   const filtered = useMemo(() => {
     const tokens = tokenize(query);
     return index.posts.filter((p) => {
-      if (featuredSlug && p.slug === featuredSlug) return false;
+      if (!query && !category && featuredSlug && p.slug === featuredSlug) return false;
       if (category && !p.c?.includes(category)) return false;
       if (!tokens.length) return true;
       return tokens.every((t) => p.k.includes(t));
@@ -74,9 +74,9 @@ export function BlogIndexClient({
 
   return (
     <>
-      {featured ? (
-        <section className="section section-white" aria-labelledby="blog-featured-heading">
-          <div className="container-x">
+      {featured && !query && !category ? (
+        <section className="section-tight" aria-labelledby="blog-featured-heading">
+          <div className="wrap">
             <h2 id="blog-featured-heading" className="visually-hidden">
               Featured article
             </h2>
@@ -85,38 +85,30 @@ export function BlogIndexClient({
         </section>
       ) : null}
 
-      <section className="section section-soft" aria-labelledby="blog-latest-heading">
-        <div className="container-x">
+      <section className="section ruled" aria-labelledby="blog-latest-heading">
+        <div className="wrap">
           <div className="blog-toolbar">
-            <div className="blog-toolbar-search">
-              <label className="visually-hidden" htmlFor="blog-search">
-                Search articles
-              </label>
-              <input
-                id="blog-search"
-                type="search"
-                className="blog-search-input"
-                placeholder="Search titles and topics…"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                autoComplete="off"
-              />
-            </div>
+            <label className="visually-hidden" htmlFor="blog-search">
+              Search articles
+            </label>
+            <input
+              id="blog-search"
+              type="search"
+              className="blog-search"
+              placeholder="Search titles and topics"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              autoComplete="off"
+            />
             {categories.length > 0 ? (
               <div className="blog-chips" role="group" aria-label="Filter by category">
-                <button
-                  type="button"
-                  className={`blog-chip${category === null ? ' is-active' : ''}`}
-                  onClick={() => setCategory(null)}
-                >
-                  All
-                </button>
-                {categories.map(([slug, title]) => (
+                {[['', 'All'], ...categories].map(([slug, title]) => (
                   <button
                     key={slug}
                     type="button"
-                    className={`blog-chip${category === slug ? ' is-active' : ''}`}
-                    onClick={() => setCategory(slug)}
+                    className="blog-chip"
+                    aria-pressed={(category ?? '') === slug}
+                    onClick={() => setCategory(slug || null)}
                   >
                     {title}
                   </button>
@@ -125,12 +117,15 @@ export function BlogIndexClient({
             ) : null}
           </div>
 
-          <h2 id="blog-latest-heading" className="display section-title blog-latest-title">
-            Latest articles
+          <h2 id="blog-latest-heading" className="h-section" style={{ marginBottom: 28 }}>
+            {query || category ? 'Matching articles' : 'Latest articles'}
           </h2>
 
+          <p className="visually-hidden" role="status">
+            {filtered.length} articles
+          </p>
           {slice.length === 0 ? (
-            <p className="blog-empty">No articles match your search yet.</p>
+            <p className="muted">No articles match. Try a different word or category.</p>
           ) : (
             <div className="blog-grid">
               {slice.map((p) => (
@@ -140,13 +135,9 @@ export function BlogIndexClient({
           )}
 
           {canLoadMore ? (
-            <div className="blog-load-more-wrap">
-              <button
-                type="button"
-                className="btn-pill-outline"
-                onClick={() => setVisible((v) => v + PAGE_SIZE)}
-              >
-                Load more
+            <div className="actions">
+              <button type="button" className="btn btn-secondary" onClick={() => setVisible((v) => v + PAGE_SIZE)}>
+                Load more articles
               </button>
             </div>
           ) : null}

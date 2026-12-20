@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/data/site';
-import { INDUSTRY_SOLUTIONS } from '@/data/solutions';
+import { SOLUTIONS } from '@/data/solutions';
 import { getPublishedPosts } from '@/lib/sanity/posts';
 
 export const dynamic = 'force-static';
@@ -19,7 +19,7 @@ const CORE_ROUTES = [
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date('2026-11-28T00:00:00.000Z');
+  const now = new Date('2026-12-20T00:00:00.000Z');
   let blogPosts: Awaited<ReturnType<typeof getPublishedPosts>> = [];
   try {
     blogPosts = await getPublishedPosts();
@@ -41,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             : 0.7,
   }));
 
-  const industryEntries: MetadataRoute.Sitemap = INDUSTRY_SOLUTIONS.map((ind) => ({
+  const industryEntries: MetadataRoute.Sitemap = SOLUTIONS.map((ind) => ({
     url: `${SITE.domain}/solutions/${ind.slug}/`,
     lastModified: now,
     changeFrequency: 'monthly',

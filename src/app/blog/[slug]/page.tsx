@@ -8,7 +8,6 @@ import { BlogAuthorByline } from '@/components/blog/BlogAuthorByline';
 import { BlogPostProse } from '@/components/blog/BlogPostProse';
 import { BlogRelatedPosts } from '@/components/blog/BlogRelatedPosts';
 import { BlogShareLinks } from '@/components/blog/BlogShareLinks';
-import { ArrowRightIcon } from '@/components/Icons';
 import { urlForImage } from '@/lib/sanity/images';
 import { estimateReadingMinutes, portableTextToPlainText } from '@/lib/sanity/plainText';
 import {
@@ -23,6 +22,14 @@ export const dynamic = 'force-static';
 export const dynamicParams = false;
 
 const PLACEHOLDER_SLUG = '__no_posts__';
+
+/** Articles whose related product is Bien Vitalis; the rest point to Bien Elevate. */
+const VITALIS_ARTICLES = new Set([
+  'ssl-certificate-expired-on-a-sunday',
+  'on-call-alerts-people-actually-answer',
+  'status-page-customers-can-trust',
+  'customers-found-the-outage-first',
+]);
 
 export function generateStaticParams() {
   try {
@@ -113,53 +120,57 @@ export default async function BlogArticlePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <article className="blog-article">
-        <header className="sub-hero blog-article-header">
-          <div className="container-x">
+      <article>
+        <header className="page-hero">
+          <div className="wrap wrap-narrow">
             <nav className="breadcrumb" aria-label="Breadcrumb">
               <Link href="/">Home</Link>
               <span aria-hidden="true">/</span>
               <Link href="/blog/">Blog</Link>
-              <span aria-hidden="true">/</span>
-              <span>{post.title}</span>
+              {category ? (
+                <>
+                  <span aria-hidden="true">/</span>
+                  <span>{category.title}</span>
+                </>
+              ) : null}
             </nav>
-            {category ? <span className="blog-card-category">{category.title}</span> : null}
-            <h1 className="display sub-hero-title blog-article-title">{post.title}</h1>
-            <p className="sub-hero-lede blog-article-intro">{post.excerpt}</p>
-            <BlogAuthorByline
-              author={post.author}
-              date={post.publishedAt}
-              readingMinutes={readingMinutes}
-            />
+            <h1 className="h-page">{post.title}</h1>
+            <p className="lede">{post.excerpt}</p>
+            <BlogAuthorByline author={post.author} date={post.publishedAt} readingMinutes={readingMinutes} />
           </div>
         </header>
 
-        {cover ? (
-          <div className="blog-article-cover-wrap">
-            <div className="container-x">
-              <img
-                className="blog-article-cover"
-                src={cover}
-                alt={post.cover?.alt || post.title}
-                width={1200}
-                height={675}
-                loading="eager"
-                decoding="async"
-              />
-            </div>
-          </div>
-        ) : null}
-
-        <div className="container-x blog-article-content">
+        <div className="wrap wrap-narrow">
+          {cover ? (
+            <img
+              className="blog-cover"
+              src={cover}
+              alt={post.cover?.alt || post.title}
+              width={1200}
+              height={675}
+              loading="eager"
+              decoding="async"
+            />
+          ) : null}
           <BlogPostProse value={post.body} />
           <BlogShareLinks title={post.title} url={canonical} />
-          <Link href="/blog/" className="inline-link arrow-right blog-back">
-            Back to Insights &amp; Ideas
-            <ArrowRightIcon size={14} />
-          </Link>
+          <div className="link-row" style={{ marginBottom: 56 }}>
+            <Link href="/blog/" className="link">
+              All articles
+            </Link>
+            {VITALIS_ARTICLES.has(post.slug) ? (
+              <Link href="/vitalis/" className="link">
+                Explore Bien Vitalis
+              </Link>
+            ) : (
+              <Link href="/solutions/" className="link">
+                Explore conversation practice with Bien Elevate
+              </Link>
+            )}
+          </div>
         </div>
 
-        <div className="container-x">
+        <div className="wrap">
           <BlogRelatedPosts posts={indexRelated} />
         </div>
       </article>

@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import React from 'react';
-import { ArrowRightIcon } from '@/components/Icons';
 import type { BlogSearchIndexPost } from '@/lib/sanity/types';
 
 export function BlogPostCard({ post }: { post: BlogSearchIndexPost }) {
@@ -19,12 +18,12 @@ export function BlogPostCard({ post }: { post: BlogSearchIndexPost }) {
         )}
       </Link>
       <div className="blog-card-body">
-        {category ? <span className="blog-card-category">{category}</span> : null}
-        <h3 className="blog-card-title">
+        {category ? <span className="blog-category">{category}</span> : null}
+        <h3 className="h-item">
           <Link href={`/blog/${post.slug}/`}>{post.t}</Link>
         </h3>
         <p className="blog-card-excerpt">{post.e}</p>
-        <p className="blog-card-meta">
+        <p className="blog-meta">
           {post.authorName ? <span>{post.authorName}</span> : null}
           {date ? (
             <>
@@ -35,10 +34,6 @@ export function BlogPostCard({ post }: { post: BlogSearchIndexPost }) {
           <span aria-hidden="true"> · </span>
           <span>{post.readingMinutes} min</span>
         </p>
-        <Link href={`/blog/${post.slug}/`} className="inline-link arrow-right blog-card-cta">
-          Read article
-          <ArrowRightIcon size={14} />
-        </Link>
       </div>
     </article>
   );

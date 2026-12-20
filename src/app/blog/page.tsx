@@ -9,9 +9,9 @@ import type { BlogSearchIndex } from '@/lib/sanity/types';
 import { SITE } from '@/data/site';
 
 export const metadata: Metadata = {
-  title: 'Insights & Ideas',
+  title: 'Blog',
   description:
-    'Articles on workplace communication, AI roleplay, learning, and responsible AI from Bien Technologies.',
+    'Practical articles on conversation practice, digital service reliability and responsible AI from Bien Technologies.',
   alternates: { canonical: `${SITE.domain}/blog/` },
 };
 
@@ -32,18 +32,16 @@ export default async function BlogPage() {
 
   return (
     <>
-      <section className="sub-hero" aria-labelledby="blog-hub-heading">
-        <div className="container-x sub-hero-grid">
-          <div>
-            <span className="line-eyebrow">Blog</span>
-            <h1 id="blog-hub-heading" className="display sub-hero-title">
-              Insights <span className="iris">&amp; Ideas</span>
-            </h1>
-            <p className="sub-hero-lede">
-              Practical thinking on workplace conversations, learning, and responsible AI—aligned with
-              Elevate, Vitalis, and how teams actually work.
-            </p>
-          </div>
+      <section className="page-hero" aria-labelledby="blog-hub-heading">
+        <div className="wrap">
+          <span className="kicker">Resources</span>
+          <h1 id="blog-hub-heading" className="h-page">
+            Practical guidance for people and operations teams
+          </h1>
+          <p className="lede">
+            Articles on conversation practice, digital service reliability and using AI responsibly at
+            work.
+          </p>
         </div>
       </section>
 
