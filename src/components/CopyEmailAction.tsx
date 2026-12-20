@@ -88,7 +88,7 @@ export function CopyEmailAction({
         ) : (
           hasForm
             ? 'Prefer not to use your mail app? Use the form below.'
-            : 'Direct email and phone only. No form that vanishes into a queue.'
+            : 'Email or call us directly. A person on our team will reply.'
         )}
       </div>
     </div>
