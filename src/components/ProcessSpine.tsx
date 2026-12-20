@@ -96,10 +96,10 @@ export function ProcessSpine() {
         <div className="section-head-center" data-reveal>
           <span className="center-eyebrow">How teams roll out Bien</span>
           <h2 id="steps-heading" className="display section-title">
-            From first priority to ready teams in <span className="iris">four calm stages.</span>
+            Start with one hard conversation. <span className="iris">Grow from there.</span>
           </h2>
           <p className="section-lede">
-            No months-long implementation theatre. Start with one high-value team or role and expand cleanly as capability becomes visible.
+            Pick one team and one moment they dread. Practise it, get coaching, then add the next.
           </p>
         </div>
 

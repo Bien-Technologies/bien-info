@@ -40,11 +40,11 @@ export function ProductShowcaseCinema() {
         <div className="section-head-center" data-reveal>
           <span className="center-eyebrow">Watch it work · Flagship showcase</span>
           <h2 id="cinema-heading" className="display section-title">
-            See Bien Elevate{' '}
-            <span className="iris">work</span>
+            Reading a script isn&rsquo;t practice.{' '}
+            <span className="iris">Answering back is.</span>
           </h2>
           <p className="section-lede">
-            A short walkthrough: practice and coaching in Elevate.
+            Pick a moment, talk it through, and hear how it went.
           </p>
         </div>
 

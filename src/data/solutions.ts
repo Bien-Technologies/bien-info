@@ -44,17 +44,17 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     shortName: 'BFSI & Banking',
     name: 'Banking & Financial Services (BFSI)',
     navSub: 'Loan pitches, collections & clear disclosures',
-    seoTitle: 'BFSI & Banking: Elevate roleplay',
+    seoTitle: 'Banking Conversation Training with AI Roleplay',
     seoDescription:
-      'Branch and lending teams: customer conversation practice in Elevate.',
+      'Rehearse fee queries, collections and lending conversations with AI roleplay. Get coaching feedback after every try.',
     eyebrow: 'Industry solution · BFSI & Banking',
-    headline: 'Clear conversations and confident',
-    headlineAccent: 'advice across every branch.',
-    lede: 'One unclear disclosure costs trust. Elevate rehearses lending, collections, and branch conversations before go-live.',
+    headline: 'Banking conversation practice that',
+    headlineAccent: 'makes hard questions easier to answer.',
+    lede: 'Fee queries, collections, lending pushback. Your teams rehearse them with AI roleplay and get feedback before a real customer is on the line.',
     accent: 'cobalt',
-    stakesTitle: 'Why slide decks fail on the branch floor',
+    stakesTitle: 'Knowing the policy isn’t explaining it',
     stakesCopy:
-      'Rates and policies shift often; customers bring real pressure. Slide decks rarely prepare teams for collections or loan negotiations.',
+      'Rates and terms change often, and customers push. Reading the circular does not prepare anyone for that conversation.',
     useCases: [
       {
         title: 'Loan and card conversations',
@@ -108,17 +108,17 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     shortName: 'Insurance',
     name: 'Insurance',
     navSub: 'Delicate claims, disclosures & renewals',
-    seoTitle: 'Insurance Roleplay Practice: Elevate',
+    seoTitle: 'Insurance Roleplay Practice for Claims & Renewals',
     seoDescription:
-      'Life, health, motor, and general insurance: claims and disclosure practice in Elevate.',
+      'Practise claims, disclosure and renewal conversations with AI roleplay and get feedback on empathy, accuracy and phrasing.',
     eyebrow: 'Industry solution · Insurance',
-    headline: 'Empathy at claims time. Clarity',
-    headlineAccent: 'before a policy is signed.',
-    lede: 'Claims, disclosures, and renewals need empathy and accuracy. Elevate rehearses the calls that protect trust.',
+    headline: 'Insurance roleplay that prepares advisers',
+    headlineAccent: 'for claim-day emotions.',
+    lede: 'Partial approvals, exclusions, premium increases. Practise saying the difficult part clearly and kindly before a policyholder hears it.',
     accent: 'amber',
-    stakesTitle: 'Every misstated exclusion becomes a future dispute',
+    stakesTitle: 'A clause number isn’t an explanation',
     stakesCopy:
-      'Complex wording meets emotional customers. Teams need safe practice for hard conversations.',
+      'Complex wording meets an upset family. Advisers need somewhere safe to practise that moment first.',
     useCases: [
       {
         title: 'Delicate and disputed claims calls',
@@ -172,17 +172,17 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     shortName: 'Automobile',
     name: 'Automobile & Dealerships',
     navSub: 'Showroom walk-ins & service estimates',
-    seoTitle: 'Dealership Roleplay Practice: Elevate',
+    seoTitle: 'Car Dealership Sales & Service Roleplay Practice',
     seoDescription:
-      'Showroom and service advisors: walk-in and estimate conversations in Elevate.',
+      'Rehearse walk-ins, trade-in negotiations and service estimate pushback with AI roleplay and quick coaching.',
     eyebrow: 'Industry solution · Automobile',
-    headline: 'Turn every showroom walk-in and',
-    headlineAccent: 'service bay into lasting loyalty.',
-    lede: 'Buyers arrive informed. Elevate rehearses trade-ins and estimate conversations.',
+    headline: 'Showroom practice that keeps',
+    headlineAccent: 'the price talk steady.',
+    lede: 'Discount demands, trade-in gaps, service estimates. Advisers rehearse them between customers and walk back onto the floor ready.',
     accent: 'amber',
-    stakesTitle: 'Great vehicles still lose deals in five awkward minutes',
+    stakesTitle: 'Product knowledge isn’t objection handling',
     stakesCopy:
-      'Launches and EV shifts leave little margin for guesswork. Networks need fast readiness plus practice for price and repair talks.',
+      'Buyers arrive with rival quotes. Knowing the variant sheet does not stop a nervous discount.',
     useCases: [
       {
         title: 'Showroom walk-ins and variant framing',
@@ -236,17 +236,17 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     shortName: 'Education & Universities',
     name: 'Education & Universities',
     navSub: 'Admissions, parent talks & campus placements',
-    seoTitle: 'Education & Universities: Elevate',
+    seoTitle: 'Interview & Viva Practice with AI Roleplay',
     seoDescription:
-      'Schools and universities: placement, admissions, or parent conversations in Elevate.',
+      'Students rehearse placement interviews and vivas, staff rehearse parent conversations, with feedback after every session.',
     eyebrow: 'Industry solution · Education & Universities',
-    headline: 'Prepare students for careers and',
-    headlineAccent: 'staff for every family conversation.',
-    lede: 'Counsellors need parent conversations; students need interview clarity. Elevate rehearses vivas and panels privately.',
+    headline: 'Speaking practice that helps students',
+    headlineAccent: 'find their words.',
+    lede: 'Placement interviews, vivas, parent meetings. Students and staff rehearse in private and hear what to sharpen before it matters.',
     accent: 'cobalt',
-    stakesTitle: 'Academic marks alone rarely win the interview room',
+    stakesTitle: 'Good marks aren’t interview confidence',
     stakesCopy:
-      'Strong grades do not guarantee interview poise. Staff and students need safe, repeatable conversation practice.',
+      'A strong transcript does not answer a follow-up question. Speaking does, and speaking takes practice.',
     useCases: [
       {
         title: 'Campus placement interview practice',
@@ -306,17 +306,17 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     shortName: 'Aviation',
     name: 'Aviation & Airport Operations',
     navSub: 'Gate delays, rebooking & de-escalation',
-    seoTitle: 'Aviation Frontline: Elevate',
+    seoTitle: 'Airline & Airport De-escalation Practice',
     seoDescription:
-      'Airport and airline teams: de-escalation practice in Elevate.',
+      'Rehearse gate delays, missed connections and baggage disputes with AI roleplay and coaching on calm, clear phrasing.',
     eyebrow: 'Industry solution · Aviation',
-    headline: 'Calm composure at the gate when',
-    headlineAccent: 'every minute is under pressure.',
-    lede: 'Delays and missed connections happen in public. Elevate rehearses calm passenger updates and de-escalation.',
+    headline: 'Passenger-service practice for delays,',
+    headlineAccent: 'rebookings and tense moments.',
+    lede: 'A cancelled flight and a long queue leave no time to think. Frontline teams rehearse the update and the de-escalation before the shift.',
     accent: 'emerald',
-    stakesTitle: 'When a flight delays, tone matters as much as policy',
+    stakesTitle: 'A policy slide isn’t a calm voice',
     stakesCopy:
-      'Teams must apply rebooking rules while defusing queues in seconds. Classroom refreshers fade without practice.',
+      'Teams must apply rebooking rules while a queue gets louder. That is a speaking skill, and it improves with practice.',
     useCases: [
       {
         title: 'Gate delays and missed connections',
@@ -370,17 +370,17 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     shortName: 'Enterprise Teams',
     name: 'Enterprise Sales, Support & Leadership',
     navSub: 'Sales, support, retail, healthcare & managers',
-    seoTitle: 'Enterprise Sales, Support & Managers: Elevate',
+    seoTitle: 'Sales, Support & Manager Roleplay Practice',
     seoDescription:
-      'B2B sales, support, retail, healthcare, and managers: Elevate roleplay in text, voice, or video.',
+      'Practise price objections, service recovery and feedback conversations with AI roleplay in text, voice or video.',
     eyebrow: 'Industry solution · Enterprise & Cross-Sector',
-    headline: 'Ready teams across sales, support,',
-    headlineAccent: 'retail, healthcare and leadership.',
-    lede: 'Onboarding, sales, support, and management conversations scale poorly when expertise stays in a few people. Elevate makes readiness repeatable.',
+    headline: 'Objection practice your team can repeat',
+    headlineAccent: 'before it matters.',
+    lede: 'Discounts, escalations, performance reviews. Sales, support and managers rehearse the conversation with an AI counterpart that pushes back.',
     accent: 'cobalt',
-    stakesTitle: 'Growth slows whenever capability lives in only a few people',
+    stakesTitle: 'Watching a call isn’t learning to run one',
     stakesCopy:
-      'Scaling quality means every team member can practise and improve—not only your top performers.',
+      'Shadowing shows what good sounds like. Only saying it yourself, against real pushback, builds it.',
     useCases: [
       {
         title: 'Sales discovery and objection handling',
@@ -504,10 +504,22 @@ export const SHOWCASE_REELS: ShowcaseReel[] = [
 export const HOME_FAQS = [
   {
     q: 'What is Bien Elevate?',
-    a: 'Bien Elevate lets people practise realistic workplace conversations in text, voice, or video, with structured feedback after each session.',
+    a: 'An AI roleplay practice tool for workplace conversations. You talk in text, voice, or video, the counterpart pushes back, and you get coaching after each session.',
   },
   {
-    q: 'Which industries do you support?',
+    q: 'Can we try it before talking to sales?',
+    a: 'Yes. You can start a practice conversation free at bienelevate.com.',
+  },
+  {
+    q: 'Does it replace our trainers or managers?',
+    a: 'No. It adds practice between coaching sessions, so people arrive better prepared.',
+  },
+  {
+    q: 'What does Bien Vitalis watch?',
+    a: 'Websites, APIs, SSL certificates, domains and servers, with alerting, on-call schedules and status pages.',
+  },
+  {
+    q: 'Which industries is it for?',
     a: 'Banking and financial services, insurance, automotive, education, aviation, and enterprise sales, support, and management teams—with your own playbooks where you provide them.',
   },
   {

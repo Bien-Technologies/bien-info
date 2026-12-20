@@ -26,7 +26,7 @@ export default function CompanyPage() {
               Useful first. <span className="iris">Impressive second.</span>
             </h1>
             <p className="sub-hero-lede">
-              A Delhi-NCR product company building Elevate and Vitalis on one engineering core—with human judgement in front.
+              We build for two moments you cannot redo: the hard conversation and the system that just went down. Elevate and Vitalis are made in Delhi-NCR, with people in charge.
             </p>
             <div className="hero-actions">
               <MagneticButton href="/contact/" label="Talk to the Bien team" />
@@ -59,7 +59,7 @@ export default function CompanyPage() {
               </span>
               <h3>Two products on one platform</h3>
               <p>
-                Elevate for workplace conversation practice. Vitalis for uptime and ops.
+                Elevate gets people ready to say it. Vitalis tells teams when something stops working.
               </p>
               <div style={{ marginTop: '12px', display: 'flex', flexWrap: 'wrap', gap: '12px 20px', alignItems: 'center' }}>
                 <a
@@ -105,7 +105,7 @@ export default function CompanyPage() {
                 Start a direct <span className="iris">conversation.</span>
               </h2>
               <p className="contact-card-copy">
-                Email or call about Elevate, Vitalis, or platform architecture.
+                Bring us the call your team dreads or the outage you never want to repeat.
               </p>
             </div>
             <CopyEmailAction subject="Bien Technologies enquiry" />

@@ -9,7 +9,7 @@ import { CopyEmailAction } from '@/components/CopyEmailAction';
 import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon } from '@/components/Icons';
 
 export const metadata: Metadata = {
-  title: 'Industry Solutions: Bien Elevate',
+  title: 'AI Roleplay Practice by Industry',
   description:
     'Six sector guides—BFSI, insurance, automobile, education, aviation, and enterprise—with Elevate conversation practice.',
   alternates: { canonical: 'https://bientechnologies.com/solutions/' },
@@ -41,19 +41,19 @@ const SOLUTIONS_JSON_LD = {
 const FUNCTIONAL_GOALS = [
   {
     title: 'Sales & revenue teams',
-    desc: 'Discovery and objections in Elevate before pipeline calls.',
+    desc: 'Hear the price objection in practice, not for the first time on a live deal.',
   },
   {
     title: 'Customer care, claims & collections',
-    desc: 'Policy clarity and calm, empathetic practice for difficult calls.',
+    desc: 'Stay calm and clear when the caller is neither.',
   },
   {
     title: 'Faster new-hire onboarding',
-    desc: 'Private conversation practice before day one.',
+    desc: 'Let new hires make their first mistakes where no customer can hear.',
   },
   {
     title: 'Managers & campus readiness',
-    desc: 'Performance reviews and interview prep in a private practice space.',
+    desc: 'Rehearse the review or the interview you keep putting off.',
   },
 ] as const;
 
@@ -76,10 +76,10 @@ export default function SolutionsHubPage() {
 
             <span className="line-eyebrow">Industry solutions &amp; use cases</span>
             <h1 id="solutions-hub-heading" className="display sub-hero-title">
-              Ready teams for the moments <span className="iris">your sector depends on.</span>
+              Practice for the calls <span className="iris">your sector cannot fumble.</span>
             </h1>
             <p className="sub-hero-lede">
-              Elevate rehearses the conversations—across six frontline sectors.
+              Banking, insurance, automotive, education, aviation and enterprise teams rehearse their own hard moments in Bien Elevate.
             </p>
             <div className="hero-actions">
               <MagneticButton href="/contact/?product=suite" label="Book an industry walkthrough" />
@@ -116,7 +116,7 @@ export default function SolutionsHubPage() {
               Six sectors. <span className="iris">Concrete everyday use cases.</span>
             </h2>
             <p className="section-lede">
-              Open a sector guide for use cases and Elevate practice moments.
+              Pick your sector and see the conversations your team can rehearse.
             </p>
           </div>
 
@@ -182,7 +182,7 @@ export default function SolutionsHubPage() {
                 See Bien shaped around <span className="iris">your real team.</span>
               </h2>
               <p className="contact-card-copy">
-                Tell us your roles and frontline moments—we will prepare a focused walkthrough.
+                Name the conversation your team dreads. We will show you how to practise it.
               </p>
             </div>
             <CopyEmailAction subject="Bien industry solutions walkthrough" />

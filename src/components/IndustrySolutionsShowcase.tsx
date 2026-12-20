@@ -38,11 +38,11 @@ export function IndustrySolutionsShowcase() {
         <div className="section-head-center" data-reveal>
           <span className="center-eyebrow">Solutions by industry &amp; use case</span>
           <h2 id="solutions-heading" className="display section-title">
-            Built for the conversations{' '}
-            <span className="iris">your industry runs on.</span>
+            Practise the conversations{' '}
+            <span className="iris">your industry actually has.</span>
           </h2>
           <p className="section-lede">
-            Six sectors. Real pushback. Clearer phrasing.
+            Six sectors, real pushback, and a better way to say it every time.
           </p>
         </div>
 

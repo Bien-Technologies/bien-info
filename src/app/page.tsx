@@ -18,9 +18,9 @@ import { ProductBrandLogo } from '@/components/ProductBrandLogo';
 import { ArrowRightIcon, ArrowUpRightIcon, PlayCircleIcon } from '@/components/Icons';
 
 export const metadata: Metadata = {
-  title: 'Bien Technologies | AI conversation practice & uptime monitoring',
+  title: 'AI Roleplay Practice & Uptime Monitoring | Bien Technologies',
   description:
-    'Bien Elevate for AI workplace roleplay and coaching. Bien Vitalis for uptime monitoring. Built in India for global teams.',
+    'Rehearse tough conversations with AI roleplay and coaching in Bien Elevate. Monitor sites and APIs and alert your on-call team with Bien Vitalis.',
   alternates: { canonical: 'https://bientechnologies.com/' },
 };
 
@@ -53,37 +53,37 @@ export default function HomePage() {
 
         <div className="container-x hero-grid">
           <div>
-            <span className="line-eyebrow">Conversation practice · uptime monitoring · practical AI</span>
+            <span className="line-eyebrow">AI roleplay practice · uptime monitoring</span>
 
             <h1 id="hero-heading" className="display hero-title">
               <span className="word-mask">
                 <span className="word-inner" style={{ '--d': '40ms' } as React.CSSProperties}>
-                  Build the skill.
+                  Rehearse the call.
                 </span>
               </span>
               <br />
               <span className="word-mask">
                 <span className="word-inner" style={{ '--d': '130ms' } as React.CSSProperties}>
-                  Rehearse the{' '}
+                  Catch the
                 </span>
-              </span>
+              </span>{' '}
               <span className="word-mask">
                 <span className="word-inner iris" style={{ '--d': '220ms' } as React.CSSProperties}>
-                  moment.
+                  outage.
                 </span>
               </span>
             </h1>
 
             <p className="hero-lede">
-              Bien Elevate lets your team practise the conversations that matter—in text, voice, or video—before the stakes are real.
+              Bien Elevate lets your team rehearse hard conversations with an AI counterpart and get coaching after every try. Bien Vitalis watches your sites and APIs and alerts whoever is on call.
             </p>
 
             <div className="hero-actions">
-              <MagneticButton href="/contact/?product=suite" label="Book a suite walkthrough" />
+              <MagneticButton href="/contact/?product=suite" label="Book a walkthrough" />
 
               <a className="btn-pill-outline" href="#showcase-cinema">
                 <PlayCircleIcon size={16} />
-                <span>Watch how it works</span>
+                <span>See how it works</span>
               </a>
             </div>
 
@@ -94,12 +94,12 @@ export default function HomePage() {
               </span>
               <span>
                 <i aria-hidden="true" />
-                People stay in control of every decision
+                You decide. AI only coaches and alerts.
               </span>
             </div>
 
             <a className="hero-scroll-hook" href="#showcase-cinema">
-              <span>Watch Bien Elevate in action</span>
+              <span>Hear the objection before your customer says it</span>
               <span className="cue-arrow" aria-hidden="true">
                 &darr;
               </span>
@@ -125,11 +125,11 @@ export default function HomePage() {
           <div className="section-head-center" data-reveal>
             <span className="center-eyebrow">Product suite</span>
             <h2 id="products-heading" className="display section-title">
-              Two products for{' '}
-              <span className="iris">readiness.</span>
+              Two products.{' '}
+              <span className="iris">Fewer bad surprises.</span>
             </h2>
             <p className="section-lede">
-              Elevate for workplace practice and coaching. Vitalis for uptime and operations.
+              One gets your people ready for the conversation. One tells you when your systems stop answering.
             </p>
           </div>
 
@@ -144,9 +144,9 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <h3 className="display product-tagline">Practise the conversation. Walk in ready.</h3>
+              <h3 className="display product-tagline">Say it once in practice before it counts.</h3>
               <p className="product-desc">
-                AI roleplay with structured feedback on clarity, tone, and phrasing—before customers, candidates, or teams hear you.
+                Price objections, angry callers, hard feedback. Rehearse them with an AI counterpart and hear what to change on clarity, tone, and phrasing.
               </p>
 
               <div className="product-well">
@@ -218,19 +218,19 @@ export default function HomePage() {
                 <li>
                   <span className="beat-num">01</span>
                   <span>
-                    <strong>Choose the moment</strong>
+                    <strong>Pick the moment</strong>
                   </span>
                 </li>
                 <li>
                   <span className="beat-num">02</span>
                   <span>
-                    <strong>Practise in text, voice, or video</strong>
+                    <strong>Talk it through in text, voice, or video</strong>
                   </span>
                 </li>
                 <li>
                   <span className="beat-num">03</span>
                   <span>
-                    <strong>Get coaching you can act on</strong>
+                    <strong>Hear how it went, then try again</strong>
                   </span>
                 </li>
               </ul>
@@ -269,9 +269,9 @@ export default function HomePage() {
             </div>
 
             <div className="vitalis-sec-copy">
-              <h3 className="display">Know when systems fail—before customers do.</h3>
+              <h3 className="display">3:10 AM. Checkout stops answering.</h3>
               <p>
-                Multi-region uptime, certificates, on-call, and status pages for operations teams.
+                Vitalis spots the failure, alerts whoever is on call, and helps you keep customers informed.
               </p>
             </div>
 
@@ -304,11 +304,11 @@ export default function HomePage() {
           <div data-reveal>
             <span className="line-eyebrow">Common questions</span>
             <h2 id="faq-heading" className="display section-title" style={{ textAlign: 'left' }}>
-              Straight answers before{' '}
-              <span className="iris">you book a call.</span>
+              Questions teams ask{' '}
+              <span className="iris">before they try it.</span>
             </h2>
             <p className="section-lede" style={{ textAlign: 'left' }}>
-              Common questions from L&amp;D and leadership before a walkthrough.
+              Straight answers. No sales deck needed.
             </p>
             <div style={{ marginTop: '24px', display: 'flex', flexWrap: 'wrap', gap: '12px 20px', alignItems: 'center' }}>
               <Link className="inline-link arrow-right" href="/solutions/">
@@ -335,10 +335,10 @@ export default function HomePage() {
             <div>
               <span className="line-eyebrow">Talk directly to the team</span>
               <h2 id="contact-heading" className="display contact-card-title">
-                See Bien on <span className="iris">your scenarios</span>
+                Bring us your <span className="iris">toughest call.</span>
               </h2>
               <p className="contact-card-copy">
-                Email or call us for Elevate, Vitalis, or sector walkthroughs.
+                Tell us the conversation that worries your team, or the system you cannot afford to lose. We will walk you through it.
               </p>
               <p className="contact-office-line">
                 <strong>Office:</strong> {SITE.addressFull}

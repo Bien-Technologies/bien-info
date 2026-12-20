@@ -4,11 +4,32 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { SITE, elevateUrl } from '@/data/site';
 import { getIndustryBySlug } from '@/data/solutions';
-import { MagneticButton } from './MagneticButton';
 import { CopyEmailAction } from './CopyEmailAction';
-import { ContactForm, HAS_CONTACT_FORM } from './ContactForm';
+import { ContactForm, HAS_CONTACT_FORM, type Interest } from './ContactForm';
 import { ProductBrandLogo } from './ProductBrandLogo';
 import { ArrowRightIcon, ArrowUpRightIcon } from './Icons';
+import { FaqAccordion } from './FaqAccordion';
+
+const NEXT_STEPS = [
+  { title: 'Tell us what you need', desc: 'A few lines about your team, your conversations or your systems is enough.' },
+  { title: 'We reply by email', desc: 'A person on our team reads it and writes back with any questions.' },
+  { title: 'See it on your scenario', desc: 'We walk you through the product using the situation you described.' },
+];
+
+const CONTACT_FAQS = [
+  {
+    q: 'What should I include in my message?',
+    a: 'Your company, team size, which product you are looking at and the conversation or system that matters most to you.',
+  },
+  {
+    q: 'Can I try BienElevate before talking to you?',
+    a: 'Yes. You can start a practice conversation free at bienelevate.com.',
+  },
+  {
+    q: 'What happens to my details?',
+    a: 'We use them only to reply to you. The privacy policy explains how the form is handled.',
+  },
+];
 
 export function ContactClient() {
   const [product, setProduct] = useState<string | null>(null);
@@ -50,42 +71,77 @@ export function ContactClient() {
             ? 'Email, call, or send your query using the form below.'
             : 'Email or call the team directly. No contact form black box.';
 
-  const mailtoPrimary = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
+  const interest: Interest = isVitalis
+    ? 'BienVitalis'
+    : product === 'suite' && !industry
+      ? 'Both products'
+      : 'BienElevate';
 
   return (
     <>
-      <section className="sub-hero" aria-labelledby="contact-page-heading">
-        <div className="container-x sub-hero-grid">
-          <div>
-            <span className="line-eyebrow">Direct contact</span>
-            <h1 id="contact-page-heading" className="display sub-hero-title">
+      <section className="cx-hero" aria-labelledby="contact-page-heading">
+        <div className="container-x cx-grid">
+          <div className="cx-intro">
+            <span className="cx-eyebrow">Contact Bien Technologies</span>
+            <h1 id="contact-page-heading" className="display cx-title">
               {contextHeading}
             </h1>
-            <p className="sub-hero-lede">{contextCopy}</p>
-            <div className="hero-actions">
-              <MagneticButton href={mailtoPrimary} label={`Email ${SITE.email}`} external />
-              <a className="btn-pill-outline" href={SITE.phoneHref}>
-                Call {SITE.phoneDisplay}
-              </a>
-            </div>
+            <p className="cx-lede">{contextCopy}</p>
+
+            <ol className="cx-steps">
+              {NEXT_STEPS.map((step, i) => (
+                <li key={step.title}>
+                  <span className="cx-step-num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h2>{step.title}</h2>
+                    <p>{step.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <dl className="cx-direct">
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`}>{SITE.email}</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Phone</dt>
+                <dd>
+                  <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>
+                </dd>
+              </div>
+            </dl>
           </div>
 
-          <CopyEmailAction subject={subject} hasForm={HAS_CONTACT_FORM} />
+          {HAS_CONTACT_FORM ? (
+            <ContactForm subject={subject} defaultInterest={interest} />
+          ) : (
+            <div className="cx-form">
+              <CopyEmailAction subject={subject} />
+            </div>
+          )}
         </div>
       </section>
 
-      <ContactForm subject={subject} />
-
-      <section className="section">
+      <section className="section section-white" aria-labelledby="contact-products-heading">
         <div className="container-x">
-          <div className="cards-3">
+          <div className="section-head-center">
+            <span className="center-eyebrow">Our products</span>
+            <h2 id="contact-products-heading" className="display section-title">
+              Know what you are <span className="iris">looking for?</span>
+            </h2>
+          </div>
+          <div className="cards-2 cx-products">
             <article className="info-card is-tinted">
-              <ProductBrandLogo product="elevate" variant="light" height={32} />
-              <h3>Bien Elevate practice</h3>
-              <p>
-                Book an Elevate walkthrough or start free practice at bienelevate.com.
-              </p>
-              <div style={{ marginTop: 'auto', paddingTop: '12px', display: 'flex', flexWrap: 'wrap', gap: '10px 18px' }}>
+              <ProductBrandLogo product="elevate" variant="light" height={36} />
+              <h3>AI roleplay practice for your team</h3>
+              <p>Rehearse sales, service and manager conversations, with coaching after every try.</p>
+              <div className="cx-links">
                 <a
                   className="inline-link"
                   href={elevateUrl('contact', 'contact-elevate-demo')}
@@ -107,58 +163,59 @@ export function ContactClient() {
               </div>
             </article>
 
-            <article className="info-card">
-              <ProductBrandLogo product="vitalis" variant="light" height={32} />
-              <h3>Bien Vitalis operations demo</h3>
-              <p>Multi-region uptime, certificates, on-call, status pages, and SLOs.</p>
-              <div style={{ marginTop: 'auto', paddingTop: '12px' }}>
+            <article className="info-card is-tinted">
+              <ProductBrandLogo product="vitalis" variant="light" height={36} />
+              <h3>Uptime monitoring and on-call</h3>
+              <p>Websites, APIs and certificates watched, with alerting, incidents and status pages.</p>
+              <div className="cx-links">
+                <Link className="inline-link arrow-right" href="/vitalis/">
+                  Explore Bien Vitalis
+                  <ArrowRightIcon size={14} />
+                </Link>
                 <a
                   className="inline-link arrow-right"
                   href={`mailto:${SITE.email}?subject=${encodeURIComponent('Bien Vitalis demo')}`}
                 >
-                  Email about Bien Vitalis
+                  Email about a demo
                   <ArrowRightIcon size={14} />
                 </a>
               </div>
             </article>
           </div>
+        </div>
+      </section>
 
-          <div className="cards-2" style={{ marginTop: '28px' }}>
-            <article className="info-card">
-              <span className="mono" style={{ fontSize: '11.5px', color: 'var(--brand-deep)', letterSpacing: '0.08em' }}>
-                REGISTERED OFFICE
-              </span>
-              <h3>Delhi-NCR studio &amp; office</h3>
-              <address style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '15px', color: 'var(--slate)' }}>
-                {SITE.addressLines.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </address>
-            </article>
+      <section className="section" aria-labelledby="contact-faq-heading">
+        <div className="container-x faq-layout">
+          <div>
+            <span className="line-eyebrow">Before you write</span>
+            <h2 id="contact-faq-heading" className="display section-title" style={{ textAlign: 'left' }}>
+              Common <span className="iris">questions.</span>
+            </h2>
 
-            <article className="info-card">
-              <span className="mono" style={{ fontSize: '11.5px', color: 'var(--brand-deep)', letterSpacing: '0.08em' }}>
-                SOLUTIONS &amp; RESPONSIBLE AI
-              </span>
-              <h3>Industry playbooks &amp; IT reviews</h3>
-              <p>
-                Six industry guides, plus Responsible AI and platform specifications.
-              </p>
-              <div style={{ marginTop: 'auto', paddingTop: '12px', display: 'flex', flexWrap: 'wrap', gap: '12px 18px' }}>
-                <Link className="inline-link arrow-right" href="/solutions/">
-                  Industry solutions
-                  <ArrowRightIcon size={14} />
-                </Link>
-                <Link className="inline-link arrow-right" href="/responsible-ai/">
-                  Responsible AI
-                  <ArrowRightIcon size={14} />
-                </Link>
-                <Link className="inline-link arrow-right" href="/platform/">
-                  IT platform specs
-                  <ArrowRightIcon size={14} />
-                </Link>
-              </div>
-            </article>
+            <h3 className="cx-office-title">Office</h3>
+            <address className="cx-address">
+              {SITE.addressLines.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </address>
+            <div className="cx-links">
+              <Link className="inline-link arrow-right" href="/solutions/">
+                Industry solutions
+                <ArrowRightIcon size={14} />
+              </Link>
+              <Link className="inline-link arrow-right" href="/responsible-ai/">
+                Responsible AI
+                <ArrowRightIcon size={14} />
+              </Link>
+              <Link className="inline-link arrow-right" href="/platform/">
+                IT platform specs
+                <ArrowRightIcon size={14} />
+              </Link>
+            </div>
+          </div>
+          <div>
+            <FaqAccordion items={CONTACT_FAQS} idPrefix="contact-faq" />
           </div>
         </div>
       </section>

@@ -9,7 +9,7 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
   title: {
-    default: 'Bien Technologies | AI conversation practice & uptime monitoring',
+    default: 'Bien Technologies | AI Roleplay Practice & Uptime Monitoring',
     template: '%s | Bien Technologies',
   },
   description:
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: 'en_GB',
     url: `${SITE.domain}/`,
-    title: 'Bien Technologies | AI conversation practice & uptime monitoring',
+    title: 'Bien Technologies | AI Roleplay Practice & Uptime Monitoring',
     description:
-      'Build the skill. Rehearse the moment. Elevate and Vitalis.',
+      'Rehearse the call. Catch the outage.',
     images: [
       {
         url: '/og/bien-og-1200x630.png',
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Bien Technologies | AI conversation practice & uptime monitoring',
+    title: 'Bien Technologies | AI Roleplay Practice & Uptime Monitoring',
     description:
-      'Build the skill. Rehearse the moment. Elevate and Vitalis.',
+      'Rehearse the call. Catch the outage.',
     images: ['/og/bien-og-1200x630.png'],
   },
   icons: {

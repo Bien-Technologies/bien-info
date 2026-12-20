@@ -20,10 +20,10 @@ export function ReadinessGapBand() {
         <div className="midnight-head" data-reveal>
           <span className="center-eyebrow">Why Bien is different</span>
           <h2 id="gap-heading" className="display section-title">
-            Most software ticks a box. <span className="warm-accent">Bien builds readiness.</span>
+            Most tools stop at the checklist. <span className="warm-accent">Bien starts at the real moment.</span>
           </h2>
           <p className="section-lede">
-            Scripts get read. Readiness comes when conversations are rehearsed.
+            Knowing the answer is not the same as saying it under pressure.
           </p>
         </div>
 

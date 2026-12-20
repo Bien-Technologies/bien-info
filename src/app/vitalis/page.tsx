@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { FaqAccordion } from '@/components/FaqAccordion';
 import React from 'react';
 import Link from 'next/link';
 import { VITALIS_NOT_IN_SCOPE } from '@/data/site';
@@ -9,11 +10,30 @@ import { ProductBrandLogo } from '@/components/ProductBrandLogo';
 import { ArrowRightIcon } from '@/components/Icons';
 
 export const metadata: Metadata = {
-  title: 'Bien Vitalis: Intelligent monitoring and uptime reliability',
+  title: 'Website, API & SSL Monitoring with On-Call: Bien Vitalis',
   description:
-    'Multi-region uptime, certificates, on-call, incidents, status pages, and SLOs—one monitoring workspace.',
+    'Monitor websites, APIs and SSL certificates, alert whoever is on call and keep customers updated with a status page.',
   alternates: { canonical: 'https://bientechnologies.com/vitalis/' },
 };
+
+const VITALIS_FAQS = [
+  {
+    q: 'What can Vitalis monitor?',
+    a: 'Websites, APIs, SSL certificates, domains and servers, including TCP, DNS, ICMP and heartbeat checks.',
+  },
+  {
+    q: 'How do you avoid false alarms?',
+    a: 'A failure is confirmed from more than one region before anyone is alerted.',
+  },
+  {
+    q: 'Who gets told when something breaks?',
+    a: 'Whoever your on-call schedule names, with escalation if nobody acknowledges.',
+  },
+  {
+    q: 'Can customers see what is happening?',
+    a: 'Yes. You can publish a public or private status page and post updates during an incident.',
+  },
+];
 
 const THREE_STEPS = [
   {
@@ -42,15 +62,15 @@ export default function VitalisPage() {
             <div style={{ marginBottom: '18px' }}>
               <ProductBrandLogo product="vitalis" variant="light" height={44} eager />
             </div>
-            <span className="line-eyebrow">Intelligent monitoring · Uninterrupted reliability</span>
+            <span className="line-eyebrow">Website, API, SSL and uptime monitoring</span>
             <h1 id="vitalis-heading" className="display sub-hero-title">
-              Downtime happens. <span className="iris">Know quickly.</span>
+              3:10 AM. <span className="iris">Your API stops answering.</span>
             </h1>
             <p className="sub-hero-lede">
-              Know when sites, portals, certificates, or domains fail—before customers do. Alerting, on-call, and status pages in one place.
+              Vitalis spots the failure, alerts whoever is on call, and helps you tell customers what is happening.
             </p>
             <div className="hero-actions">
-              <MagneticButton href="/contact/?product=vitalis" label="See Bien Vitalis in action" />
+              <MagneticButton href="/contact/?product=vitalis" label="See how it works" />
               <Link className="btn-pill-outline" href="/platform/">
                 Inspect shared platform
               </Link>
@@ -74,12 +94,12 @@ export default function VitalisPage() {
       <section className="section">
         <div className="container-x">
           <div className="section-head-center" data-reveal>
-            <span className="center-eyebrow">Is it down, or is it just you</span>
+            <span className="center-eyebrow">Hearing it from a customer is hearing it late</span>
             <h2 className="display section-title">
-              Watch, alert and <span className="iris">communicate clearly.</span>
+              Caught. Paged. <span className="iris">Customers told.</span>
             </h2>
             <p className="section-lede">
-              Customers learn about outages first. Certificates expire quietly. Vitalis connects detection to clear communication.
+              A page loads but the login behind it does not. A certificate expires on a Sunday. Vitalis is built to tell you first.
             </p>
           </div>
 
@@ -103,14 +123,28 @@ export default function VitalisPage() {
           <div className="section-head-center" data-reveal>
             <span className="center-eyebrow">In product scope today</span>
             <h2 id="vitalis-cap-heading" className="display section-title">
-              Every capability <span className="iris">under one roof.</span>
+              One place from first alert <span className="iris">to final update.</span>
             </h2>
             <p className="section-lede">
-              Checks, certificates, probes, on-call, incidents, status pages, SLOs, and automation—as explored below.
+              Checks and certificates, on-call and incidents, status pages and SLOs. Fewer tools to stitch together.
             </p>
           </div>
 
           <VitalisExplorer />
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="vitalis-faq-heading">
+        <div className="container-x faq-layout">
+          <div data-reveal>
+            <span className="line-eyebrow">Common questions</span>
+            <h2 id="vitalis-faq-heading" className="display section-title" style={{ textAlign: 'left' }}>
+              Before you <span className="iris">trust an alert.</span>
+            </h2>
+          </div>
+          <div data-reveal>
+            <FaqAccordion items={VITALIS_FAQS} idPrefix="vitalis-faq" />
+          </div>
         </div>
       </section>
 
@@ -126,7 +160,7 @@ export default function VitalisPage() {
                 What Bien Vitalis is not
               </h2>
               <p>
-                Focused on external reliability and incident coordination—not everything under observability:
+                Good tools say where they stop. Vitalis watches from the outside and does not try to be:
               </p>
               <ul className="check-list">
                 {VITALIS_NOT_IN_SCOPE.map((item) => (
@@ -163,10 +197,10 @@ export default function VitalisPage() {
             <div>
               <span className="line-eyebrow">Send us a message to start</span>
               <h2 className="display contact-card-title">
-                See Bien Vitalis <span className="iris">in action.</span>
+                Hear it from your monitor, <span className="iris">not your inbox.</span>
               </h2>
               <p className="contact-card-copy">
-                Tell us what you need to watch—we will arrange a direct walkthrough.
+                Tell us what you cannot afford to lose. We will show you how Vitalis watches it.
               </p>
             </div>
             <CopyEmailAction subject="Bien Vitalis demo" />
