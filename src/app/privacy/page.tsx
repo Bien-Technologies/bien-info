@@ -29,7 +29,7 @@ export default function PrivacyPage() {
         <div className="container-x prose-stack">
           <h2>What this website collects</h2>
           <p>
-            This site does not use advertising trackers or hidden lead-capture forms. Email and phone enquiries go directly to our team.
+            This site does not use advertising trackers or hidden lead-capture forms. Email and phone enquiries go directly to our team. If you use the form on our contact page, your name, email address and message are sent to our inbox through Web3Forms, a third-party form service.
           </p>
 
           <h2>Product workspaces</h2>

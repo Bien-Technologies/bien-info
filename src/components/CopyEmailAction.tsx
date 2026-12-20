@@ -7,11 +7,13 @@ import { ArrowRightIcon, CheckIcon } from './Icons';
 interface CopyEmailActionProps {
   subject?: string;
   compact?: boolean;
+  hasForm?: boolean;
 }
 
 export function CopyEmailAction({
   subject = 'Bien Technologies enquiry',
   compact = false,
+  hasForm = false,
 }: CopyEmailActionProps) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
@@ -84,7 +86,9 @@ export function CopyEmailAction({
             Done: {SITE.email} copied to clipboard
           </span>
         ) : (
-          'Direct email and phone only. No form that vanishes into a queue.'
+          hasForm
+            ? 'Prefer not to use your mail app? Use the form below.'
+            : 'Direct email and phone only. No form that vanishes into a queue.'
         )}
       </div>
     </div>

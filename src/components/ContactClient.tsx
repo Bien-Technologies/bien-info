@@ -6,6 +6,7 @@ import { SITE, elevateUrl } from '@/data/site';
 import { getIndustryBySlug } from '@/data/solutions';
 import { MagneticButton } from './MagneticButton';
 import { CopyEmailAction } from './CopyEmailAction';
+import { ContactForm, HAS_CONTACT_FORM } from './ContactForm';
 import { ProductBrandLogo } from './ProductBrandLogo';
 import { ArrowRightIcon, ArrowUpRightIcon } from './Icons';
 
@@ -52,7 +53,9 @@ export function ContactClient() {
         ? 'Email your learning, skill-mapping, or certificate goals—we will arrange a walkthrough.'
         : isVitalis
           ? 'Email what you need monitored—sites, portals, or certificates. Direct reply, no ticket queue.'
-          : 'Email or call the team directly. No contact form black box.';
+          : HAS_CONTACT_FORM
+            ? 'Email, call, or send your query using the form below.'
+            : 'Email or call the team directly. No contact form black box.';
 
   const mailtoPrimary = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
 
@@ -74,9 +77,11 @@ export function ContactClient() {
             </div>
           </div>
 
-          <CopyEmailAction subject={subject} />
+          <CopyEmailAction subject={subject} hasForm={HAS_CONTACT_FORM} />
         </div>
       </section>
+
+      <ContactForm subject={subject} />
 
       <section className="section">
         <div className="container-x">
