@@ -1,6 +1,6 @@
 # Bien Technologies website
 
-The marketing website for Bien Technologies and its products: **Bien Skilluna** (workforce learning and verified skills), **BienElevate** (AI voice roleplay) and **Bien Vitalis** (uptime monitoring).
+The marketing website for Bien Technologies and its products: **BienElevate** (AI voice roleplay) and **Bien Vitalis** (uptime monitoring).
 
 Built with [Next.js 15](https://nextjs.org/) (App Router), React 19 and TypeScript, and exported as a fully static site.
 
@@ -48,7 +48,6 @@ nginx-redirects.conf   The same redirects for Nginx
 | Route | Page |
 |---|---|
 | `/` | Home |
-| `/skilluna/` | Bien Skilluna |
 | `/vitalis/` | Bien Vitalis |
 | `/platform/` | Shared platform |
 | `/solutions/` | All industry solutions |

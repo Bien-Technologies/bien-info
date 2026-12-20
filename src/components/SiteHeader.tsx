@@ -95,7 +95,7 @@ export function SiteHeader() {
           <div className="nav-dropdown-wrap">
             <button
               type="button"
-              className={`nav-link${isActive('/skilluna/') || isActive('/vitalis/') ? ' is-current' : ''}`}
+              className={`nav-link${isActive('/vitalis/') ? ' is-current' : ''}`}
               aria-expanded={openMega === 'products'}
               aria-controls="products-mega"
               onClick={() => setOpenMega((v) => (v === 'products' ? null : 'products'))}
@@ -126,24 +126,7 @@ export function SiteHeader() {
               <div id="products-mega" className="nav-mega nav-mega-wide">
                 <div className="mega-cols">
                   <div className="mega-col">
-                    <p className="mega-cat-label">Workforce learning &amp; readiness · Flagship</p>
-
-                    <Link
-                      className="mega-item is-featured is-amber"
-                      href="/skilluna/"
-                      onClick={() => setOpenMega(null)}
-                    >
-                      <span className="mega-icon-well" aria-hidden="true">
-                        <ProductBrandLogo product="skilluna" variant="symbol" height={26} decorative />
-                      </span>
-                      <div>
-                        <p className="mega-title">Bien Skilluna</p>
-                        <p className="mega-sub">
-                          Courses, skill gaps, development plans, careers, and verifiable certificates.
-                        </p>
-                      </div>
-                      <span className="mega-tag is-amber">Flagship</span>
-                    </Link>
+                    <p className="mega-cat-label">Workplace readiness · Flagship</p>
 
                     <a
                       className="mega-item is-featured is-cobalt"
@@ -166,10 +149,6 @@ export function SiteHeader() {
                       </div>
                       <span className="mega-tag is-cobalt">Flagship</span>
                     </a>
-
-                    <div className="mega-footnote">
-                      <span>Better together:</span> verified skills in Skilluna, conversation practice in Elevate.
-                    </div>
                   </div>
 
                   <div className="mega-col mega-col-side">
@@ -268,7 +247,7 @@ export function SiteHeader() {
                     <div className="mega-side-card">
                       <p className="mega-side-title">See how Bien fits your frontline</p>
                       <p className="mega-sub">
-                        Sector guides that pair Skilluna learning with Elevate roleplay.
+                        Sector guides for Elevate roleplay practice.
                       </p>
                       <Link
                         className="inline-link arrow-right"
@@ -360,13 +339,8 @@ export function SiteHeader() {
       </div>
 
       <div className="mobile-drawer" id="mobile-drawer" hidden={!menuOpen}>
-        <p className="mobile-group-label">Flagship products</p>
+        <p className="mobile-group-label">Flagship product</p>
         <ul>
-          <li>
-            <Link href="/skilluna/" onClick={() => setMenuOpen(false)}>
-              Bien Skilluna
-            </Link>
-          </li>
           <li>
             <a
               href={elevateNavHref}

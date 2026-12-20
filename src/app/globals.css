@@ -4,7 +4,6 @@
    30% Sovereign Midnight Navy (#0D1B3E / #0A1328) & Slate Mist (#EDF2F8) -> Authority & Contrast
    10% Split-Complementary Signal Vermilion (#C2410C) -> High-Pop Primary Action CTA
    Semantic Product Accents:
-     - Bien Skilluna: Warm Amber (#B46200 / #FEF5E6) -> Growth & Capability
      - BienElevate: Precision Cobalt (#0A6CD8 / #EEF5FE) -> Trust & Composure
      - Bien Vitalis: Verifiable Emerald (#0A7D5C / #E9F8F2) -> Uptime & Proof
    ========================================================================== */
@@ -804,11 +803,6 @@ address {
   padding: 6px;
 }
 
-.skilluna-brand-lockup {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-}
 
 .product-inline-brand {
   display: inline-flex;
@@ -2114,10 +2108,6 @@ address {
   transition: box-shadow 0.42s var(--ease-out-expo), transform 0.42s var(--ease-out-expo);
 }
 
-.product-glass-card.is-skilluna {
-  background: linear-gradient(165deg, #ffffff 0%, #fffaf2 60%, #fdf2df 100%);
-  border-color: rgba(168, 88, 0, 0.18);
-}
 
 .product-glass-card.is-vitalis {
   background: linear-gradient(165deg, #ffffff 0%, #f2fbf7 60%, #e4f6ee 100%);
@@ -2153,39 +2143,10 @@ address {
   width: auto;
 }
 
-.skilluna-lockup {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-}
 
-.skilluna-lockup img {
-  width: 28px;
-  height: 28px;
-}
 
-.skilluna-wordmark {
-  display: flex;
-  flex-direction: column;
-  line-height: 1;
-}
 
-.skilluna-wordmark strong {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
 
-.skilluna-wordmark span {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--amber);
-  margin-top: 2px;
-}
 
 .status-badge {
   display: inline-flex;
@@ -2257,87 +2218,15 @@ address {
   padding: 14px;
 }
 
-.skilluna-frame {
-  border-radius: 15px;
-  background: linear-gradient(155deg, #fffdf9 0%, #fef5e7 100%);
-  border: 1px solid rgba(168, 88, 0, 0.14);
-  padding: 14px;
-  min-height: 208px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-}
 
-.skilluna-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
 
-.skilluna-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--white);
-  border: 1px solid rgba(168, 88, 0, 0.24);
-  font-size: 11.5px;
-  font-weight: 500;
-  color: #8c4800;
-  transition: border-color 0.2s, background-color 0.2s;
-}
 
-.skilluna-switch:hover {
-  border-color: var(--amber);
-  background: var(--amber-soft);
-}
 
-.skilluna-switch:hover {
-  border-color: var(--brand);
-  background: var(--veil);
-}
 
-.skilluna-mini-body {
-  display: grid;
-  grid-template-columns: 1fr 94px;
-  gap: 10px;
-  align-items: center;
-}
 
-.skilluna-mini-title {
-  font-family: var(--font-display);
-  font-size: 16.5px;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.18;
-}
 
-.skilluna-mini-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 8px;
-}
 
-.skilluna-mini-pills span {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--white);
-  border: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: #8c4800;
-}
 
-.skilluna-mini-copy {
-  margin-top: 4px;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--slate);
-}
 
 .elevate-mini {
   display: grid;
@@ -4460,7 +4349,7 @@ address {
 }
 
 /* ==========================================================================
-   WATCHABLE PRODUCT SHOWCASE CINEMA (Bien Skilluna & BienElevate)
+   WATCHABLE PRODUCT SHOWCASE CINEMA (BienElevate)
    ========================================================================== */
 .cinema-switcher {
   margin-top: 34px;
@@ -4649,10 +4538,6 @@ address {
   box-shadow: 0 18px 36px -26px rgba(13, 27, 62, 0.24);
 }
 
-.cinema-scene-card.is-skilluna {
-  background: linear-gradient(160deg, #ffffff 0%, #fffbf4 100%);
-  border-color: rgba(168, 88, 0, 0.2);
-}
 
 .cinema-scene-card.is-elevate {
   background: linear-gradient(160deg, #ffffff 0%, #f4f9ff 100%);
@@ -5405,35 +5290,9 @@ address {
   border-color: rgba(194, 65, 12, 0.24);
 }
 
-.industry-skilluna-bar {
-  padding: 14px 16px;
-  border-radius: 18px;
-  background: linear-gradient(155deg, #ffffff 0%, #fff8ec 100%);
-  border: 1px solid rgba(168, 88, 0, 0.2);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
 
-.industry-skilluna-top {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
 
-.industry-skilluna-kicker {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #8c4800;
-}
 
-.industry-skilluna-track {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-}
 
 .industry-stage-pills {
   display: flex;
@@ -5550,10 +5409,6 @@ address {
   padding: 8px 12px;
 }
 
-.industry-stack .industry-skilluna-bar {
-  padding: 10px 13px;
-  gap: 8px;
-}
 
 .m-flow {
   stroke: #0a6cd8;
@@ -5823,10 +5678,6 @@ address {
   gap: 8px;
 }
 
-.hub-pair-card.is-skilluna {
-  border-color: rgba(168, 88, 0, 0.24);
-  background: linear-gradient(155deg, #ffffff 0%, #fffaf2 100%);
-}
 
 .hub-pair-card.is-elevate {
   border-color: rgba(10, 108, 216, 0.24);
@@ -5948,10 +5799,6 @@ address {
   font-weight: 600;
 }
 
-.uc-prod-pill.is-skilluna {
-  background: #fff2dc;
-  color: #8c4800;
-}
 
 .uc-prod-pill.is-elevate {
   background: #eaf3ff;
@@ -6473,4 +6320,20 @@ address {
 .contact-form-submit:disabled {
   opacity: 0.6;
   cursor: wait;
+}
+
+/* Grids that hold one card fewer stay centred */
+.products-grid-2:has(> :only-child) {
+  grid-template-columns: minmax(0, 660px);
+  justify-content: center;
+}
+@media (min-width: 900px) {
+  .cards-3:has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .gap-cards-grid:has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

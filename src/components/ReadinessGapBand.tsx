@@ -23,7 +23,7 @@ export function ReadinessGapBand() {
             Most software ticks a box. <span className="warm-accent">Bien builds readiness.</span>
           </h2>
           <p className="section-lede">
-            Training finishes. Readiness does not—until skills are visible and conversations are rehearsed.
+            Scripts get read. Readiness comes when conversations are rehearsed.
           </p>
         </div>
 

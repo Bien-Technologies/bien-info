@@ -11,7 +11,7 @@ import { ProductBrandLogo } from '@/components/ProductBrandLogo';
 export const metadata: Metadata = {
   title: 'About Bien Technologies',
   description:
-    'Delhi-NCR product company behind Skilluna, Elevate, and Vitalis on one shared engineering platform.',
+    'Delhi-NCR product company behind Elevate and Vitalis on one shared engineering platform.',
   alternates: { canonical: 'https://bientechnologies.com/company/' },
 };
 
@@ -26,7 +26,7 @@ export default function CompanyPage() {
               Useful first. <span className="iris">Impressive second.</span>
             </h1>
             <p className="sub-hero-lede">
-              A Delhi-NCR product company building Skilluna, Elevate, and Vitalis on one engineering core—with human judgement in front.
+              A Delhi-NCR product company building Elevate and Vitalis on one engineering core—with human judgement in front.
             </p>
             <div className="hero-actions">
               <MagneticButton href="/contact/" label="Talk to the Bien team" />
@@ -57,16 +57,11 @@ export default function CompanyPage() {
               <span className="mono" style={{ fontSize: '11.5px', color: 'var(--brand-deep)', letterSpacing: '0.08em' }}>
                 PRODUCT FAMILY
               </span>
-              <h3>Three products on one platform</h3>
+              <h3>Two products on one platform</h3>
               <p>
-                Skilluna for learning and proof. Elevate for workplace conversation practice. Vitalis for uptime and ops.
+                Elevate for workplace conversation practice. Vitalis for uptime and ops.
               </p>
               <div style={{ marginTop: '12px', display: 'flex', flexWrap: 'wrap', gap: '12px 20px', alignItems: 'center' }}>
-                <Link className="inline-link arrow-right" href="/skilluna/">
-                  <ProductBrandLogo product="skilluna" variant="symbol" height={20} decorative />
-                  Bien Skilluna
-                  <ArrowRightIcon size={14} />
-                </Link>
                 <a
                   className="inline-link"
                   href={elevateUrl('home', 'company')}
@@ -110,7 +105,7 @@ export default function CompanyPage() {
                 Start a direct <span className="iris">conversation.</span>
               </h2>
               <p className="contact-card-copy">
-                Email or call about Skilluna, Elevate, Vitalis, or platform architecture.
+                Email or call about Elevate, Vitalis, or platform architecture.
               </p>
             </div>
             <CopyEmailAction subject="Bien Technologies enquiry" />

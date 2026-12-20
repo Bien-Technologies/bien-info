@@ -38,11 +38,11 @@ export function IndustrySolutionsShowcase() {
         <div className="section-head-center" data-reveal>
           <span className="center-eyebrow">Solutions by industry &amp; use case</span>
           <h2 id="solutions-heading" className="display section-title">
-            Built for the conversations and skills{' '}
+            Built for the conversations{' '}
             <span className="iris">your industry runs on.</span>
           </h2>
           <p className="section-lede">
-            Six sectors. Real pushback. Clearer phrasing—with Skilluna behind the knowledge where you need it.
+            Six sectors. Real pushback. Clearer phrasing.
           </p>
         </div>
 
@@ -183,27 +183,6 @@ export function IndustrySolutionsShowcase() {
                     <div className="industry-coaching-box is-better m-better">
                       <p className="say-label">✓ Say it better · Bien Elevate coaching</p>
                       <p className="say-text">&ldquo;{ind.livePreview.betterPhrase}&rdquo;</p>
-                    </div>
-                  </div>
-
-                  <div className="industry-skilluna-bar">
-                    <div className="industry-skilluna-top">
-                      <ProductBrandLogo product="skilluna" variant="symbol" height={20} decorative />
-                      <div>
-                        <p className="industry-skilluna-kicker">Paired Bien Skilluna capability track</p>
-                        <p className="industry-skilluna-track">{ind.livePreview.skillunaTrack}</p>
-                      </div>
-                    </div>
-                    <div className="industry-stage-pills">
-                      {ind.livePreview.skillunaStages.map((stage, sIdx) => (
-                        <span
-                          key={stage}
-                          className={`m-stage${sIdx === 3 ? ' is-verified' : ''}`}
-                          style={{ animationDelay: `${7 + sIdx * 0.6}s` }}
-                        >
-                          0{sIdx + 1} · {stage}
-                        </span>
-                      ))}
                     </div>
                   </div>
                 </div>

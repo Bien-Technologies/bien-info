@@ -14,23 +14,13 @@ Create these as **drafts** in Sanity Studio. No fabricated stats or case studies
 
 ---
 
-## Draft 2 — Skilluna and visible capability
-
-- **Title:** From course completion to capability your managers can see
-- **Slug:** `course-completion-to-visible-capability`
-- **Categories:** Learning & Development
-- **Excerpt:** Completion metrics alone do not show role readiness. Skill gaps, plans, and verifiable certificates give managers a clearer picture.
-- **Body outline:** Limitations of checkbox learning; Skilluna skill-gap views, development plans, public certificate verification; pair with conversation practice on Elevate; CTA `/skilluna/` and `/contact/`.
-
----
-
-## Draft 3 — Responsible AI in training tools
+## Draft 2 — Responsible AI in training tools
 
 - **Title:** Keeping people in control when AI joins training and practice
 - **Slug:** `responsible-ai-in-training-tools`
 - **Categories:** AI & Technology, Industry Insights
 - **Excerpt:** AI should sharpen confidence, not replace judgement. Private workspaces and explainable feedback matter for adoption.
-- **Body outline:** Align with `/responsible-ai/` pillars; Skilluna recommendations vs manager decisions; Elevate coaching vs live judgement; no hype claims.
+- **Body outline:** Align with `/responsible-ai/` pillars; Elevate coaching vs live judgement; no hype claims.
 
 ---
 

@@ -19,8 +19,8 @@ const STEPS = [
   {
     num: '02',
     tag: 'Tailor',
-    title: 'Bring in your own courses, policies and playbooks',
-    desc: 'Your courses and playbooks in Skilluna; your scenarios for conversation practice in Elevate.',
+    title: 'Bring in your own policies and playbooks',
+    desc: 'Your playbooks and scenarios for conversation practice in Elevate.',
     flipped: true,
     icon: (
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0a6cd8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -31,8 +31,8 @@ const STEPS = [
   {
     num: '03',
     tag: 'Practise',
-    title: 'Let people learn together and rehearse privately',
-    desc: 'Learn together in Skilluna. Rehearse privately in Elevate before live calls.',
+    title: 'Let people rehearse privately',
+    desc: 'Rehearse privately in Elevate before live calls.',
     flipped: false,
     icon: (
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0a7d5c" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -42,9 +42,9 @@ const STEPS = [
   },
   {
     num: '04',
-    tag: 'Prove',
-    title: 'See real readiness across every location and team',
-    desc: 'Assessments and verifiable certificates. Managers see progress and career paths.',
+    tag: 'Improve',
+    title: 'Get coaching after every session',
+    desc: 'Structured feedback on clarity, tone, and what to say next.',
     flipped: true,
     icon: (
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0d1b3e" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

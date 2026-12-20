@@ -8,7 +8,6 @@ import { ProductBrandLogo, type ProductId } from '@/components/ProductBrandLogo'
 import { ArrowRightIcon } from '@/components/Icons';
 
 const ROW_PRODUCT_ID: Record<string, ProductId> = {
-  'Bien Skilluna': 'skilluna',
   'Bien Elevate': 'elevate',
   'Bien Vitalis': 'vitalis',
 };
@@ -16,7 +15,7 @@ const ROW_PRODUCT_ID: Record<string, ProductId> = {
 export const metadata: Metadata = {
   title: 'Responsible AI and engineering trust',
   description:
-    'Responsible AI across Skilluna, Elevate, and Vitalis: people in control, private workspaces, explainable feedback, honest scope.',
+    'Responsible AI across Elevate and Vitalis: people in control, private workspaces, explainable feedback, honest scope.',
   alternates: { canonical: 'https://bientechnologies.com/responsible-ai/' },
 };
 

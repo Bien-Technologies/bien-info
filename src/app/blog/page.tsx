@@ -41,7 +41,7 @@ export default async function BlogPage() {
             </h1>
             <p className="sub-hero-lede">
               Practical thinking on workplace conversations, learning, and responsible AI—aligned with
-              Skilluna, Elevate, and how teams actually work.
+              Elevate, Vitalis, and how teams actually work.
             </p>
           </div>
         </div>

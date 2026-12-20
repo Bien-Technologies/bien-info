@@ -1,17 +1,15 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import React, { useEffect, useRef } from 'react';
 import { HERO_HOOK_SIGNALS } from '@/data/site';
-import { ArrowRightIcon, ArrowUpRightIcon } from './Icons';
+import { ArrowUpRightIcon } from './Icons';
 import { ProductBrandLogo } from './ProductBrandLogo';
 
 export function HeroOrbStage() {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
-  const [activeIdx, setActiveIdx] = useState(0);
-  const activeSignal = HERO_HOOK_SIGNALS[activeIdx];
+  const activeSignal = HERO_HOOK_SIGNALS[0];
 
   useEffect(() => {
     const prefersReduced =
@@ -167,29 +165,9 @@ export function HeroOrbStage() {
         </div>
       </div>
 
-      {/* Above-the-fold Flagship Signal Hook: Skilluna + BienElevate */}
+      {/* Above-the-fold Flagship Signal Hook: BienElevate */}
       <div className="hero-hook-dock">
-        <div
-          className="hook-tabs hook-tabs-2"
-          role="tablist"
-          aria-label="Inspect Bien flagship products"
-        >
-          {HERO_HOOK_SIGNALS.map((sig, i) => (
-            <button
-              key={sig.id}
-              type="button"
-              role="tab"
-              aria-selected={i === activeIdx}
-              className={`hook-tab${i === activeIdx ? ' is-active' : ''}`}
-              onClick={() => setActiveIdx(i)}
-            >
-              <ProductBrandLogo product={sig.id} variant="symbol" height={17} decorative />
-              <span>{sig.shortLabel}</span>
-            </button>
-          ))}
-        </div>
-
-        <div key={activeSignal.id} className="hook-readout" role="tabpanel">
+        <div key={activeSignal.id} className="hook-readout">
           <div className="hook-row is-muted">
             <span className="hook-tag gap">Today</span>
             <p>{activeSignal.gapLine}</p>
@@ -200,27 +178,16 @@ export function HeroOrbStage() {
           </div>
           <div className="hook-footer">
             <ProductBrandLogo product={activeSignal.id} variant="light" height={26} />
-            {activeSignal.external ? (
-              <a
-                className="inline-link"
-                href={activeSignal.href}
-                rel="noopener"
-                aria-label={activeSignal.ariaLabel}
-                style={{ fontSize: '13px', padding: '2px 0' }}
-              >
-                Explore Bien Elevate
-                <ArrowUpRightIcon size={12} />
-              </a>
-            ) : (
-              <Link
-                className="inline-link arrow-right"
-                href={activeSignal.href}
-                style={{ fontSize: '13px', padding: '2px 0' }}
-              >
-                Explore Bien Skilluna
-                <ArrowRightIcon size={12} />
-              </Link>
-            )}
+            <a
+              className="inline-link"
+              href={activeSignal.href}
+              rel="noopener"
+              aria-label={activeSignal.ariaLabel}
+              style={{ fontSize: '13px', padding: '2px 0' }}
+            >
+              Explore Bien Elevate
+              <ArrowUpRightIcon size={12} />
+            </a>
           </div>
         </div>
       </div>

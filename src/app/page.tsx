@@ -8,7 +8,6 @@ import { HeroOrbStage } from '@/components/HeroOrbStage';
 import { ProductShowcaseCinema } from '@/components/ProductShowcaseCinema';
 import { IndustrySolutionsShowcase } from '@/components/IndustrySolutionsShowcase';
 import { ReadinessGapBand } from '@/components/ReadinessGapBand';
-import { SkillunaPreviewCard } from '@/components/SkillunaPreviewCard';
 import { ResponsibleAISection } from '@/components/ResponsibleAISection';
 import { ProcessSpine } from '@/components/ProcessSpine';
 import { EthosStage } from '@/components/EthosStage';
@@ -19,9 +18,9 @@ import { ProductBrandLogo } from '@/components/ProductBrandLogo';
 import { ArrowRightIcon, ArrowUpRightIcon, PlayCircleIcon } from '@/components/Icons';
 
 export const metadata: Metadata = {
-  title: 'Bien Technologies | Workforce learning & AI conversation practice',
+  title: 'Bien Technologies | AI conversation practice & uptime monitoring',
   description:
-    'Bien Skilluna for skills and certificates. Bien Elevate for AI workplace roleplay and coaching. Bien Vitalis for uptime monitoring. Built in India for global teams.',
+    'Bien Elevate for AI workplace roleplay and coaching. Bien Vitalis for uptime monitoring. Built in India for global teams.',
   alternates: { canonical: 'https://bientechnologies.com/' },
 };
 
@@ -46,7 +45,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_JSON_LD) }}
       />
 
-      {/* HERO: Warm Alabaster + Flagship Skilluna & BienElevate Value + Single Signal Vermilion CTA */}
+      {/* HERO: Warm Alabaster + BienElevate Value + Single Signal Vermilion CTA */}
       <section className="hero" id="hero-section" aria-labelledby="hero-heading">
         <div className="hero-wash wash-1" aria-hidden="true" />
         <div className="hero-wash wash-2" aria-hidden="true" />
@@ -54,7 +53,7 @@ export default function HomePage() {
 
         <div className="container-x hero-grid">
           <div>
-            <span className="line-eyebrow">Workforce learning · conversation practice · practical AI</span>
+            <span className="line-eyebrow">Conversation practice · uptime monitoring · practical AI</span>
 
             <h1 id="hero-heading" className="display hero-title">
               <span className="word-mask">
@@ -76,7 +75,7 @@ export default function HomePage() {
             </h1>
 
             <p className="hero-lede">
-              Skilluna builds verifiable capability. Bien Elevate practises the conversations that follow—in text, voice, or video—before the stakes are real.
+              Bien Elevate lets your team practise the conversations that matter—in text, voice, or video—before the stakes are real.
             </p>
 
             <div className="hero-actions">
@@ -100,7 +99,7 @@ export default function HomePage() {
             </div>
 
             <a className="hero-scroll-hook" href="#showcase-cinema">
-              <span>Watch Bien Skilluna and Bien Elevate in action</span>
+              <span>Watch Bien Elevate in action</span>
               <span className="cue-arrow" aria-hidden="true">
                 &darr;
               </span>
@@ -120,74 +119,22 @@ export default function HomePage() {
       {/* SECTION 3: MIDNIGHT PATTERN-INTERRUPT BAND: WHY BIEN IS DIFFERENT */}
       <ReadinessGapBand />
 
-      {/* SECTION 4: FLAGSHIP DUO SPOTLIGHT (SKILLUNA + BIENELEVATE) + SECONDARY OPERATIONS BAND (VITALIS) */}
+      {/* SECTION 4: FLAGSHIP SPOTLIGHT (BIENELEVATE) + SECONDARY OPERATIONS BAND (VITALIS) */}
       <section id="products" className="section section-white" aria-labelledby="products-heading">
         <div className="container-x">
           <div className="section-head-center" data-reveal>
             <span className="center-eyebrow">Product suite</span>
             <h2 id="products-heading" className="display section-title">
               Two products for{' '}
-              <span className="iris">human readiness.</span>
+              <span className="iris">readiness.</span>
             </h2>
             <p className="section-lede">
-              Skilluna for learning and proof. Elevate for workplace practice and coaching—together or standalone.
+              Elevate for workplace practice and coaching. Vitalis for uptime and operations.
             </p>
           </div>
 
           <div className="products-grid-2">
-            {/* Flagship 01: Bien Skilluna */}
-            <article className="product-glass-card is-skilluna" data-reveal style={{ '--rd': '30ms' } as React.CSSProperties}>
-              <div className="product-head">
-                <ProductBrandLogo product="skilluna" variant="light" height={40} />
-                <span className="status-badge is-gold">
-                  <i aria-hidden="true" />
-                  Learning &amp; skills
-                </span>
-              </div>
-
-              <h3 className="display product-tagline">Turn learning into capability.</h3>
-              <p className="product-desc">
-                Courses, skill gaps, development plans, assessments, verifiable certificates, and manager views—in one place.
-              </p>
-
-              <div className="product-well">
-                <SkillunaPreviewCard />
-              </div>
-
-              <ul className="product-beats">
-                <li>
-                  <span className="beat-num">01</span>
-                  <span>
-                    <strong>See gaps vs role goals</strong>
-                  </span>
-                </li>
-                <li>
-                  <span className="beat-num">02</span>
-                  <span>
-                    <strong>Learn with courses and community</strong>
-                  </span>
-                </li>
-                <li>
-                  <span className="beat-num">03</span>
-                  <span>
-                    <strong>Prove completion with public verification</strong>
-                  </span>
-                </li>
-              </ul>
-
-              <div className="product-links">
-                <Link className="inline-link arrow-right" href="/skilluna/">
-                  Explore Bien Skilluna
-                  <ArrowRightIcon size={14} />
-                </Link>
-                <Link className="inline-link arrow-right" href="/contact/?product=skilluna">
-                  Request a walkthrough
-                  <ArrowRightIcon size={14} />
-                </Link>
-              </div>
-            </article>
-
-            {/* Flagship 02: BienElevate */}
+            {/* Flagship: BienElevate */}
             <article className="product-glass-card" data-reveal style={{ '--rd': '110ms' } as React.CSSProperties}>
               <div className="product-head">
                 <ProductBrandLogo product="elevate" variant="light" height={40} />
@@ -391,14 +338,14 @@ export default function HomePage() {
                 See Bien on <span className="iris">your scenarios</span>
               </h2>
               <p className="contact-card-copy">
-                Email or call us for Skilluna, Elevate, or sector walkthroughs.
+                Email or call us for Elevate, Vitalis, or sector walkthroughs.
               </p>
               <p className="contact-office-line">
                 <strong>Office:</strong> {SITE.addressFull}
               </p>
             </div>
 
-            <CopyEmailAction subject="Bien Skilluna and Bien Elevate walkthrough" />
+            <CopyEmailAction subject="Bien Elevate walkthrough" />
           </div>
         </div>
       </section>

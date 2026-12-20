@@ -139,11 +139,7 @@ export default async function IndustryDetailPage({
                 <div className="uc-card-top">
                   <span className="uc-role-pill">{uc.role}</span>
                   <span className={`uc-prod-pill is-${uc.products}`}>
-                    {uc.products === 'both'
-                      ? 'Skilluna + Bien Elevate'
-                      : uc.products === 'skilluna'
-                        ? 'Bien Skilluna'
-                        : 'Bien Elevate'}
+                    Bien Elevate
                   </span>
                 </div>
                 <h3>{uc.title}</h3>
@@ -154,39 +150,18 @@ export default async function IndustryDetailPage({
         </div>
       </section>
 
-      {/* Side-by-Side Flagship Pairing: Skilluna + BienElevate */}
+      {/* BienElevate in this sector */}
       <section className="section section-soft" aria-labelledby="ind-pairing-heading">
         <div className="container-x">
           <div className="section-head-center" data-reveal>
-            <span className="center-eyebrow">Connected readiness suite</span>
+            <span className="center-eyebrow">Conversation readiness</span>
             <h2 id="ind-pairing-heading" className="display section-title">
-              How Bien Skilluna and Bien Elevate{' '}
-              <span className="iris">work together in {ind.shortName}.</span>
+              How Bien Elevate{' '}
+              <span className="iris">helps in {ind.shortName}.</span>
             </h2>
           </div>
 
           <div className="cards-2" style={{ marginTop: '44px' }} data-reveal>
-            <article className="info-card is-tinted">
-              <ProductBrandLogo product="skilluna" variant="light" height={34} />
-              <h3 style={{ marginTop: '6px' }}>Structured skills &amp; verified proof</h3>
-              <ul className="solution-hub-list">
-                {ind.skillunaImpact.map((point) => (
-                  <li key={point}>
-                    <span className="highlight-check" aria-hidden="true">
-                      <CheckIcon size={12} />
-                    </span>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-              <div style={{ marginTop: 'auto', paddingTop: '14px' }}>
-                <Link className="inline-link arrow-right" href="/skilluna/">
-                  Explore Bien Skilluna
-                  <ArrowRightIcon size={14} />
-                </Link>
-              </div>
-            </article>
-
             <article className="info-card">
               <ProductBrandLogo product="elevate" variant="light" height={34} />
               <h3 style={{ marginTop: '6px' }}>Workplace conversation practice</h3>

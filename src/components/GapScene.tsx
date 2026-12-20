@@ -7,65 +7,11 @@ import type { ReadinessGapCard } from '@/data/site';
  */
 
 const DESCRIPTIONS: Record<ReadinessGapCard['id'], string> = {
-  capability:
-    'Animation: a checklist of watched videos and ticked boxes turns into skill bars rising to a role goal and a verified certificate.',
   rehearsal:
     'Animation: someone silently reading a script turns into live conversation practice, followed by a phrasing tip.',
   trust:
     'Animation: a black box giving an unexplained score turns into a suggestion with its reasons shown, which a person approves inside a private workspace.',
 };
-
-function CapabilityBefore() {
-  return (
-    <>
-      {['Video watched', 'Module done', 'Box ticked'].map((label, i) => (
-        <g key={label} transform={`translate(78 ${52 + i * 36})`}>
-          <rect className="s-box" width="22" height="22" rx="6" />
-          <path className="s-tick" style={{ animationDelay: `${i * 0.5}s` }} d="M5 11l4.5 4.5L17 7" />
-          <text className="s-text dim" x="36" y="15">{label}</text>
-        </g>
-      ))}
-      <text className="s-text dim" x="160" y="172" textAnchor="middle">…but can they do the job?</text>
-    </>
-  );
-}
-
-function CapabilityAfter() {
-  const bars = [
-    { label: 'Learn', h: 36 },
-    { label: 'Practise', h: 54 },
-    { label: 'Assess', h: 70 },
-    { label: 'Certify', h: 86 },
-  ];
-  return (
-    <>
-      <path className="s-goal" d="M22 62H228" />
-      <text className="s-text amber" x="22" y="55">Role goal</text>
-      {bars.map((bar, i) => (
-        <g key={bar.label}>
-          <rect
-            className="s-grow"
-            style={{ animationDelay: `${i * 0.18}s` }}
-            x={32 + i * 50}
-            y={148 - bar.h}
-            width="28"
-            height={bar.h}
-            rx="6"
-            fill={i === 3 ? '#22c79a' : '#3b93f7'}
-          />
-          <text className="s-text small" x={46 + i * 50} y="165" textAnchor="middle">{bar.label}</text>
-        </g>
-      ))}
-      <g className="s-pop">
-        <path d="M262 108l-9 30 15-8 15 8-9-30" fill="#0f9f7a" />
-        <circle cx="268" cy="94" r="27" fill="#22c79a" />
-        <circle cx="268" cy="94" r="20" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="1.5" />
-        <path d="M258 94l7 7 13-14" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        <text className="s-text green" x="268" y="165" textAnchor="middle">Verified</text>
-      </g>
-    </>
-  );
-}
 
 function RehearsalBefore() {
   return (
@@ -168,7 +114,6 @@ function TrustAfter() {
 }
 
 const SCENES = {
-  capability: [CapabilityBefore, CapabilityAfter],
   rehearsal: [RehearsalBefore, RehearsalAfter],
   trust: [TrustBefore, TrustAfter],
 } as const;

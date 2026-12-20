@@ -25,7 +25,7 @@ export default function PlatformPage() {
               How every Bien product <span className="iris">is built.</span>
             </h1>
             <p className="sub-hero-lede">
-              One foundation for Skilluna, Elevate, and Vitalis: tenant isolation, enterprise sign-in, open APIs, and accessibility.
+              One foundation for Elevate and Vitalis: tenant isolation, enterprise sign-in, open APIs, and accessibility.
             </p>
             <div className="hero-actions">
               <MagneticButton href="/contact/" label="Talk to our engineering team" />
@@ -69,18 +69,6 @@ export default function PlatformPage() {
           </dl>
 
           <div className="cards-3" style={{ marginTop: '48px' }} data-reveal>
-            <article className="info-card is-tinted">
-              <ProductBrandLogo product="skilluna" variant="light" height={32} />
-              <h3>Capability &amp; verification</h3>
-              <p>
-                Courses, skill gaps, plans, assessments, careers, community, and verifiable certificates.
-              </p>
-              <Link className="inline-link arrow-right" href="/skilluna/" style={{ marginTop: 'auto' }}>
-                Explore Bien Skilluna
-                <ArrowRightIcon size={14} />
-              </Link>
-            </article>
-
             <article className="info-card">
               <ProductBrandLogo product="elevate" variant="light" height={32} />
               <h3>Conversation practice &amp; rubrics</h3>

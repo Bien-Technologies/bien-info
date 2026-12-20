@@ -2,6 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
   "redirects": [
+    { "source": "/skilluna", "destination": "/", "permanent": true },
+    { "source": "/skilluna/:path*", "destination": "/", "permanent": true },
     {
       "source": "/elevate",
       "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",

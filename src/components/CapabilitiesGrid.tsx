@@ -6,7 +6,7 @@ const CAPABILITIES = [
   {
     kicker: '01 · Applied AI & Learning',
     title: 'Skills & Voice Systems',
-    desc: 'Skill gaps, career plans, and verifiable certificates in Skilluna—plus conversation practice in Elevate.',
+    desc: 'Conversation practice and coaching in Elevate.',
     image: '/art/icon-3d-voice.jpg',
     alt: '3D frosted sapphire and aqua acoustic glass arcs embracing a floating faceted crystal gem',
     tint: 'tint-amber',

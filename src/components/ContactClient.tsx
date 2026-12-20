@@ -22,36 +22,29 @@ export function ContactClient() {
 
   const industry = industrySlug ? getIndustryBySlug(industrySlug) : undefined;
   const isVitalis = product === 'vitalis';
-  const isSkilluna = product === 'skilluna';
   const isSuite = product === 'suite';
 
   const subject = industry
     ? `${industry.shortName} suite walkthrough`
     : isSuite
-      ? 'Bien Skilluna and Bien Elevate walkthrough'
-      : isSkilluna
-        ? 'Bien Skilluna walkthrough'
-        : isVitalis
+      ? 'Bien Elevate walkthrough'
+      : isVitalis
           ? 'Bien Vitalis demo'
           : 'Bien Technologies enquiry';
 
   const contextHeading = industry
     ? `Book a ${industry.shortName} walkthrough`
     : isSuite
-      ? 'Book a Bien Skilluna & Bien Elevate walkthrough'
-      : isSkilluna
-        ? 'Request a Bien Skilluna walkthrough'
-        : isVitalis
+      ? 'Book a Bien Elevate walkthrough'
+      : isVitalis
           ? 'Request a Bien Vitalis walkthrough'
           : 'Talk directly with the team';
 
   const contextCopy = industry
-    ? `Tell us about your ${industry.shortName} teams and frontline conversations—we will prepare a focused Skilluna and Elevate session.`
+    ? `Tell us about your ${industry.shortName} teams and frontline conversations—we will prepare a focused Elevate session.`
     : isSuite
-      ? 'Share your roles and learning goals. We reply directly and arrange a Skilluna and Elevate walkthrough.'
-      : isSkilluna
-        ? 'Email your learning, skill-mapping, or certificate goals—we will arrange a walkthrough.'
-        : isVitalis
+      ? 'Share your roles and practice goals. We reply directly and arrange an Elevate walkthrough.'
+      : isVitalis
           ? 'Email what you need monitored—sites, portals, or certificates. Direct reply, no ticket queue.'
           : HAS_CONTACT_FORM
             ? 'Email, call, or send your query using the form below.'
@@ -86,21 +79,6 @@ export function ContactClient() {
       <section className="section">
         <div className="container-x">
           <div className="cards-3">
-            <article className="info-card is-tinted">
-              <ProductBrandLogo product="skilluna" variant="light" height={32} />
-              <h3>Bien Skilluna walkthrough</h3>
-              <p>Courses, skill gaps, plans, certificates, careers, and manager views.</p>
-              <div style={{ marginTop: 'auto', paddingTop: '12px' }}>
-                <a
-                  className="inline-link arrow-right"
-                  href={`mailto:${SITE.email}?subject=${encodeURIComponent('Bien Skilluna walkthrough')}`}
-                >
-                  Email about Bien Skilluna
-                  <ArrowRightIcon size={14} />
-                </a>
-              </div>
-            </article>
-
             <article className="info-card is-tinted">
               <ProductBrandLogo product="elevate" variant="light" height={32} />
               <h3>Bien Elevate practice</h3>

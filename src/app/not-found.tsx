@@ -24,15 +24,6 @@ export default function NotFound() {
 
         <div className="cards-3" style={{ marginTop: '44px' }}>
           <article className="info-card">
-            <ProductBrandLogo product="skilluna" variant="light" height={32} />
-            <p>Courses, skill-gap views, assessments, verifiable certificates and career paths.</p>
-            <Link className="inline-link arrow-right" href="/skilluna/" style={{ marginTop: 'auto' }}>
-              Explore Bien Skilluna
-              <ArrowRightIcon size={14} />
-            </Link>
-          </article>
-
-          <article className="info-card">
             <ProductBrandLogo product="elevate" variant="light" height={32} />
             <p>AI workplace conversation practice on its own full website.</p>
             <a

@@ -69,7 +69,7 @@ export function SynapseSection() {
                   <h3 className="point-title">Structured capability &amp; skills</h3>
                 </div>
                 <p className="point-desc">
-                  Skill gaps vs role goals, recommended courses, and verifiable certificates in Bien Skilluna.
+                  Workplace conversation practice and coaching in Bien Elevate.
                 </p>
               </article>
 

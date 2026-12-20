@@ -1,21 +1,19 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { elevateUrl, SKILLUNA_STEPS } from '@/data/site';
+import { elevateUrl } from '@/data/site';
 import { SHOWCASE_REELS } from '@/data/solutions';
-import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, ShieldCheckIcon } from './Icons';
+import { ArrowUpRightIcon, CheckIcon } from './Icons';
 import { ProductBrandLogo } from './ProductBrandLogo';
 
 const BEAT_DURATION_MS = 4800;
 
 export function ProductShowcaseCinema() {
-  const [reelIdx, setReelIdx] = useState(0);
   const [beatIdx, setBeatIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
 
-  const reel = SHOWCASE_REELS[reelIdx];
+  const reel = SHOWCASE_REELS[0];
   const beat = reel.beats[beatIdx];
 
   useEffect(() => {
@@ -30,12 +28,7 @@ export function ProductShowcaseCinema() {
     }, BEAT_DURATION_MS);
 
     return () => window.clearInterval(timer);
-  }, [playing, hovered, reelIdx]);
-
-  function selectReel(idx: number) {
-    setReelIdx(idx);
-    setBeatIdx(0);
-  }
+  }, [playing, hovered]);
 
   return (
     <section
@@ -47,41 +40,12 @@ export function ProductShowcaseCinema() {
         <div className="section-head-center" data-reveal>
           <span className="center-eyebrow">Watch it work · Flagship showcase</span>
           <h2 id="cinema-heading" className="display section-title">
-            See Skilluna and Elevate{' '}
+            See Bien Elevate{' '}
             <span className="iris">work</span>
           </h2>
           <p className="section-lede">
-            Two short walkthroughs: capability in Skilluna, practice and coaching in Elevate.
+            A short walkthrough: practice and coaching in Elevate.
           </p>
-        </div>
-
-        {/* Flagship Reel Switcher: Bien Skilluna vs BienElevate */}
-        <div className="cinema-switcher" role="tablist" aria-label="Choose flagship product walkthrough" data-reveal>
-          {SHOWCASE_REELS.map((item, idx) => {
-            const active = idx === reelIdx;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                data-accent={item.accent}
-                className={`cinema-reel-btn${active ? ' is-active' : ''}`}
-                onClick={() => selectReel(idx)}
-              >
-                <span className="cinema-reel-icon" aria-hidden="true">
-                  <ProductBrandLogo product={item.id} variant="symbol" height={24} decorative />
-                </span>
-                <span className="cinema-reel-meta">
-                  <span className="cinema-reel-cat">{item.category}</span>
-                  <strong>{item.product}</strong>
-                </span>
-                <span className="cinema-reel-pill">
-                  {active ? 'Now showing' : 'Watch reel'}
-                </span>
-              </button>
-            );
-          })}
         </div>
 
         {/* Interactive Watchable Cinema Stage */}
@@ -116,206 +80,6 @@ export function ProductShowcaseCinema() {
           <div className="cinema-body">
             {/* Left: Visual Story Viewport (Watchable Animated Stage) */}
             <div className="cinema-viewport" key={`${reel.id}-${beatIdx}`}>
-              {reel.id === 'skilluna' && (
-                <div className="cinema-scene-card is-skilluna">
-                  {/* Top Progress Loop */}
-                  <div className="cinema-loop-strip">
-                    {SKILLUNA_STEPS.map((st, sIdx) => (
-                      <div
-                        key={st.name}
-                        className={`cinema-loop-pill${sIdx <= beatIdx ? ' is-done' : ''}${sIdx === beatIdx ? ' is-current' : ''}`}
-                      >
-                        <span>{st.num}</span>
-                        <strong>{st.name}</strong>
-                      </div>
-                    ))}
-                  </div>
-
-                  {beatIdx === 0 && (
-                    <div className="cinema-visual-grid">
-                      <div className="cinema-radar-box">
-                        <svg
-                          viewBox="0 0 180 156"
-                          width={176}
-                          height={152}
-                          role="img"
-                          aria-label="Illustrative skill comparison showing Today versus Target Role"
-                        >
-                          <polygon
-                            points="90,14 150,48 150,112 90,146 30,112 30,48"
-                            fill="none"
-                            stroke="#dbe4f2"
-                            strokeWidth="1.2"
-                          />
-                          <polygon
-                            points="90,38 130,60 130,100 90,122 50,100 50,60"
-                            fill="none"
-                            stroke="#e6edf7"
-                            strokeWidth="1"
-                          />
-                          <polygon
-                            points="90,22 142,54 138,106 90,136 40,104 42,54"
-                            fill="rgba(224, 142, 27, 0.16)"
-                            stroke="#a85800"
-                            strokeWidth="1.8"
-                          />
-                          <polygon
-                            points="90,50 118,68 112,94 90,110 62,92 66,62"
-                            fill="rgba(10, 108, 216, 0.24)"
-                            stroke="#0a6cd8"
-                            strokeWidth="2.2"
-                          />
-                        </svg>
-                        <div className="radar-legend">
-                          <span>
-                            <i className="radar-dot today" aria-hidden="true" />
-                            Today
-                          </span>
-                          <span>
-                            <i className="radar-dot goal" aria-hidden="true" />
-                            Target role
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="cinema-metrics-stack">
-                        <p className="cinema-mini-kicker">Priority skill gaps spotted</p>
-                        <div className="cinema-bar-row">
-                          <div className="cinema-bar-label">
-                            <span>Client discovery</span>
-                            <strong>Gap: 2 levels</strong>
-                          </div>
-                          <div className="cinema-bar-track">
-                            <div className="cinema-bar-fill is-amber" style={{ width: '48%' }} />
-                          </div>
-                        </div>
-                        <div className="cinema-bar-row">
-                          <div className="cinema-bar-label">
-                            <span>Policy &amp; disclosure clarity</span>
-                            <strong>Gap: 1 level</strong>
-                          </div>
-                          <div className="cinema-bar-track">
-                            <div className="cinema-bar-fill is-cobalt" style={{ width: '68%' }} />
-                          </div>
-                        </div>
-                        <div className="cinema-bar-row">
-                          <div className="cinema-bar-label">
-                            <span>Product mastery</span>
-                            <strong>On track</strong>
-                          </div>
-                          <div className="cinema-bar-track">
-                            <div className="cinema-bar-fill is-mint" style={{ width: '86%' }} />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {beatIdx === 1 && (
-                    <div className="cinema-cards-stack">
-                      <div className="cinema-course-row is-highlighted">
-                        <span className="cinema-badge-sm is-amber">Recommended next</span>
-                        <h4>Structured Discovery &amp; Value Framing</h4>
-                        <p>Matched directly to your open role gap · 25 min guided course</p>
-                      </div>
-                      <div className="cinema-course-row">
-                        <span className="cinema-badge-sm is-cobalt">Instructor-led session</span>
-                        <h4>Live Peer Clinic: Handling Pricing Pushback</h4>
-                        <p>Scheduled with regional cohort and manager feedback</p>
-                      </div>
-                      <div className="cinema-course-row">
-                        <span className="cinema-badge-sm is-mint">Peer community</span>
-                        <h4>Shared notes from senior advisors across branches</h4>
-                        <p>Real examples discussed together so nobody grows alone</p>
-                      </div>
-                    </div>
-                  )}
-
-                  {beatIdx === 2 && (
-                    <div className="cinema-visual-grid">
-                      <div className="cinema-radar-box">
-                        <svg
-                          viewBox="0 0 180 156"
-                          width={176}
-                          height={152}
-                          role="img"
-                          aria-label="Illustrative skill comparison showing assessed progress closing the gap"
-                        >
-                          <polygon
-                            points="90,14 150,48 150,112 90,146 30,112 30,48"
-                            fill="none"
-                            stroke="#dbe4f2"
-                            strokeWidth="1.2"
-                          />
-                          <polygon
-                            points="90,22 142,54 138,106 90,136 40,104 42,54"
-                            fill="rgba(224, 142, 27, 0.14)"
-                            stroke="#a85800"
-                            strokeWidth="1.6"
-                          />
-                          <polygon
-                            points="90,25 139,55 135,104 90,132 43,102 45,55"
-                            fill="rgba(10, 125, 92, 0.25)"
-                            stroke="#0a7d5c"
-                            strokeWidth="2.3"
-                          />
-                        </svg>
-                        <div className="radar-legend">
-                          <span>
-                            <i className="radar-dot" style={{ background: 'var(--mint)' }} aria-hidden="true" />
-                            Assessed mastery
-                          </span>
-                          <span>
-                            <i className="radar-dot goal" aria-hidden="true" />
-                            Target role
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="cinema-metrics-stack">
-                        <p className="cinema-mini-kicker">Practical assessment complete</p>
-                        <div className="cinema-check-card">
-                          <CheckIcon size={16} />
-                          <div>
-                            <strong>Scenario check passed</strong>
-                            <p>Demonstrated clear explanation of terms and role criteria.</p>
-                          </div>
-                        </div>
-                        <div className="cinema-check-card">
-                          <CheckIcon size={16} />
-                          <div>
-                            <strong>Manager view updated</strong>
-                            <p>Team readiness view reflects assessed progress immediately.</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {beatIdx === 3 && (
-                    <div className="cinema-cert-showcase">
-                      <div className="cinema-cert-card">
-                        <span className="cert-verified">
-                          <ShieldCheckIcon size={13} />
-                          Verified · Public verification page
-                        </span>
-                        <h4>Certificate of Assessed Capability</h4>
-                        <p>
-                          Issued upon completing courses, practical tasks and role assessment. Anyone can verify authenticity directly online.
-                        </p>
-                      </div>
-                      <div className="cinema-career-strip">
-                        <span className="career-node is-done">Current role</span>
-                        <span className="career-line" aria-hidden="true" />
-                        <span className="career-node is-active">Verified ready</span>
-                        <span className="career-line" aria-hidden="true" />
-                        <span className="career-node">Next career step</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-
               {reel.id === 'elevate' && (
                 <div className="cinema-scene-card is-elevate">
                   <div className="cinema-loop-strip is-3">
@@ -494,43 +258,26 @@ export function ProductShowcaseCinema() {
               </div>
 
               <div className="cinema-ctas">
-                {reel.id === 'skilluna' ? (
-                  <>
-                    <Link className="btn-pill-ink" href="/skilluna/">
-                      <span>Explore Bien Skilluna</span>
-                      <span className="btn-circle" aria-hidden="true">
-                        <ArrowRightIcon size={12} />
-                      </span>
-                    </Link>
-                    <Link className="inline-link arrow-right" href="/contact/?product=skilluna">
-                      Request a walkthrough
-                      <ArrowRightIcon size={14} />
-                    </Link>
-                  </>
-                ) : (
-                  <>
-                    <a
-                      className="btn-pill-ink"
-                      href={elevateUrl('home', 'home-cinema-elevate')}
-                      rel="noopener"
-                      aria-label="Explore Bien Elevate, on bienelevate.com"
-                    >
-                      <span>Explore Bien Elevate</span>
-                      <span className="btn-circle" aria-hidden="true">
-                        <ArrowUpRightIcon size={12} />
-                      </span>
-                    </a>
-                    <a
-                      className="inline-link"
-                      href={elevateUrl('try', 'home-cinema-try')}
-                      rel="noopener"
-                      aria-label="Start free, on bienelevate.com"
-                    >
-                      Start free
-                      <ArrowUpRightIcon size={13} />
-                    </a>
-                  </>
-                )}
+                <a
+                  className="btn-pill-ink"
+                  href={elevateUrl('home', 'home-cinema-elevate')}
+                  rel="noopener"
+                  aria-label="Explore Bien Elevate, on bienelevate.com"
+                >
+                  <span>Explore Bien Elevate</span>
+                  <span className="btn-circle" aria-hidden="true">
+                    <ArrowUpRightIcon size={12} />
+                  </span>
+                </a>
+                <a
+                  className="inline-link"
+                  href={elevateUrl('try', 'home-cinema-try')}
+                  rel="noopener"
+                  aria-label="Start free, on bienelevate.com"
+                >
+                  Start free
+                  <ArrowUpRightIcon size={13} />
+                </a>
               </div>
             </div>
           </div>

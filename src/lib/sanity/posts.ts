@@ -3,6 +3,9 @@ import { requireSanityInCi, isSanityConfigured } from './config';
 import { POSTS_LIST_QUERY, POST_BY_SLUG_QUERY } from './queries';
 import type { BlogPost } from './types';
 
+/** Published in Sanity but withdrawn from this site. Remove the entry once it is unpublished there. */
+const WITHDRAWN_SLUGS = new Set(['completion-is-not-capability']);
+
 async function fetchPosts(): Promise<BlogPost[]> {
   requireSanityInCi();
   if (!isSanityConfigured()) return [];
@@ -15,7 +18,7 @@ async function fetchPosts(): Promise<BlogPost[]> {
     if (!Array.isArray(posts)) {
       throw new Error('Sanity returned unexpected posts shape.');
     }
-    return posts.filter((p) => p?.slug);
+    return posts.filter((p) => p?.slug && !WITHDRAWN_SLUGS.has(p.slug));
   } catch (err) {
     if (isSanityConfigured()) {
       const message = err instanceof Error ? err.message : String(err);
@@ -31,7 +34,7 @@ export async function getPublishedPosts(): Promise<BlogPost[]> {
 
 export async function getPublishedPostBySlug(slug: string): Promise<BlogPost | null> {
   requireSanityInCi();
-  if (!isSanityConfigured()) return null;
+  if (!isSanityConfigured() || WITHDRAWN_SLUGS.has(slug)) return null;
 
   const client = createBuildSanityClient();
   if (!client) return null;

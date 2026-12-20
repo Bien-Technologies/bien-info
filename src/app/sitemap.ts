@@ -7,7 +7,6 @@ export const dynamic = 'force-static';
 
 const CORE_ROUTES = [
   '/',
-  '/skilluna/',
   '/solutions/',
   '/vitalis/',
   '/responsible-ai/',
@@ -35,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority:
       route === '/'
         ? 1
-        : route === '/skilluna/' || route === '/solutions/'
+        : route === '/solutions/'
           ? 0.95
           : route === '/vitalis/' || route === '/responsible-ai/'
             ? 0.85

@@ -29,7 +29,7 @@ export default function AccessibilityPage() {
         <div className="container-x prose-stack">
           <h2>Our target standard</h2>
           <p>
-            We target WCAG 2.1 Level AA across Skilluna, Elevate, Vitalis, and this website.
+            We target WCAG 2.1 Level AA across Elevate, Vitalis, and this website.
           </p>
 
           <h2>Measures built into this site</h2>

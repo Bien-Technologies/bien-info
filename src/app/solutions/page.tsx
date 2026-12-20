@@ -9,9 +9,9 @@ import { CopyEmailAction } from '@/components/CopyEmailAction';
 import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon } from '@/components/Icons';
 
 export const metadata: Metadata = {
-  title: 'Industry Solutions: Skilluna & Elevate',
+  title: 'Industry Solutions: Bien Elevate',
   description:
-    'Six sector guides—BFSI, insurance, automobile, education, aviation, and enterprise—pairing Skilluna learning with Elevate conversation practice.',
+    'Six sector guides—BFSI, insurance, automobile, education, aviation, and enterprise—with Elevate conversation practice.',
   alternates: { canonical: 'https://bientechnologies.com/solutions/' },
 };
 
@@ -41,7 +41,7 @@ const SOLUTIONS_JSON_LD = {
 const FUNCTIONAL_GOALS = [
   {
     title: 'Sales & revenue teams',
-    desc: 'Product knowledge in Skilluna. Discovery and objections in Elevate before pipeline calls.',
+    desc: 'Discovery and objections in Elevate before pipeline calls.',
   },
   {
     title: 'Customer care, claims & collections',
@@ -49,7 +49,7 @@ const FUNCTIONAL_GOALS = [
   },
   {
     title: 'Faster new-hire onboarding',
-    desc: 'Role plans, assessments, and private conversation practice before day one.',
+    desc: 'Private conversation practice before day one.',
   },
   {
     title: 'Managers & campus readiness',
@@ -79,7 +79,7 @@ export default function SolutionsHubPage() {
               Ready teams for the moments <span className="iris">your sector depends on.</span>
             </h1>
             <p className="sub-hero-lede">
-              Skilluna builds capability. Elevate rehearses the conversations—across six frontline sectors.
+              Elevate rehearses the conversations—across six frontline sectors.
             </p>
             <div className="hero-actions">
               <MagneticButton href="/contact/?product=suite" label="Book an industry walkthrough" />
@@ -96,16 +96,6 @@ export default function SolutionsHubPage() {
           </div>
 
           <div className="solutions-hub-pair">
-            <div className="hub-pair-card is-skilluna">
-              <ProductBrandLogo product="skilluna" variant="light" height={34} eager />
-              <p className="hub-pair-title">Build &amp; verify role capability</p>
-              <p className="hub-pair-copy">
-                Structured courses, skill-gap views, development plans, community and publicly verifiable certificates.
-              </p>
-            </div>
-            <div className="hub-pair-plus" aria-hidden="true">
-              +
-            </div>
             <div className="hub-pair-card is-elevate">
               <ProductBrandLogo product="elevate" variant="light" height={34} eager />
               <p className="hub-pair-title">Rehearse real workplace conversations</p>
@@ -126,7 +116,7 @@ export default function SolutionsHubPage() {
               Six sectors. <span className="iris">Concrete everyday use cases.</span>
             </h2>
             <p className="section-lede">
-              Open a sector guide for use cases, Skilluna paths, and Elevate practice moments.
+              Open a sector guide for use cases and Elevate practice moments.
             </p>
           </div>
 

@@ -34,7 +34,7 @@ export default function PrivacyPage() {
 
           <h2>Product workspaces</h2>
           <p>
-            Skilluna, Elevate, and Vitalis workspaces are tenant-isolated with separate databases per product and role-based access. Product privacy notices and DPAs apply when you create a workspace.
+            Elevate and Vitalis workspaces are tenant-isolated with separate databases per product and role-based access. Product privacy notices and DPAs apply when you create a workspace.
           </p>
 
           <h2>Contact for privacy questions</h2>

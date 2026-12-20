@@ -9,19 +9,19 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
   title: {
-    default: 'Bien Technologies | Workforce learning & AI conversation practice',
+    default: 'Bien Technologies | AI conversation practice & uptime monitoring',
     template: '%s | Bien Technologies',
   },
   description:
-    'Bien Skilluna for skills and certificates. Bien Elevate for AI workplace roleplay and coaching. Bien Vitalis for uptime monitoring.',
+    'Bien Elevate for AI workplace roleplay and coaching. Bien Vitalis for uptime monitoring.',
   openGraph: {
     type: 'website',
     siteName: SITE.name,
     locale: 'en_GB',
     url: `${SITE.domain}/`,
-    title: 'Bien Technologies | Workforce learning & AI conversation practice',
+    title: 'Bien Technologies | AI conversation practice & uptime monitoring',
     description:
-      'Build the skill. Rehearse the moment. Skilluna, Elevate, and Vitalis.',
+      'Build the skill. Rehearse the moment. Elevate and Vitalis.',
     images: [
       {
         url: '/og/bien-og-1200x630.png',
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Bien Technologies | Workforce learning & AI conversation practice',
+    title: 'Bien Technologies | AI conversation practice & uptime monitoring',
     description:
-      'Build the skill. Rehearse the moment. Skilluna, Elevate, and Vitalis.',
+      'Build the skill. Rehearse the moment. Elevate and Vitalis.',
     images: ['/og/bien-og-1200x630.png'],
   },
   icons: {
@@ -66,16 +66,6 @@ const JSON_LD = {
         postalCode: '201301',
         addressCountry: 'IN',
       },
-    },
-    {
-      '@type': 'SoftwareApplication',
-      name: 'Bien Skilluna',
-      applicationCategory: 'EducationalApplication',
-      operatingSystem: 'Web',
-      url: `${SITE.domain}/skilluna/`,
-      description:
-        'Learning and capability: courses, skill gaps, plans, assessments, verifiable certificates, and manager views.',
-      publisher: { '@id': `${SITE.domain}/#organization` },
     },
     {
       '@type': 'SoftwareApplication',

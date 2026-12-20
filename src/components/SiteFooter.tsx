@@ -20,7 +20,7 @@ export function SiteFooter() {
               />
             </Link>
             <p className="footer-desc">
-              {SITE.tagline} Workforce learning, AI conversation practice, and operations software—engineered in Delhi-NCR, India.
+              {SITE.tagline} AI conversation practice and operations software—engineered in Delhi-NCR, India.
             </p>
             <address className="footer-address">
               {SITE.addressLines.map((line) => (
@@ -32,9 +32,6 @@ export function SiteFooter() {
           <div>
             <p className="footer-col-title">Products</p>
             <ul className="footer-links">
-              <li>
-                <Link href="/skilluna/">Bien Skilluna</Link>
-              </li>
               <li>
                 <a
                   href={elevateUrl('home', 'footer')}

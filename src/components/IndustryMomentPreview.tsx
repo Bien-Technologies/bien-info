@@ -47,23 +47,6 @@ export function IndustryMomentPreview({ industry }: { industry: IndustrySolution
           </p>
         </div>
       </div>
-
-      <div className="industry-skilluna-bar">
-        <div className="industry-skilluna-top">
-          <ProductBrandLogo product="skilluna" variant="symbol" height={20} decorative />
-          <div>
-            <p className="industry-skilluna-kicker">Paired Bien Skilluna capability track</p>
-            <p className="industry-skilluna-track">{livePreview.skillunaTrack}</p>
-          </div>
-        </div>
-        <div className="industry-stage-pills">
-          {livePreview.skillunaStages.map((stage, sIdx) => (
-            <span key={stage} className={sIdx === 3 ? 'is-verified' : ''}>
-              0{sIdx + 1} · {stage}
-            </span>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }
