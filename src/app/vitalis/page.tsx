@@ -2,7 +2,7 @@ import { Intro, Closing, More } from '@/components/Editorial';
 export const metadata = {
   title: 'Bien Vitalis | Uptime monitoring and incident management',
   description:
-    'Check website and API availability, configure on-call escalation and publish service updates with Bien Vitalis.',
+    'Monitor website uptime and API responses with Bien Vitalis. Route alerts to on-call teams, coordinate incident response and publish status updates.',
   alternates: { canonical: '/vitalis/' },
 };
 const topics = [
@@ -62,7 +62,7 @@ export default function Vitalis() {
         }
         visual={
           <div className="vmark">
-            <img src="/brand/vitalis-mark.png" alt="Bien Vitalis" />
+            <img src="/brand/vitalis-mark.png" srcSet="/brand/vitalis-mark.svg 2x" alt="Bien Vitalis" />
           </div>
         }
       >
@@ -111,6 +111,12 @@ export default function Vitalis() {
           ]}
         />
       </div>
+      <section className="editorial">
+        <h2>Buyer’s guide</h2>
+        <div className="copy">
+          <a href="/guides/website-uptime-monitoring/">How to test a website uptime monitor →</a>
+        </div>
+      </section>
       <Closing
         title="Review monitoring coverage and escalation rules."
         label="Request a technical review"

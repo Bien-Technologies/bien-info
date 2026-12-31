@@ -14,6 +14,8 @@ const CORE_ROUTES = [
   '/contact/',
   '/privacy/',
   '/accessibility/',
+  '/guides/ai-sales-roleplay/',
+  '/guides/website-uptime-monitoring/',
   '/blog/',
 ] as const;
 

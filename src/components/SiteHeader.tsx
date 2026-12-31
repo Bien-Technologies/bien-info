@@ -2,7 +2,8 @@
 import { useState, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 export function SiteHeader() {
-  const home = usePathname() === '/';
+  const path = usePathname();
+  const home = path === '/';
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   return (
@@ -32,7 +33,8 @@ export function SiteHeader() {
         <div id="items" onClick={() => setOpen(false)}>
           <a href={home ? '#about' : '/company/'}>Company</a>
           <a href="/#products">Products</a>
-          <a href="/blog/">Insights</a>
+          <a href="/solutions/" aria-current={path === '/solutions/' ? 'page' : undefined}>Solutions</a>
+          <a href="/blog/" aria-current={path === '/blog/' ? 'page' : undefined}>Blog</a>
           <a className="btn" href="/contact/?type=demo">
             Book a demo
           </a>

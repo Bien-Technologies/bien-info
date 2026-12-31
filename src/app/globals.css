@@ -76,6 +76,10 @@ section,
 .mast-nav {
   min-height: 98px;
 }
+#items a[aria-current='page'] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
 .mast-nav,
 .foot {
   font-size: 16px;
@@ -480,7 +484,13 @@ a:focus-visible {
     align-items: flex-start;
     width: 100%;
     padding: 14px 0 24px;
-    gap: 20px;
+    gap: 4px;
+  }
+  .mast-nav.open #items a:not(.btn) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    width: 100%;
   }
   .hero {
     display: block;

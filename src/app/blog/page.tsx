@@ -36,7 +36,7 @@ export default async function BlogPage() {
         <div className="wrap">
           <span className="kicker">Bien Technologies</span>
           <h1 id="blog-hub-heading" className="h-page">
-            Insights
+            Blog
           </h1>
           <p className="lede">
             Practical guides to coaching teams, keeping services reliable and evaluating enterprise AI.

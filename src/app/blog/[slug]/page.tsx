@@ -120,7 +120,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
             <nav className="breadcrumb" aria-label="Breadcrumb">
               <Link href="/">Home</Link>
               <span aria-hidden="true">/</span>
-              <Link href="/blog/">Insights</Link>
+              <Link href="/blog/">Blog</Link>
               {category ? (
                 <>
                   <span aria-hidden="true">/</span>

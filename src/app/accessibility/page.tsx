@@ -1,3 +1,4 @@
+import { directDraft } from '@/lib/enquiryDraft';
 import type { Metadata } from 'next';
 import React from 'react';
 import { SITE } from '@/data/site';
@@ -57,7 +58,7 @@ export default function AccessibilityPage() {
 
           <h2>Feedback</h2>
           <p>
-            Tell us about a barrier at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or{' '}
+            Tell us about a barrier at <a href={directDraft('accessibility')}>{SITE.email}</a> or{' '}
             <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>. Include the page address and what you were
             trying to do.
           </p>

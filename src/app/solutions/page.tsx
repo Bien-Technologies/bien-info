@@ -1,9 +1,9 @@
 import { FUNCTIONS, INDUSTRIES } from '@/data/solutions';
 import { Intro, Closing } from '@/components/Editorial';
 export const metadata = {
-  title: 'Workplace conversation practice with Bien Elevate',
+  title: 'AI roleplay for sales and customer service training',
   description:
-    'Explore practice scenarios for enterprise teams, banking, insurance, automotive, education and aviation.',
+    'Explore Bien Elevate AI roleplay scenarios for sales objection handling, customer service training and manager feedback across five industries.',
   alternates: { canonical: '/solutions/' },
 };
 export default function Solutions() {
@@ -15,7 +15,7 @@ export default function Solutions() {
         label="Bien Elevate"
         visual={
           <div className="vmark rose">
-            <img src="/brand/elevate-mark.png" alt="Bien Elevate" />
+            <img src="/brand/elevate-mark.png" srcSet="/brand/elevate-mark.svg 2x" alt="Bien Elevate" />
           </div>
         }
         title="AI roleplay for workplace conversations."
@@ -63,6 +63,12 @@ export default function Solutions() {
               <p>{s.summary}</p>
             </a>
           ))}
+        </div>
+      </section>
+      <section className="editorial">
+        <h2>Buyer’s guide</h2>
+        <div className="copy">
+          <a href="/guides/ai-sales-roleplay/">How to evaluate AI sales roleplay software →</a>
         </div>
       </section>
       <Closing

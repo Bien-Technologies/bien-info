@@ -11,7 +11,7 @@ export function BlogAuthorByline({
   date?: string;
   readingMinutes?: number;
 }) {
-  const photo = urlForImage(author.image);
+  const photo = urlForImage(author.image, 192);
   const formatted = date
     ? new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
     : null;

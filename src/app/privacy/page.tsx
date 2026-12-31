@@ -1,3 +1,4 @@
+import { directDraft } from '@/lib/enquiryDraft';
 import type { Metadata } from 'next';
 import React from 'react';
 import { SITE } from '@/data/site';
@@ -57,7 +58,7 @@ export default function PrivacyPage() {
 
           <h2>Privacy contact</h2>
           <p>
-            Bien Technologies, {SITE.addressFull}. Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>{' '}
+            Bien Technologies, {SITE.addressFull}. Email <a href={directDraft('privacy')}>{SITE.email}</a>{' '}
             or telephone <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>.
           </p>
         </div>

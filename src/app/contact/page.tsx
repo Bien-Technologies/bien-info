@@ -1,3 +1,4 @@
+import { directDraft } from '@/lib/enquiryDraft';
 import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
@@ -36,7 +37,7 @@ export default function ContactPage() {
               <div>
                 <dt>Email</dt>
                 <dd>
-                  <a className="link" href={`mailto:${SITE.email}`}>
+                  <a className="link" href={directDraft('general')}>
                     {SITE.email}
                   </a>
                 </dd>

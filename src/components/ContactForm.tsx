@@ -1,5 +1,6 @@
 'use client';
 
+import { directDraft, enquiryDraft } from '@/lib/enquiryDraft';
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { SITE } from '@/data/site';
@@ -136,18 +137,7 @@ export function ContactForm() {
     if (productName) data.set('product', productName);
     if (industry && current.product && product === 'elevate') data.set('solution', industry);
     if (!ACCESS_KEY) {
-      const subject = [current.label, productName, data.get('solution')].filter(Boolean).join(' · ');
-      const body = ['message', 'name', 'company', 'email', 'phone']
-        .map((key) => data.get(key))
-        .filter(Boolean)
-        .join('\n');
-      window.location.href =
-        'mailto:' +
-        SITE.email +
-        '?subject=' +
-        encodeURIComponent(subject) +
-        '&body=' +
-        encodeURIComponent(body);
+      window.location.href = enquiryDraft(type, data);
       return;
     }
     data.append('access_key', ACCESS_KEY);
@@ -308,7 +298,7 @@ export function ContactForm() {
 
       {!ACCESS_KEY ? (
         <p className="small">
-          Your email app will open a draft. Send it to <a href={'mailto:' + SITE.email}>{SITE.email}</a> to
+          Your email app will open a draft. Send it to <a href={directDraft()}>{SITE.email}</a> to
           complete your enquiry.
         </p>
       ) : (
@@ -328,7 +318,7 @@ export function ContactForm() {
             <strong>We couldn&apos;t send your enquiry.</strong>
             <p>
               Please try again or contact our team by email at{' '}
-              <a className="link" href={`mailto:${SITE.email}`}>
+              <a className="link" href={directDraft('general')}>
                 {SITE.email}
               </a>
               .

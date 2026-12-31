@@ -201,7 +201,7 @@ export function Products() {
       <div className="audiences">
         <a className="panel" href="https://bienelevate.com/">
           <div className="product-lockup">
-            <img src="/brand/elevate-mark.png" alt="Bien Elevate" />
+            <img src="/brand/elevate-mark.png" srcSet="/brand/elevate-mark.svg 2x" alt="Bien Elevate" />
             <small className="beta-label">Beta</small>
           </div>
           <p>
@@ -212,7 +212,7 @@ export function Products() {
         </a>
         <a className="panel" href="https://www.bienvitalis.com/">
           <div className="product-lockup">
-            <img src="/brand/vitalis-mark.png" alt="Bien Vitalis" />
+            <img src="/brand/vitalis-mark.png" srcSet="/brand/vitalis-mark.svg 2x" alt="Bien Vitalis" />
             <small className="beta-label">Beta</small>
           </div>
           <p>Monitor website and API availability, alert on-call teams and coordinate incident response.</p>

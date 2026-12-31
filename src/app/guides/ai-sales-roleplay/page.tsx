@@ -1,0 +1,46 @@
+import { Closing, Intro, List } from '@/components/Editorial';
+
+export const metadata = {
+  title: 'How to evaluate AI sales roleplay software',
+  description: 'Run a sales objection handling exercise with two attempts and a manager review. Check whether AI feedback changes what a rep says next.',
+  alternates: { canonical: '/guides/ai-sales-roleplay/' },
+};
+
+export default function SalesRoleplayGuide() {
+  return (
+    <>
+      <Intro label="Buyer’s guide" title="How to evaluate AI sales roleplay software">
+        If you’re looking for a Yoodli alternative for sales training, bring one difficult conversation
+        to the demo. Can a rep use the feedback to handle the same objection differently on a second attempt?
+      </Intro>
+      <div className="rose">
+        <section className="editorial">
+          <h2>Give the buyer a reason to hesitate</h2>
+          <div className="copy">
+            <p>Start with “We like the proposal, but the price is too high.” Give the buyer a private
+              constraint. The annual budget is sufficient, but the first payment exceeds this quarter’s limit.</p>
+            <p>Keep that detail from the rep. A useful first question would be “Is it the total cost or
+              the amount due now that’s holding this up?” An immediate discount misses the issue.</p>
+          </div>
+        </section>
+      </div>
+      <List title="Run the exercise twice" rows={[
+        { title: 'Record the first response', detail: 'Have a manager write down the rep’s first question and whether the buyer disclosed the constraint. Do this before reading the AI feedback.' },
+        { title: 'Check the coaching advice', detail: 'Look for the moment the rep offered a discount or skipped a question. Can the rep identify one specific change to try without help from a manager?' },
+        { title: 'Change the buying constraint', detail: 'This time the buyer can pay upfront, but the annual total is too high. Listen for a question that uncovers the new constraint before the rep proposes terms.' },
+      ]} />
+      <div className="wash">
+        <section className="editorial">
+          <h2>What should count as progress?</h2>
+          <div className="copy">
+            <p>Keep a short record for each attempt. Note the question asked, the constraint uncovered
+              and the next step agreed. If the score rises but the rep still discounts before asking about
+              the budget, flag that example for review.</p>
+            <a href="/solutions/enterprise-teams/">Explore the Bien Elevate sales scenario →</a>
+          </div>
+        </section>
+      </div>
+      <Closing title="See Bien Elevate in a sales training demo." href="/contact/?product=elevate&type=demo" />
+    </>
+  );
+}

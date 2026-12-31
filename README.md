@@ -75,6 +75,15 @@ Both respect the visitor's reduced-motion setting and have a pause button.
 
 ## Deployment
 
+Both publishing configurations run `npm run build` and publish `out/`. Next.js exports
+`sitemap.xml` and `robots.txt` at its root. The postbuild check requires both files,
+the tracked robots policy and a matching URL for every indexable page.
+
+`seo/` holds the reviewed reference files. When permanent routes or the crawl policy change,
+review the generated files, update the corresponding references and rerun `npm run sitemap:check`.
+Sanity articles are checked against the current export so publishing a post needs no manual XML edits.
+Always deploy the generated files in `out/` together with the pages.
+
 Run `npm run build` and upload the contents of `out/` to any static host. Redirects are defined in `public/_redirects` (Netlify, Cloudflare Pages) and `nginx-redirects.conf` (Nginx). Keep the two files in step.
 
 ## Brand assets
