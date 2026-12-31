@@ -1,5 +1,6 @@
 export const POSTS_LIST_QUERY = `*[_type == "post"] | order(publishedAt desc) {
   _id,
+  _updatedAt,
   title,
   "slug": slug.current,
   excerpt,

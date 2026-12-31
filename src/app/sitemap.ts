@@ -40,12 +40,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const blogEntries: MetadataRoute.Sitemap = blogPosts
     .filter((p) => !p.noIndex)
-    .map((p) => ({
-      url: `${SITE.domain}/blog/${p.slug}/`,
-      lastModified: p.publishedAt ? new Date(p.publishedAt) : undefined,
-      changeFrequency: 'weekly' as const,
-      priority: 0.75,
-    }));
+    .map((p) => {
+      const modified = p._updatedAt ?? p.publishedAt;
+      return {
+        url: `${SITE.domain}/blog/${p.slug}/`,
+        lastModified: modified ? new Date(modified) : undefined,
+        changeFrequency: 'weekly' as const,
+        priority: 0.75,
+      };
+    });
 
   return [...coreEntries, ...industryEntries, ...blogEntries];
 }
