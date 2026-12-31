@@ -2,6 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
   "redirects": [
+    { "source": "/platform", "destination": "/responsible-ai/", "statusCode": 301 },
+    { "source": "/platform/", "destination": "/responsible-ai/", "statusCode": 301 },
     { "source": "/skilluna", "destination": "/", "permanent": true },
     { "source": "/skilluna/:path*", "destination": "/", "permanent": true },
     {
@@ -71,12 +73,12 @@
     },
     {
       "source": "/demo",
-      "destination": "/contact/",
+      "destination": "/contact/?type=demo",
       "statusCode": 302
     },
     {
       "source": "/demo/",
-      "destination": "/contact/",
+      "destination": "/contact/?type=demo",
       "statusCode": 302
     }
   ]

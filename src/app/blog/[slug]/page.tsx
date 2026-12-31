@@ -10,11 +10,7 @@ import { BlogRelatedPosts } from '@/components/blog/BlogRelatedPosts';
 import { BlogShareLinks } from '@/components/blog/BlogShareLinks';
 import { urlForImage } from '@/lib/sanity/images';
 import { estimateReadingMinutes, portableTextToPlainText } from '@/lib/sanity/plainText';
-import {
-  getPublishedPostBySlug,
-  getPublishedPosts,
-  relatedPosts,
-} from '@/lib/sanity/posts';
+import { getPublishedPostBySlug, getPublishedPosts, relatedPosts } from '@/lib/sanity/posts';
 import { buildSearchIndex } from '@/lib/sanity/searchIndex';
 import { SITE } from '@/data/site';
 
@@ -44,11 +40,7 @@ export function generateStaticParams() {
   }
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   if (slug === PLACEHOLDER_SLUG) return { title: 'Article' };
   const post = await getPublishedPostBySlug(slug);
@@ -75,11 +67,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function BlogArticlePage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function BlogArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (slug === PLACEHOLDER_SLUG) notFound();
   const post = await getPublishedPostBySlug(slug);
@@ -115,10 +103,7 @@ export default async function BlogArticlePage({
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <article>
         <header className="page-hero">
@@ -126,7 +111,7 @@ export default async function BlogArticlePage({
             <nav className="breadcrumb" aria-label="Breadcrumb">
               <Link href="/">Home</Link>
               <span aria-hidden="true">/</span>
-              <Link href="/blog/">Blog</Link>
+              <Link href="/blog/">Insights</Link>
               {category ? (
                 <>
                   <span aria-hidden="true">/</span>
@@ -158,13 +143,17 @@ export default async function BlogArticlePage({
             <Link href="/blog/" className="link">
               All articles
             </Link>
-            {VITALIS_ARTICLES.has(post.slug) ? (
+            {post.slug === 'questions-before-buying-workplace-ai' ? (
+              <Link className="link" href="/responsible-ai/">
+                Review security and responsible AI
+              </Link>
+            ) : VITALIS_ARTICLES.has(post.slug) ? (
               <Link href="/vitalis/" className="link">
                 Explore Bien Vitalis
               </Link>
             ) : (
               <Link href="/solutions/" className="link">
-                Explore conversation practice with Bien Elevate
+                Explore Bien Elevate use cases
               </Link>
             )}
           </div>

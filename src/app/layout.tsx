@@ -8,17 +8,24 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
   title: {
-    default: 'Bien Technologies | Enterprise AI software for people and operations',
+    default: 'Bien Technologies | AI products for enterprise work',
     template: '%s | Bien Technologies',
   },
   description:
-    'Enterprise AI software: Bien Elevate for conversation practice and coaching, Bien Vitalis for service monitoring and incident management.',
+    'Explore Bien Elevate for AI roleplay and coaching, and Bien Vitalis for uptime monitoring, on-call alerts and incident management.',
   // Titles and descriptions for sharing come from each page's own metadata
   openGraph: {
     type: 'website',
     siteName: SITE.name,
     locale: 'en_GB',
-    images: [{ url: '/og/bien-og-1200x630.png', width: 1200, height: 630, alt: 'Bien Technologies: Enterprise AI software for people and operations' }],
+    images: [
+      {
+        url: '/og/bien-og-1200x630.png',
+        width: 1200,
+        height: 630,
+        alt: 'Bien Technologies: AI products for enterprise work',
+      },
+    ],
   },
   twitter: { card: 'summary_large_image', images: ['/og/bien-og-1200x630.png'] },
   icons: {
@@ -56,8 +63,7 @@ const JSON_LD = {
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
       url: 'https://bienelevate.com/',
-      description:
-        'AI conversation practice and coaching for enterprise teams.',
+      description: 'AI conversation practice and coaching for enterprise teams.',
       publisher: { '@id': `${SITE.domain}/#organization` },
     },
     {
@@ -65,9 +71,8 @@ const JSON_LD = {
       name: 'Bien Vitalis',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Web',
-      url: `${SITE.domain}/vitalis/`,
-      description:
-        'Digital service monitoring, on-call alerting, incident management and status communications.',
+      url: `https://www.bienvitalis.com/`,
+      description: 'Uptime monitoring, on-call alerts, incident management and public status updates.',
       publisher: { '@id': `${SITE.domain}/#organization` },
     },
   ],
@@ -77,19 +82,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-GB">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Geist:wght@400;500;600;700&display=swap"
+          rel="preload"
+          href="/fonts/source-sans-3-latin-wght-normal.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       </head>
-      <body>
-        <a className="skip-link" href="#main-content">
+      <body id="top">
+        <a className="skip" href="#main-content">
           Skip to main content
         </a>
         <SiteHeader />

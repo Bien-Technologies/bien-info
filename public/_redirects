@@ -5,8 +5,11 @@
 /try                https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect#/signup  302
 /vitals             /vitalis/                                                                        301
 /monitoring         /vitalis/                                                                        301
-/demo               /contact/                                                                        302
+/demo /contact/?type=demo 302
 
 
 /skilluna /  301
 /skilluna/* /  301
+
+/platform /responsible-ai/ 301
+/platform/ /responsible-ai/ 301

@@ -12,28 +12,63 @@ const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 export const PRODUCTS = { elevate: 'Bien Elevate', vitalis: 'Bien Vitalis' } as const;
 const PRODUCT_CHOICES: Record<string, string> = {
   ...PRODUCTS,
-  suite: 'Multiple products',
+  suite: 'Both products',
   help: 'Help me choose',
 };
 
 const TYPES = {
-  demo: { label: 'Product demonstration', product: true, placeholder: 'Tell us about your team and what you would like to see in the demonstration.' },
-  information: { label: 'Product information', product: true, placeholder: 'Tell us what you would like to know.' },
-  technical: { label: 'Technical evaluation', product: true, placeholder: 'For example: single sign-on, data handling, deployment, integrations or architecture questions.' },
-  partnership: { label: 'Partnership enquiry', product: false, placeholder: 'Tell us about your organisation and the kind of partnership you have in mind.' },
-  investor: { label: 'Investor enquiry', product: false, placeholder: 'Tell us about your organisation and what you would like to discuss.' },
-  general: { label: 'General enquiry', product: false, placeholder: 'Tell us about your requirements, questions or the opportunity you would like to discuss.' },
+  demo: {
+    label: 'Product demonstration',
+    product: true,
+    placeholder: 'Which scenario should the demonstration cover?',
+  },
+  information: {
+    label: 'Product information',
+    product: true,
+    placeholder: 'Which feature or subscription would you like to discuss?',
+  },
+  technical: {
+    label: 'Technical evaluation',
+    product: true,
+    placeholder: 'Which access, data handling or integration requirements should we review?',
+  },
+  partnership: {
+    label: 'Partnership enquiry',
+    product: false,
+    placeholder: 'What partnership are you proposing?',
+  },
+  investor: {
+    label: 'Investor enquiry',
+    product: false,
+    placeholder: 'Which investment topic would you like to discuss?',
+  },
+  general: { label: 'General enquiry', product: false, placeholder: 'Enter your question here…' },
 } as const;
 type TypeId = keyof typeof TYPES;
 
 // Placeholder and disposable-inbox domains, and throwaway names, that we cannot reply to
 const DUMMY_DOMAINS = new Set(
-  ('example.com example.org example.net test.com test.in abc.com xyz.com asdf.com dummy.com fake.com ' +
+  (
+    'example.com example.org example.net test.com test.in abc.com xyz.com asdf.com dummy.com fake.com ' +
     'mailinator.com guerrillamail.com guerrillamail.net sharklasers.com 10minutemail.com temp-mail.org tempmail.com ' +
     'tempmail.net tempmailo.com yopmail.com trashmail.com getnada.com nada.email dispostable.com maildrop.cc ' +
-    'throwawaymail.com fakeinbox.com mintemail.com mohmal.com emailondeck.com moakt.com spamgourmet.com mailnesia.com').split(' '),
+    'throwawaymail.com fakeinbox.com mintemail.com mohmal.com emailondeck.com moakt.com spamgourmet.com mailnesia.com'
+  ).split(' '),
 );
-const DUMMY_NAMES = new Set(['test', 'testing', 'dummy', 'fake', 'abc', 'abcd', 'xyz', 'asdf', 'qwerty', 'aaa', 'na', 'none']);
+const DUMMY_NAMES = new Set([
+  'test',
+  'testing',
+  'dummy',
+  'fake',
+  'abc',
+  'abcd',
+  'xyz',
+  'asdf',
+  'qwerty',
+  'aaa',
+  'na',
+  'none',
+]);
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
 const PHONE = /^\+?(?:[ \-()]*\d){7,15}[ \-()]*$/;
@@ -45,9 +80,11 @@ function validate(data: FormData) {
   const email = get('email').toLowerCase();
   const [local, domain = ''] = email.split('@');
   if (!EMAIL.test(email)) errors.email = 'Please enter a full email address, such as name@company.com.';
-  else if (DUMMY_DOMAINS.has(domain) || DUMMY_NAMES.has(local)) errors.email = 'Please use a real email address that we can reply to.';
+  else if (DUMMY_DOMAINS.has(domain) || DUMMY_NAMES.has(local))
+    errors.email = 'Enter a work email address where you can receive a reply.';
   if (!get('company')) errors.company = 'Please enter your company name.';
-  if (get('phone') && !PHONE.test(get('phone'))) errors.phone = 'Use 7 to 15 digits. You may add +, spaces, hyphens or brackets.';
+  if (get('phone') && !PHONE.test(get('phone')))
+    errors.phone = 'Use 7 to 15 digits. You may add +, spaces, hyphens or brackets.';
   if (!get('message')) errors.message = 'Please write a short message.';
   return errors;
 }
@@ -67,9 +104,10 @@ export function ContactForm() {
     const q = new URLSearchParams(window.location.search);
     const p = q.get('product') ?? '';
     const t = q.get('type') ?? '';
-    if (PRODUCT_CHOICES[p]) setProduct(p);
-    if (t in TYPES) setType(t as TypeId);
+    if (Object.hasOwn(PRODUCT_CHOICES, p)) setProduct(p);
+    if (Object.hasOwn(TYPES, t)) setType(t as TypeId);
     else if (p) setType('demo');
+    if ((t === 'demo' || (!t && p)) && !Object.hasOwn(PRODUCT_CHOICES, p)) setProduct('suite');
     setIndustry(getSolution(q.get('industry') ?? '')?.name ?? '');
   }, []);
 
@@ -92,11 +130,28 @@ export function ContactForm() {
     }
 
     const productName = current.product ? PRODUCT_CHOICES[product] : '';
+    data.delete('topic');
+    data.delete('interest');
     data.set('enquiry_type', current.label);
     if (productName) data.set('product', productName);
-    if (industry) data.set('solution', industry);
-    data.append('access_key', ACCESS_KEY as string);
-    data.append('subject', [current.label, productName, industry].filter(Boolean).join(' · '));
+    if (industry && current.product && product === 'elevate') data.set('solution', industry);
+    if (!ACCESS_KEY) {
+      const subject = [current.label, productName, data.get('solution')].filter(Boolean).join(' · ');
+      const body = ['message', 'name', 'company', 'email', 'phone']
+        .map((key) => data.get(key))
+        .filter(Boolean)
+        .join('\n');
+      window.location.href =
+        'mailto:' +
+        SITE.email +
+        '?subject=' +
+        encodeURIComponent(subject) +
+        '&body=' +
+        encodeURIComponent(body);
+      return;
+    }
+    data.append('access_key', ACCESS_KEY);
+    data.append('subject', [current.label, productName, data.get('solution')].filter(Boolean).join(' · '));
     data.append('from_name', `${SITE.name} website`);
     setStatus('sending');
 
@@ -136,29 +191,11 @@ export function ContactForm() {
     );
   }
 
-  if (!ACCESS_KEY) {
-    return (
-      <div className="form">
-        <h2 className="h-sub">Email our team</h2>
-        <p className="muted">
-          The enquiry form is not available on this copy of the website. Write to{' '}
-          <a className="link" href={`mailto:${SITE.email}`}>
-            {SITE.email}
-          </a>
-          .
-        </p>
-      </div>
-    );
-  }
-
   if (status === 'sent') {
     return (
       <div className="form" ref={doneRef} tabIndex={-1} role="status">
         <h2 className="h-sub">Thank you for contacting Bien Technologies.</h2>
-        <p className="muted">
-          Your enquiry has been received. Our team will review your message and respond using the
-          contact details provided.
-        </p>
+        <p className="muted">We received your enquiry and will reply to the email address you provided.</p>
         <button type="button" className="btn btn-secondary" onClick={() => setStatus('idle')}>
           Send another enquiry
         </button>
@@ -170,27 +207,23 @@ export function ContactForm() {
     <form className="form" onSubmit={handleSubmit} noValidate aria-labelledby="form-heading">
       <div>
         <h2 id="form-heading" className="h-sub">
-          Get in touch
+          What would you like to discuss?
         </h2>
-        <p className="muted">
-          Share a few details about your organisation and what you would like to discuss. Our team
-          will follow up with relevant information.
-        </p>
-      </div>
-
-      <div className="form-row">
-        {field('name', 'Full name', { autoComplete: 'name', maxLength: 100, required: true })}
-        {field('email', 'Work email', { type: 'email', autoComplete: 'email', maxLength: 150, required: true })}
-      </div>
-      <div className="form-row">
-        {field('company', 'Company name', { autoComplete: 'organization', maxLength: 120, required: true })}
-        {field('phone', <>Phone number <em>(optional)</em></>, { type: 'tel', autoComplete: 'tel', maxLength: 30 })}
+        <p className="muted">Select an enquiry type so we can direct your request to the appropriate team.</p>
       </div>
 
       <div className="form-row">
         <div className="field">
           <label htmlFor="cf-type">Enquiry type</label>
-          <select id="cf-type" value={type} onChange={(e) => setType(e.target.value as TypeId)}>
+          <select
+            id="cf-type"
+            value={type}
+            name="topic"
+            onChange={(e) => {
+              setType(e.target.value as TypeId);
+              if (e.target.value === 'demo' && product === 'help') setProduct('suite');
+            }}
+          >
             {Object.entries(TYPES).map(([id, t]) => (
               <option key={id} value={id}>
                 {t.label}
@@ -200,20 +233,49 @@ export function ContactForm() {
         </div>
         {current.product && (
           <div className="field">
-            <label htmlFor="cf-product">Product of interest</label>
-            <select id="cf-product" value={product} onChange={(e) => setProduct(e.target.value)}>
-              {Object.entries(PRODUCT_CHOICES).map(([id, name]) => (
-                <option key={id} value={id}>
-                  {name}
-                </option>
-              ))}
+            <label htmlFor="cf-product">
+              {type === 'demo' ? 'Which products would you like to see?' : 'Product of interest'}
+            </label>
+            <select
+              id="cf-product"
+              name="interest"
+              value={product}
+              onChange={(e) => setProduct(e.target.value)}
+            >
+              {Object.entries(PRODUCT_CHOICES)
+                .filter(([id]) => id !== 'help' || type !== 'demo' || product === 'help')
+                .map(([id, name]) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
             </select>
           </div>
         )}
       </div>
 
+      <div className="form-row">
+        {field('name', 'Full name', { autoComplete: 'name', maxLength: 100, required: true })}
+        {field('email', 'Work email', {
+          type: 'email',
+          autoComplete: 'email',
+          maxLength: 150,
+          required: true,
+        })}
+      </div>
+      <div className="form-row">
+        {field('company', 'Company name', { autoComplete: 'organization', maxLength: 120, required: true })}
+        {field(
+          'phone',
+          <>
+            Phone number <em>(optional)</em>
+          </>,
+          { type: 'tel', autoComplete: 'tel', maxLength: 30 },
+        )}
+      </div>
+
       <div className="field">
-        <label htmlFor="cf-message">How can we help?</label>
+        <label htmlFor="cf-message">Your message</label>
         <textarea
           id="cf-message"
           name="message"
@@ -235,17 +297,30 @@ export function ContactForm() {
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" hidden />
 
       <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending…' : type === 'demo' ? 'Request a demo' : 'Submit enquiry'}
+        {status === 'sending'
+          ? 'Sending…'
+          : !ACCESS_KEY
+            ? 'Open email draft'
+            : type === 'demo'
+              ? 'Request a demo'
+              : 'Submit enquiry'}
       </button>
 
-      <p className="small">
-        Your details are delivered to our team by Web3Forms, a third-party form service, and used to
-        respond to you. Read our{' '}
-        <Link className="link" href="/privacy/">
-          privacy notice
-        </Link>
-        .
-      </p>
+      {!ACCESS_KEY ? (
+        <p className="small">
+          Your email app will open a draft. Send it to <a href={'mailto:' + SITE.email}>{SITE.email}</a> to
+          complete your enquiry.
+        </p>
+      ) : (
+        <p className="small">
+          Your details are delivered to our team by Web3Forms, a third-party form service, and used to respond
+          to you. Read our{' '}
+          <Link className="link" href="/privacy/">
+            privacy notice
+          </Link>
+          .
+        </p>
+      )}
 
       <div role="alert">
         {status === 'error' && (

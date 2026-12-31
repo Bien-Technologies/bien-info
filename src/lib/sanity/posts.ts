@@ -1,3 +1,4 @@
+import { reviewed, previewArticles } from './editorial';
 import { createBuildSanityClient } from './client';
 import { requireSanityInCi, isSanityConfigured } from './config';
 import { POSTS_LIST_QUERY, POST_BY_SLUG_QUERY } from './queries';
@@ -8,7 +9,7 @@ const WITHDRAWN_SLUGS = new Set(['completion-is-not-capability']);
 
 async function fetchPosts(): Promise<BlogPost[]> {
   requireSanityInCi();
-  if (!isSanityConfigured()) return [];
+  if (!isSanityConfigured()) return previewArticles();
 
   const client = createBuildSanityClient();
   if (!client) return [];
@@ -18,7 +19,10 @@ async function fetchPosts(): Promise<BlogPost[]> {
     if (!Array.isArray(posts)) {
       throw new Error('Sanity returned unexpected posts shape.');
     }
-    return posts.filter((p) => p?.slug && !WITHDRAWN_SLUGS.has(p.slug));
+    const published = posts.filter((p) => p?.slug && !WITHDRAWN_SLUGS.has(p.slug));
+    if (!published.length)
+      throw new Error('No published articles. Check the selected dataset before exporting.');
+    return published.map(reviewed);
   } catch (err) {
     if (isSanityConfigured()) {
       const message = err instanceof Error ? err.message : String(err);
@@ -34,13 +38,15 @@ export async function getPublishedPosts(): Promise<BlogPost[]> {
 
 export async function getPublishedPostBySlug(slug: string): Promise<BlogPost | null> {
   requireSanityInCi();
-  if (!isSanityConfigured() || WITHDRAWN_SLUGS.has(slug)) return null;
+  if (WITHDRAWN_SLUGS.has(slug)) return null;
+  if (!isSanityConfigured()) return previewArticles().find((p) => p.slug === slug) ?? null;
 
   const client = createBuildSanityClient();
   if (!client) return null;
 
   try {
-    return await client.fetch<BlogPost | null>(POST_BY_SLUG_QUERY, { slug });
+    const post = await client.fetch<BlogPost | null>(POST_BY_SLUG_QUERY, { slug });
+    return post ? reviewed(post) : null;
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     throw new Error(`Failed to fetch post "${slug}" from Sanity: ${message}`);

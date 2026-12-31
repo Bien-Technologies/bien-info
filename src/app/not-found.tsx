@@ -7,7 +7,7 @@ export default function NotFound() {
       <div className="wrap">
         <span className="kicker">Error 404</span>
         <h1 className="h-page">We could not find that page.</h1>
-        <p className="lede">It may have moved. Choose a product or contact our team.</p>
+        <p className="lede">Check the address or return to the homepage to find both products.</p>
         <div className="actions">
           <Link className="btn btn-primary" href="/">
             Return to the home page

@@ -10,7 +10,6 @@ const CORE_ROUTES = [
   '/solutions/',
   '/vitalis/',
   '/responsible-ai/',
-  '/platform/',
   '/company/',
   '/contact/',
   '/privacy/',
@@ -19,17 +18,9 @@ const CORE_ROUTES = [
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date('2026-12-20T00:00:00.000Z');
-  let blogPosts: Awaited<ReturnType<typeof getPublishedPosts>> = [];
-  try {
-    blogPosts = await getPublishedPosts();
-  } catch {
-    blogPosts = [];
-  }
-
+  const blogPosts = await getPublishedPosts();
   const coreEntries: MetadataRoute.Sitemap = CORE_ROUTES.map((route) => ({
     url: `${SITE.domain}${route}`,
-    lastModified: now,
     changeFrequency: route === '/' || route === '/solutions/' ? 'weekly' : 'monthly',
     priority:
       route === '/'
@@ -43,7 +34,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const industryEntries: MetadataRoute.Sitemap = SOLUTIONS.map((ind) => ({
     url: `${SITE.domain}/solutions/${ind.slug}/`,
-    lastModified: now,
     changeFrequency: 'monthly',
     priority: 0.85,
   }));
@@ -52,7 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((p) => !p.noIndex)
     .map((p) => ({
       url: `${SITE.domain}/blog/${p.slug}/`,
-      lastModified: p.publishedAt ? new Date(p.publishedAt) : now,
+      lastModified: p.publishedAt ? new Date(p.publishedAt) : undefined,
       changeFrequency: 'weekly' as const,
       priority: 0.75,
     }));

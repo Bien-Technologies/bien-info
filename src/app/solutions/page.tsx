@@ -1,81 +1,64 @@
-import type { Metadata } from 'next';
-import React from 'react';
-import Link from 'next/link';
-import { SITE, contactHref, elevateUrl } from '@/data/site';
-import { INDUSTRIES, FUNCTIONS, type Solution } from '@/data/solutions';
-import { SectionHead, CtaBand } from '@/components/Blocks';
-
-export const metadata: Metadata = {
-  title: 'Solutions by industry and team',
+import { FUNCTIONS, INDUSTRIES } from '@/data/solutions';
+import { Intro, Closing } from '@/components/Editorial';
+export const metadata = {
+  title: 'Workplace conversation practice with Bien Elevate',
   description:
-    'How teams in banking, insurance, automotive, education, aviation and across the enterprise use Bien Elevate.',
-  alternates: { canonical: `${SITE.domain}/solutions/` },
+    'Explore practice scenarios for enterprise teams, banking, insurance, automotive, education and aviation.',
+  alternates: { canonical: '/solutions/' },
 };
-
-function List({ items }: { items: Solution[] }) {
-  return (
-    <div className="rows">
-      {items.map((s) => (
-        <div key={s.slug}>
-          <h3 className="h-item">{s.name}</h3>
-          <div>
-            <p>{s.summary}</p>
-            <Link className="link" href={`/solutions/${s.slug}/`}>
-              View {s.name.toLowerCase()} scenarios
-            </Link>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export default function SolutionsPage() {
+export default function Solutions() {
+  const team = FUNCTIONS[0];
   return (
     <>
-      <section className="page-hero" aria-labelledby="solutions-heading">
-        <div className="wrap">
-          <span className="kicker is-elevate">Applications of Bien Elevate</span>
-          <h1 id="solutions-heading" className="h-page">
-            Conversation practice for your industry and team.
-          </h1>
-          <p className="lede">
-            Each solution applies Elevate to the scenarios a particular audience faces, with practice,
-            structured feedback and manager visibility.
-          </p>
-          <div className="actions">
-            <a className="btn btn-primary" href={elevateUrl('home', 'solutions')}>
-              Explore Bien Elevate
-            </a>
-            <Link className="btn btn-secondary" href={contactHref({ product: 'elevate', type: 'demo' })}>
-              Request a demo
-            </Link>
+      <Intro
+        beta
+        label="Bien Elevate"
+        visual={
+          <div className="vmark rose">
+            <img src="/brand/elevate-mark.png" alt="Bien Elevate" />
           </div>
+        }
+        title="AI roleplay for workplace conversations."
+        action={
+          <a className="btn" href="/contact/?product=elevate&type=demo">
+            Book a demo
+          </a>
+        }
+      >
+        Employees can rehearse a pricing discussion, respond to a complaint or prepare for a performance
+        review with Bien Elevate.
+      </Intro>
+      <div className="rose">
+        <section className="spot">
+          <div>
+            <span className="kicker">Enterprise teams</span>
+            <h2>When a buyer challenges your price</h2>
+            <p>
+              A buyer may be concerned about the upfront cost, the full contract value or both. Ask the sales
+              team to clarify the constraint before proposing a change.
+            </p>
+            <a href={'/solutions/' + team.slug + '/'}>View the sales example →</a>
+          </div>
+          <blockquote>
+            “{team.demo.line}”<cite>Example · {team.demo.counterpart}</cite>
+          </blockquote>
+        </section>
+      </div>
+      <section className="editorial">
+        <h2>Choose an industry</h2>
+        <div>
+          {INDUSTRIES.map((s) => (
+            <a className="entry" href={'/solutions/' + s.slug + '/'} key={s.slug}>
+              <h3>{s.name} →</h3>
+              <p>{s.summary}</p>
+            </a>
+          ))}
         </div>
       </section>
-
-      <section className="section" aria-labelledby="industries-heading">
-        <div className="wrap">
-          <SectionHead title="Industry verticals" id="industries-heading">
-            Scenarios shaped by the products, rules and customers of a sector.
-          </SectionHead>
-          <List items={INDUSTRIES} />
-        </div>
-      </section>
-
-      <section className="section warm" aria-labelledby="functions-heading">
-        <div className="wrap">
-          <SectionHead title="Cross-industry business functions" id="functions-heading">
-            Capabilities most organisations need, whatever they sell.
-          </SectionHead>
-          <List items={FUNCTIONS} />
-        </div>
-      </section>
-
-      <CtaBand
-        title="Have a scenario that is not listed?"
-        text="Authors can create custom scenarios. Tell us what your team needs to practise."
-        primary={["Discuss your team's requirements", contactHref({ product: 'elevate', type: 'demo' })]}
+      <Closing
+        title="Explore roleplay and feedback in Bien Elevate."
+        label="Visit Bien Elevate"
+        href="https://bienelevate.com/"
       />
     </>
   );

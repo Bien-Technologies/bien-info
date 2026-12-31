@@ -9,10 +9,9 @@ export interface Solution {
   challenge: string;
   audience: string;
   scenarios: { title: string; detail: string }[];
-  workflow: { title: string; detail: string }[];
+  prompt: string;
   demo: { scenario: string; counterpart: string; line: string; reply: string; feedback: string };
   related: string[];
-  cta: string;
 }
 
 export const SOLUTIONS: Solution[] = [
@@ -20,193 +19,215 @@ export const SOLUTIONS: Solution[] = [
     slug: 'bfsi',
     name: 'Banking and financial services',
     kind: 'industry',
-    headline: 'Prepare banking teams for complex customer conversations.',
-    summary: 'Practise lending discussions, fee explanations, collections calls and disclosures.',
+    headline: 'Explain loan terms and disputed fees.',
+    summary:
+      'Help lending teams explain how charges apply, respond to disputes and recognise when a case needs further review.',
     metaTitle: 'Conversation practice for banking and financial services',
-    challengeTitle: 'Accurate information still has to be said clearly',
+    challengeTitle: 'Separate upfront fees from early repayment costs',
     challenge:
-      'Customers compare rates, question charges and react to overdue notices. Staff need to explain terms correctly and stay courteous while the conversation is under strain.',
-    audience: 'Relationship managers, branch advisers, telesales and collections teams, and the people who train them.',
+      'A borrower comparing offers may focus on the processing fee. Ask advisers to explain which costs apply at the start of the loan and which depend on when the borrower repays it.',
+    audience:
+      'Relationship managers, branch advisers, telesales and collections teams, and the people who train them.',
     scenarios: [
-      { title: 'Lending discussion', detail: 'A borrower compares your processing fee and prepayment terms with another lender.' },
+      {
+        title: 'Rate comparison',
+        detail: 'A borrower asks why two loans with similar rates have different monthly payments.',
+      },
       { title: 'Fee explanation', detail: 'A customer disputes a charge that appears on a statement.' },
-      { title: 'Collections call', detail: 'A customer with an overdue instalment explains a change in circumstances.' },
-      { title: 'Disclosure', detail: 'An adviser states the material terms of a product without rushing past them.' },
+      {
+        title: 'Collections call',
+        detail: 'A customer with an overdue instalment explains a change in circumstances.',
+      },
+      {
+        title: 'Disclosure',
+        detail: 'An adviser states the material terms of a product without rushing past them.',
+      },
     ],
-    workflow: [
-      { title: 'Build from your own material', detail: 'Add approved scripts and product notes to a scenario, then review and publish it.' },
-      { title: 'Practise the difficult turn', detail: 'The counterpart questions the figure or the wording and the adviser responds.' },
-      { title: 'Check the explanation', detail: 'A rubric you define assesses clarity, tone and whether required points were covered.' },
-    ],
+    prompt: 'What would you check before explaining a prepayment condition to a borrower?',
     demo: {
       scenario: 'Home loan prepayment terms',
       counterpart: 'Prospective borrower',
       line: 'Another lender quoted a lower processing fee. Why should I accept these prepayment terms?',
-      reply: 'Let us compare the full cost over your expected tenure. I will set out each charge and when it would apply.',
-      feedback: 'You moved the comparison to total cost. State the prepayment condition itself before moving on.',
+      reply:
+        'The processing fee and the early repayment terms cover different costs. May I check the repayment date you have in mind before we compare the two offers?',
+      feedback:
+        'The adviser asked about the repayment date. The next step is to verify the applicable terms against the loan documents.',
     },
     related: ['insurance', 'enterprise-teams'],
-    cta: 'Request a banking demo',
   },
   {
     slug: 'insurance',
     name: 'Insurance',
     kind: 'industry',
-    headline: 'Help insurance teams communicate clearly during critical customer moments.',
-    summary: 'Practise claim explanations, exclusions, renewals and sensitive calls.',
+    headline: 'Explain a partial claim settlement.',
+    summary:
+      'Prepare claims teams to explain a coverage decision, identify missing information and describe how a policyholder can request a review.',
     metaTitle: 'Conversation practice for insurance teams',
-    challengeTitle: 'Policy wording meets a personal situation',
+    challengeTitle: 'Distinguish a coverage decision from a pending review',
     challenge:
-      'A partial settlement or an exclusion often reaches a policyholder at a stressful time. Advisers have to acknowledge the situation and explain the policy without promising an outcome.',
+      'A policyholder needs to know which items the insurer assessed, which remain under review and what information could change the decision.',
     audience: 'Claims handlers, customer care, agents, bancassurance staff and renewal teams.',
     scenarios: [
-      { title: 'Claim explanation', detail: 'A policyholder asks why part of a hospital bill was not payable.' },
+      {
+        title: 'Supporting documents',
+        detail: 'A claimant asks which records the insurer still needs.',
+      },
       { title: 'Policy exclusion', detail: 'A customer learns that a condition has a waiting period.' },
       { title: 'Renewal conversation', detail: 'A long-standing customer questions a higher premium.' },
       { title: 'Sensitive call', detail: 'A family member calls about a claim after a bereavement.' },
     ],
-    workflow: [
-      { title: 'Define the situation', detail: 'Set the persona, the policy context and what the adviser may and may not say.' },
-      { title: 'Rehearse the explanation', detail: 'The counterpart pushes for reassurance the adviser cannot give.' },
-      { title: 'Review and repeat', detail: 'Feedback highlights empathy, plain language and unsupported promises.' },
-    ],
+    prompt: 'How would you distinguish a policy exclusion from a document that is still missing?',
     demo: {
       scenario: 'Partial claim settlement',
       counterpart: 'Policyholder',
       line: 'We have paid every renewal on time. Why is part of this bill not covered?',
-      reply: 'I understand why that is frustrating. I will take you through the items that were not payable and how to ask for a review.',
-      feedback: 'You acknowledged the concern and offered a review route. Name the policy condition in plain words as well.',
+      reply:
+        'I understand why that is frustrating. I will take you through the items that were not payable and how to ask for a review.',
+      feedback:
+        'The adviser offered a route to review. Explain the policy condition that applies to each disputed item before discussing next steps.',
     },
     related: ['bfsi', 'enterprise-teams'],
-    cta: 'Request an insurance demo',
   },
   {
     slug: 'automobile',
     name: 'Automotive',
     kind: 'industry',
-    headline: 'Prepare dealership teams for every stage of the customer journey.',
-    summary: 'Practise vehicle comparisons, trade-in discussions, service estimates and objections.',
+    headline: 'Explain the difference between two service estimates.',
+    summary:
+      'Train showroom and service advisers to compare offers, explain repair costs and respond to requests for a discount.',
     metaTitle: 'Conversation practice for automotive dealerships',
-    challengeTitle: 'Buyers arrive informed and compare quickly',
+    challengeTitle: 'Make the scope of work clear',
     challenge:
-      'Customers bring rival quotes, online valuations and a second opinion on repair costs. Product knowledge helps only if the adviser can explain it calmly.',
+      'Two estimates may cover different parts, labour or warranty terms. Establish what each quote includes before discussing the price difference.',
     audience: 'Sales consultants, showroom leads and after-sales service advisers.',
     scenarios: [
       { title: 'Vehicle comparison', detail: 'A family is weighing two variants, one of them electric.' },
       { title: 'Trade-in negotiation', detail: 'The owner expected a higher value for the current car.' },
-      { title: 'Service estimate', detail: 'A vehicle owner says a local garage quoted less.' },
-      { title: 'Price objection', detail: 'A buyer asks for a discount the adviser is not authorised to give.' },
+      { title: 'Service estimate', detail: 'A customer asks which items in the estimate are optional.' },
+      {
+        title: 'Price objection',
+        detail: 'A buyer asks for a discount the adviser is not authorised to give.',
+      },
     ],
-    workflow: [
-      { title: 'Choose a showroom or workshop moment', detail: 'Set up the customer, the vehicle and the concern.' },
-      { title: 'Talk it through', detail: 'Use text practice, or voice where your plan and providers support it.' },
-      { title: 'Refine one habit', detail: 'Use the feedback to improve how value or a next step is explained.' },
-    ],
+    prompt: 'How would you respond if the customer only had a verbal quote?',
     demo: {
       scenario: 'Service estimate discussion',
       counterpart: 'Vehicle owner',
       line: 'My local garage quoted much less for this work. Why should I pay your rate?',
-      reply: 'Fair question. Let me show you the parts and labour in this estimate so you can compare the same scope.',
-      feedback: 'You offered a like-for-like comparison without discounting. Ask what the other quote included.',
+      reply:
+        'Could we compare the parts and labour on both estimates? That will help us identify where the prices differ.',
+      feedback:
+        'The adviser requested both estimates before discussing price. Explain each difference in terms the customer can verify.',
     },
     related: ['enterprise-teams', 'insurance'],
-    cta: 'Explore automotive use cases with us',
   },
   {
     slug: 'education',
     name: 'Education',
     kind: 'industry',
-    headline: 'Support realistic speaking practice for students and educators.',
-    summary: 'Practise placement interviews, presentations, admissions counselling and faculty conversations.',
+    headline: 'Prepare students for placement interviews.',
+    summary:
+      'Help students explain project decisions, defend a method and respond when an interviewer changes the constraints.',
     metaTitle: 'Speaking practice for students and educators',
-    challengeTitle: 'Speaking confidence comes from speaking',
+    challengeTitle: 'Assess the reasoning behind a project decision',
     challenge:
-      'Students can know their subject and still struggle with a follow-up question. Counsellors and faculty face their own difficult conversations with parents and applicants.',
-    audience: 'Placement cells, final-year students, faculty, academic coordinators and admissions counsellors.',
+      'A prepared project summary can obscure how a student made a decision. Change one constraint and ask what the student would keep, defer or measure.',
+    audience:
+      'Placement cells, final-year students, faculty, academic coordinators and admissions counsellors.',
     scenarios: [
-      { title: 'Placement interview', detail: 'A panellist probes a project decision.' },
+      {
+        title: 'Placement interview',
+        detail: 'An interviewer asks the candidate to distinguish their contribution from the team’s work.',
+      },
       { title: 'Academic presentation', detail: 'A reviewer challenges the method or the conclusion.' },
       { title: 'Admissions counselling', detail: 'A parent asks about fees and likely outcomes.' },
-      { title: 'Parent and faculty meeting', detail: 'A concern about progress needs a constructive discussion.' },
+      {
+        title: 'Parent and faculty meeting',
+        detail: 'A parent asks what evidence the faculty used to assess progress.',
+      },
     ],
-    workflow: [
-      { title: 'Set the cohort task', detail: 'Assign scenarios to a group and set a date.' },
-      { title: 'Practise privately', detail: 'Learners answer follow-up questions at their own pace.' },
-      { title: 'See progress', detail: 'Educators review completion and readiness across the cohort.' },
-    ],
+    prompt: 'Which result would show that the change was worth making?',
     demo: {
       scenario: 'Placement interview follow-up',
       counterpart: 'Hiring panellist',
       line: 'What would you change first if your team had half the time for this project?',
-      reply: 'I would keep the core forecasting workflow, defer the dashboard filters and test with a few users in the first week.',
-      feedback: 'You named a clear trade-off. Add one sentence on how you would measure whether it worked.',
+      reply:
+        'I would keep the core forecasting workflow, defer the dashboard filters and test with a few users in the first week.',
+      feedback:
+        'The candidate identified a trade-off and a test. Explain why the forecasting feature takes priority over the filters.',
     },
     related: ['enterprise-teams', 'aviation'],
-    cta: 'Request an education walkthrough',
   },
   {
     slug: 'aviation',
     name: 'Aviation',
     kind: 'industry',
-    headline: 'Prepare aviation teams for complex passenger conversations.',
-    summary: 'Practise delay updates, rebooking explanations, escalations and supervisor handoffs.',
+    headline: 'Manage passenger communication during delays.',
+    summary:
+      'Prepare gate and ground staff to explain rebooking options, handle escalations and give accurate updates while details are still changing.',
     metaTitle: 'Passenger conversation practice for aviation teams',
-    challengeTitle: 'Disruption leaves little time to compose an answer',
+    challengeTitle: 'Set expectations while a connection is uncertain',
     challenge:
-      'Frontline staff have to give an accurate update, explain the rebooking rules and keep a queue calm, often before all the information is available.',
+      'A passenger may need to decide whether to wait at the gate or speak to another team. Give a confirmed update, identify who is checking alternatives and agree when to follow up.',
     audience: 'Gate and check-in agents, ground handling teams, cabin teams and duty managers.',
     scenarios: [
-      { title: 'Delay communication', detail: 'A passenger wants a departure time that is not yet confirmed.' },
-      { title: 'Rebooking explanation', detail: 'A missed connection leaves two imperfect options.' },
+      {
+        title: 'Delay communication',
+        detail: 'A passenger wants a departure time that is not yet confirmed.',
+      },
+      {
+        title: 'Rebooking explanation',
+        detail: 'A passenger asks how two alternative routes affect arrival time.',
+      },
       { title: 'Passenger escalation', detail: 'A baggage dispute becomes heated at the desk.' },
-      { title: 'Supervisor handoff', detail: 'An agent hands a case to a duty manager without making the passenger repeat it.' },
+      {
+        title: 'Supervisor handoff',
+        detail:
+          'A gate supervisor briefs the duty manager on the passenger’s request and the options already discussed.',
+      },
     ],
-    workflow: [
-      { title: 'Model your procedures', detail: 'Include the service guidance staff are expected to follow.' },
-      { title: 'Rehearse under pressure', detail: 'The counterpart interrupts, doubts the update and asks for more.' },
-      { title: 'Debrief', detail: 'Feedback looks at clear next steps and statements that over-commit.' },
-    ],
+    prompt: 'What would you tell the passenger if no alternative had been confirmed by the agreed time?',
     demo: {
       scenario: 'Missed connection at the gate',
       counterpart: 'Delayed passenger',
       line: 'Nobody has told us anything and I am about to miss my connection. What are you doing right now?',
-      reply: 'You should have had an update. I am checking the next connection now and will tell you what I can confirm.',
-      feedback: 'You gave an immediate action and avoided an unconfirmed promise. Say when you will next update them.',
+      reply:
+        'I understand you’re concerned about the connection. I’m checking the flight status and available alternatives now. I’ll update you here in ten minutes.',
+      feedback:
+        'The response gives a time and place for the update without promising a seat on another flight.',
     },
     related: ['enterprise-teams', 'education'],
-    cta: 'Request an aviation walkthrough',
   },
   {
     slug: 'enterprise-teams',
     name: 'Enterprise teams',
     kind: 'function',
-    headline: 'Strengthen critical conversations across enterprise teams.',
-    summary: 'Cross-industry practice for sales discovery, support, onboarding and manager feedback.',
+    headline: 'Prepare teams for pricing objections.',
+    summary:
+      'Use AI roleplay in onboarding and sales coaching to practise budget discussions, review responses with a manager and test a different approach.',
     metaTitle: 'Conversation practice for sales, support, onboarding and managers',
-    challengeTitle: 'Observing a good conversation is not the same as holding one',
+    challengeTitle: 'What to listen for during a sales review',
     challenge:
-      'Shadowing and slide decks show what good looks like. People still need repeated practice against a counterpart who does not follow the script.',
+      'Ask the sales representative to identify the budget constraint in the buyer’s own words. Review whether the response addressed that constraint before discussing a discount.',
     audience: 'Sales and customer support leaders, people managers, and learning and development teams.',
     scenarios: [
       { title: 'Sales discovery', detail: 'A buyer gives short answers and raises budget early.' },
       { title: 'Customer support', detail: 'A customer has contacted you three times about the same issue.' },
-      { title: 'Onboarding', detail: 'A new hire handles a first difficult request before going live.' },
+      { title: 'Onboarding', detail: 'A new colleague receives a request outside their approval authority.' },
       { title: 'Manager feedback', detail: 'A team member disagrees with an assessment.' },
     ],
-    workflow: [
-      { title: 'Turn playbooks into scenarios', detail: 'Author a scenario, attach documents and approve it for the team.' },
-      { title: 'Assign and practise', detail: 'Send assignments with reminders; learners repeat until comfortable.' },
-      { title: 'Coach with context', detail: 'Managers review readiness and reports, and can review AI evaluations.' },
-    ],
+    prompt:
+      'How would your response change if the buyer needs a lower initial cost rather than a lower total price?',
     demo: {
       scenario: 'Enterprise pricing discussion',
       counterpart: 'Procurement lead',
       line: 'Your proposal is above our current budget. Can you explain the additional value?',
-      reply: 'Let me walk through the scope and the support included, so we can compare the options clearly.',
-      feedback: 'You acknowledged the concern and offered a next step. Ask which cost component matters most to the buyer.',
+      reply:
+        'Which part of the proposal exceeds your budget? We can compare the cost of implementation and ongoing support against the services you need.',
+      feedback:
+        'The representative clarified the cost concern before offering a concession. The buyer also asked about value. Link the relevant service to a business priority they have identified.',
     },
     related: ['bfsi', 'automobile'],
-    cta: "Discuss your team's requirements",
   },
 ];
 

@@ -8,11 +8,7 @@ import { BlogFeaturedCard } from './BlogFeaturedCard';
 const PAGE_SIZE = 9;
 
 function tokenize(q: string): string[] {
-  return q
-    .toLowerCase()
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
+  return q.toLowerCase().trim().split(/\s+/).filter(Boolean);
 }
 
 export function BlogIndexClient({
@@ -32,7 +28,7 @@ export function BlogIndexClient({
     fetch('/blog-search-index.json', { cache: 'no-store' })
       .then((r) => r.json())
       .then((data: BlogSearchIndex) => {
-        if (!cancelled && data?.posts) setIndex(data);
+        if (!cancelled && data?.posts?.length) setIndex(data);
       })
       .catch(() => {
         /* keep initialIndex */
@@ -95,7 +91,8 @@ export function BlogIndexClient({
               id="blog-search"
               type="search"
               className="blog-search"
-              placeholder="Search titles and topics"
+              name="search"
+              placeholder="Search titles and topics…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               autoComplete="off"
@@ -117,12 +114,12 @@ export function BlogIndexClient({
             ) : null}
           </div>
 
-          <h2 id="blog-latest-heading" className="h-section" style={{ marginBottom: 28 }}>
+          <h2 aria-live="polite" id="blog-latest-heading" className="h-section" style={{ marginBottom: 28 }}>
             {query || category ? 'Matching articles' : 'Latest articles'}
           </h2>
 
           <p className="visually-hidden" role="status">
-            {filtered.length} articles
+            {filtered.length} {filtered.length === 1 ? 'article' : 'articles'}
           </p>
           {slice.length === 0 ? (
             <p className="muted">No articles match. Try a different word or category.</p>
@@ -136,7 +133,11 @@ export function BlogIndexClient({
 
           {canLoadMore ? (
             <div className="actions">
-              <button type="button" className="btn btn-secondary" onClick={() => setVisible((v) => v + PAGE_SIZE)}>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setVisible((v) => v + PAGE_SIZE)}
+              >
                 Load more articles
               </button>
             </div>

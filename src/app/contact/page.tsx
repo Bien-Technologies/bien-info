@@ -7,7 +7,7 @@ import { ContactForm } from '@/components/ContactForm';
 export const metadata: Metadata = {
   title: 'Contact Bien Technologies',
   description:
-    'Contact Bien Technologies for product demonstrations, technical evaluations, partnerships and investor enquiries.',
+    'Request a demo of Bien Elevate or Bien Vitalis, arrange a technical review or contact Bien Technologies about partnerships and investment.',
   alternates: { canonical: `${SITE.domain}/contact/` },
 };
 
@@ -18,11 +18,11 @@ export default function ContactPage() {
         <div className="wrap">
           <span className="kicker">Contact Bien Technologies</span>
           <h1 id="contact-heading" className="h-page">
-            Let&apos;s discuss your requirements.
+            Book a demo or contact us
           </h1>
           <p className="lede">
-            Connect with our team for product demonstrations, technical evaluations, partnerships or
-            investor enquiries.
+            Request a demonstration of Bien Elevate, Bien Vitalis or both. For a technical review, select
+            Technical evaluation.
           </p>
         </div>
       </section>
@@ -31,6 +31,7 @@ export default function ContactPage() {
         <div className="wrap contact-grid">
           <ContactForm />
           <aside className="contact-aside" aria-label="Other ways to reach us">
+            <h2 className="h-sub">Other ways to reach us</h2>
             <dl>
               <div>
                 <dt>Email</dt>

@@ -2,7 +2,11 @@ import React from 'react';
 import type { BlogAuthor } from '@/lib/sanity/types';
 import { urlForImage } from '@/lib/sanity/images';
 
-export function BlogAuthorByline({ author, date, readingMinutes }: {
+export function BlogAuthorByline({
+  author,
+  date,
+  readingMinutes,
+}: {
   author: BlogAuthor;
   date?: string;
   readingMinutes?: number;
@@ -17,7 +21,7 @@ export function BlogAuthorByline({ author, date, readingMinutes }: {
       {photo ? (
         <img className="blog-byline-avatar" src={photo} alt="" width={40} height={40} loading="lazy" />
       ) : (
-        <span className="blog-byline-avatar blog-byline-avatar-fallback" aria-hidden="true" />
+        <img className="blog-byline-avatar" src="/brand/bien-symbol-vivid.svg" alt="" />
       )}
       <div>
         <p className="blog-byline-name">{author.name}</p>

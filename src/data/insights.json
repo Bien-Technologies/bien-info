@@ -1,0 +1,943 @@
+[
+  {
+    "slug": "ssl-certificate-expired-on-a-sunday",
+    "date": "2026-12-20",
+    "category": "Service reliability",
+    "title": "Your SSL certificate will expire. The only question is who finds out first",
+    "excerpt": "A certificate runs out on a date you already know. It still takes sites down, usually on a day when nobody is looking.",
+    "paragraphs": [
+      [
+        "normal",
+        "Most outages are a surprise. An expired certificate is not. The date is written inside the certificate from the day it is issued. And yet one morning visitors open your site, see a full-page warning that the connection is not private, and leave."
+      ],
+      [
+        "h2",
+        "Why a known date still gets missed"
+      ],
+      [
+        "normal",
+        "The reasons are ordinary, which is why they repeat."
+      ],
+      [
+        "normal",
+        "The certificate was bought by someone who has since changed roles."
+      ],
+      [
+        "normal",
+        "Renewal reminders go to a shared inbox nobody reads closely."
+      ],
+      [
+        "normal",
+        "Auto-renewal was set up once, then a DNS or server change quietly broke it."
+      ],
+      [
+        "normal",
+        "The main website is watched, but the API, the payment subdomain or the customer portal is not."
+      ],
+      [
+        "normal",
+        "None of this needs carelessness. It only needs a task that happens rarely and belongs to nobody in particular."
+      ],
+      [
+        "h2",
+        "What the customer sees"
+      ],
+      [
+        "normal",
+        "A browser does not say \"this company forgot a renewal\". It says the site may be trying to steal information. A customer in the middle of paying you will not read further. Mobile apps and partner integrations that call your API can simply stop working, with no message a person would understand."
+      ],
+      [
+        "h2",
+        "Make a list before you need it"
+      ],
+      [
+        "normal",
+        "Write down every address your business depends on, not only the home page. Include APIs, login pages, payment pages, webhooks, status pages and any old domain that still redirects. For each one, note who renews the certificate and whether renewal is automatic."
+      ],
+      [
+        "normal",
+        "This list usually turns up something forgotten. That is the point of making it."
+      ],
+      [
+        "h2",
+        "Warn early, and warn a person"
+      ],
+      [
+        "normal",
+        "One reminder on the last day is not a safety net. Set warnings well ahead, so there is time to fix a broken renewal during working hours. Then repeat them as the date gets closer, and send the urgent ones to whoever is on call, not only to an inbox."
+      ],
+      [
+        "h2",
+        "Do not trust auto-renewal on its word"
+      ],
+      [
+        "normal",
+        "Auto-renewal is good and you should use it. But check the certificate that visitors actually receive, from outside your network. A renewed file sitting on a server that was never reloaded helps nobody."
+      ],
+      [
+        "h2",
+        "A short checklist"
+      ],
+      [
+        "normal",
+        "Every public address is on one list."
+      ],
+      [
+        "normal",
+        "Each certificate has a named owner."
+      ],
+      [
+        "normal",
+        "Warnings arrive weeks ahead, not hours."
+      ],
+      [
+        "normal",
+        "Checks are made from outside, the way a visitor connects."
+      ],
+      [
+        "normal",
+        "Someone knows the steps to replace a certificate by hand if automation fails."
+      ],
+      [
+        "normal",
+        "Bien Vitalis watches your sites, APIs and certificates together and alerts your team before a date becomes an outage. If you have never made that list, start there this week."
+      ]
+    ],
+    "edits": {
+      "Your SSL certificate will expire. The only question is who finds out first": "How to verify TLS certificate renewal across public endpoints",
+      "A certificate runs out on a date you already know. It still takes sites down, usually on a day when nobody is looking.": "A certificate can renew successfully while a server still presents the previous version. Verify what customers receive at each public address.",
+      "Most outages are a surprise. An expired certificate is not. The date is written inside the certificate from the day it is issued. And yet one morning visitors open your site, see a full-page warning that the connection is not private, and leave.": "A renewal notice confirms that a certificate was issued. It cannot tell you which certificate a browser receives from a load balancer, gateway or server. That distinction matters when several teams maintain the same service.",
+      "A browser does not say \"this company forgot a renewal\". It says the site may be trying to steal information. A customer in the middle of paying you will not read further. Mobile apps and partner integrations that call your API can simply stop working, with no message a person would understand.": "A visitor may see a browser warning. A mobile app or partner integration may fail to connect. The error a customer sees depends on the device and software.",
+      "Warnings arrive weeks ahead, not hours.": "The next reminder reflects the new expiry date.",
+      "Bien Vitalis watches your sites, APIs and certificates together and alerts your team before a date becomes an outage. If you have never made that list, start there this week.": "Bien Vitalis supports certificate checks. Before relying on an alert, test the threshold and confirm who receives the notification.",
+      "Why a known date still gets missed": "Where renewal checks can fail",
+      "The reasons are ordinary, which is why they repeat.": "Start by checking who owns the renewal and which endpoints it covers.",
+      "The certificate was bought by someone who has since changed roles.": "The person who originally requested the certificate has changed roles.",
+      "Renewal reminders go to a shared inbox nobody reads closely.": "Renewal reminders go to an unmonitored mailbox.",
+      "Auto-renewal was set up once, then a DNS or server change quietly broke it.": "A change to DNS or server configuration disrupted automatic renewal.",
+      "The main website is watched, but the API, the payment subdomain or the customer portal is not.": "The main site is covered, but the payment subdomain or customer portal is missing from the inventory.",
+      "None of this needs carelessness. It only needs a task that happens rarely and belongs to nobody in particular.": "",
+      "What the customer sees": "How an expired certificate affects customers",
+      "Make a list before you need it": "Maintain an endpoint inventory",
+      "Write down every address your business depends on, not only the home page. Include APIs, login pages, payment pages, webhooks, status pages and any old domain that still redirects. For each one, note who renews the certificate and whether renewal is automatic.": "Include login pages, payment services, APIs, webhooks, status pages and older domains that still redirect traffic. Record the owner, renewal method and expiry date for each hostname.",
+      "This list usually turns up something forgotten. That is the point of making it.": "If several endpoints share a certificate, group them by certificate and verify each hostname separately.",
+      "Warn early, and warn a person": "Schedule reminders around the time needed for renewal",
+      "One reminder on the last day is not a safety net. Set warnings well ahead, so there is time to fix a broken renewal during working hours. Then repeat them as the date gets closer, and send the urgent ones to whoever is on call, not only to an inbox.": "Allow time to investigate a failed renewal, deploy the replacement and verify it in production. Escalate unresolved warnings to a named backup as the deadline approaches.",
+      "Do not trust auto-renewal on its word": "Verify the certificate after deployment",
+      "Auto-renewal is good and you should use it. But check the certificate that visitors actually receive, from outside your network. A renewed file sitting on a server that was never reloaded helps nobody.": "Connect from outside the network and compare the expiry date and hostname with the expected replacement. If the old certificate is still visible, check where TLS terminates and which configuration is active.",
+      "A short checklist": "Checks before closing the renewal",
+      "Every public address is on one list.": "The endpoint inventory includes the affected hostname.",
+      "Each certificate has a named owner.": "The service owner has confirmed the deployment.",
+      "Checks are made from outside, the way a visitor connects.": "The public endpoint presents the expected certificate.",
+      "Someone knows the steps to replace a certificate by hand if automation fails.": "The team has documented a recovery procedure if the next renewal fails."
+    }
+  },
+  {
+    "slug": "on-call-alerts-people-actually-answer",
+    "date": "2026-12-20",
+    "category": "Service reliability",
+    "title": "The alert fired. Why did nobody answer?",
+    "excerpt": "Teams rarely lack alerts. They lack alerts that someone trusts enough to get out of bed for.",
+    "paragraphs": [
+      [
+        "normal",
+        "After an incident the first question is often \"did we get an alert?\" The uncomfortable answer is frequently yes. It arrived, along with many others, in a channel people had learned to scroll past."
+      ],
+      [
+        "h2",
+        "Noise teaches people to ignore you"
+      ],
+      [
+        "normal",
+        "Every alert that needs no action is a small lesson that alerts can wait. A brief slow response that fixed itself, a warning about disk space on a test server, the same message repeated every minute. After a few weeks the important one looks exactly like the rest."
+      ],
+      [
+        "h2",
+        "Decide what deserves to wake someone"
+      ],
+      [
+        "normal",
+        "Ask one question of every alert: if this arrives at 3 AM, is there something a person must do before morning? If yes, it should ring a phone. If no, it can wait in a list that someone reviews during the day."
+      ],
+      [
+        "normal",
+        "Customers cannot pay, log in or reach you: wake someone."
+      ],
+      [
+        "normal",
+        "A certificate expires in three weeks: handle it tomorrow."
+      ],
+      [
+        "normal",
+        "One check failed once and recovered: record it, do not ring anyone."
+      ],
+      [
+        "h2",
+        "Confirm before you shout"
+      ],
+      [
+        "normal",
+        "A single failed request can be a passing network problem. Check again, and from another location where you can, before paging. A short delay costs little. Repeated false alarms cost the trust that makes people respond."
+      ],
+      [
+        "h2",
+        "One owner at a time"
+      ],
+      [
+        "normal",
+        "\"The team has been notified\" means nobody has been. Each alert should go to one named person first. If they do not acknowledge it within a set time, it should move to the next person automatically, and then to someone with authority to decide."
+      ],
+      [
+        "normal",
+        "This protects the person on call too. They know that if they are on a flight or their battery is flat, the problem will not stop with them."
+      ],
+      [
+        "h2",
+        "Write the first five minutes down"
+      ],
+      [
+        "normal",
+        "A woken engineer is not at their best. Give them a short note attached to the alert: what this service does, where to look first, what is safe to restart, and who to call if it is not that."
+      ],
+      [
+        "h2",
+        "Review the quiet weeks as well"
+      ],
+      [
+        "normal",
+        "Once a month, read through the alerts that fired. Remove the ones nobody acted on. Add the one that should have existed for the last problem a customer reported. A smaller set of alerts that people believe is worth more than a large set they tolerate."
+      ],
+      [
+        "normal",
+        "Bien Vitalis brings monitoring, on-call alerting and incidents into one place, so the alert reaches a person and does not end in a crowded channel."
+      ]
+    ],
+    "edits": {
+      "Teams rarely lack alerts. They lack alerts that someone trusts enough to get out of bed for.": "Review the path from a failed check to an acknowledgement to find gaps in alert routing, shift coverage and escalation.",
+      "Ask one question of every alert: if this arrives at 3 AM, is there something a person must do before morning? If yes, it should ring a phone. If no, it can wait in a list that someone reviews during the day.": "Use examples from the services your team supports. Decide which conditions require an immediate response and which can enter the next maintenance window.",
+      "One check failed once and recovered: record it, do not ring anyone.": "A brief failure that recovers may need a record and a follow-up. Check for customer impact first.",
+      "A single failed request can be a passing network problem. Check again, and from another location where you can, before paging. A short delay costs little. Repeated false alarms cost the trust that makes people respond.": "A single failed request can be a temporary network problem. Where the impact allows, check again or try another location. For a critical service, decide in advance when a delay would carry too much risk.",
+      "\"The team has been notified\" means nobody has been. Each alert should go to one named person first. If they do not acknowledge it within a set time, it should move to the next person automatically, and then to someone with authority to decide.": "Route the alert to a named responder. Agree on a time limit for acknowledgement and who takes over if there is no response.",
+      "Once a month, read through the alerts that fired. Remove the ones nobody acted on. Add the one that should have existed for the last problem a customer reported. A smaller set of alerts that people believe is worth more than a large set they tolerate.": "Review a recent sample of alerts. Before removing a rule, ask why nobody acted and whether the alert covered a rare but serious risk. Test changes with the on-call team.",
+      "Bien Vitalis brings monitoring, on-call alerting and incidents into one place, so the alert reaches a person and does not end in a crowded channel.": "In Bien Vitalis, an escalation attempt and an acknowledgement are separate records. Check both when reviewing a missed alert.",
+      "The alert fired. Why did nobody answer?": "Why on-call alerts go unacknowledged",
+      "After an incident the first question is often \"did we get an alert?\" The uncomfortable answer is frequently yes. It arrived, along with many others, in a channel people had learned to scroll past.": "An incident review may show that the monitoring system sent an alert several minutes before anyone responded. Check where the notification went, who was on call and when the first acknowledgement arrived.",
+      "Noise teaches people to ignore you": "Separate urgent incidents from routine warnings",
+      "Every alert that needs no action is a small lesson that alerts can wait. A brief slow response that fixed itself, a warning about disk space on a test server, the same message repeated every minute. After a few weeks the important one looks exactly like the rest.": "Repeated notifications about a test environment can obscure a production failure in the same channel. Group recent alerts by customer impact and record the action each one required.",
+      "Decide what deserves to wake someone": "Define when an alert warrants a page",
+      "Customers cannot pay, log in or reach you: wake someone.": "If customers cannot complete payments, the team may need to respond immediately.",
+      "A certificate expires in three weeks: handle it tomorrow.": "A certificate due to expire in three weeks may allow time for a scheduled renewal.",
+      "Confirm before you shout": "Set a confirmation policy",
+      "One owner at a time": "Assign a primary responder and a backup",
+      "This protects the person on call too. They know that if they are on a flight or their battery is flat, the problem will not stop with them.": "Test the escalation during a shift change. An outdated schedule can send a valid alert to someone who has already handed over responsibility.",
+      "Write the first five minutes down": "Include the first diagnostic step",
+      "A woken engineer is not at their best. Give them a short note attached to the alert: what this service does, where to look first, what is safe to restart, and who to call if it is not that.": "An actionable alert identifies the affected service, the failed check and the relevant operating procedure. Include a contact for the next escalation if the responder cannot restore service.",
+      "Review the quiet weeks as well": "Review missed and unnecessary alerts"
+    }
+  },
+  {
+    "slug": "status-page-customers-can-trust",
+    "date": "2026-12-20",
+    "category": "Service reliability",
+    "title": "During an outage, silence costs more than the bug",
+    "excerpt": "Customers can forgive a failure. They find it much harder to forgive being left to guess.",
+    "paragraphs": [
+      [
+        "normal",
+        "Something is broken. Your engineers are working on it, heads down. Meanwhile customers refresh the page, try again, contact support and ask each other whether it is just them. From where they stand, nobody at your company has noticed."
+      ],
+      [
+        "h2",
+        "A status page answers the first question"
+      ],
+      [
+        "normal",
+        "The first thing a customer wants to know is not the root cause. It is \"is this on your side, and do you know?\" A public page that says so takes that question off your support queue and lets people plan around the problem."
+      ],
+      [
+        "h2",
+        "Say what is true, when you know it"
+      ],
+      [
+        "normal",
+        "Early in an incident you may know very little. Say that."
+      ],
+      [
+        "normal",
+        "\"Some customers cannot complete payments since 3:10 AM. We are investigating. Next update by 3:45 AM.\""
+      ],
+      [
+        "normal",
+        "That message has no cause and no promise about a fix, and it is still useful. It says what is affected, since when, what you are doing and when you will speak again."
+      ],
+      [
+        "h2",
+        "Keep the next-update promise"
+      ],
+      [
+        "normal",
+        "The time you give for the next update matters more than the time you give for a fix. If nothing has changed by then, post that nothing has changed. A page that goes quiet after the first message is worse than no page."
+      ],
+      [
+        "h2",
+        "Write for the person affected"
+      ],
+      [
+        "normal",
+        "Name the thing they use, \"payments\" or \"login\", not the internal service name."
+      ],
+      [
+        "normal",
+        "Describe the effect, not the architecture."
+      ],
+      [
+        "normal",
+        "Avoid \"a small number of users\" unless you have checked."
+      ],
+      [
+        "normal",
+        "Do not mark it resolved until you have tested the customer's own path."
+      ],
+      [
+        "h2",
+        "Decide the roles before the incident"
+      ],
+      [
+        "normal",
+        "The person fixing the problem should not also be writing the updates. Agree in advance who posts, who approves and what the first message looks like. A prepared sentence with blanks to fill is much easier at 3 AM than an empty box."
+      ],
+      [
+        "h2",
+        "Close the loop"
+      ],
+      [
+        "normal",
+        "When it is over, say what happened in plain words and what you have changed. You do not need to publish every detail. You do need to show that someone looked."
+      ],
+      [
+        "normal",
+        "Bien Vitalis includes incidents and status pages alongside monitoring, so the people watching your systems and the people waiting on them are working from the same facts."
+      ]
+    ],
+    "edits": {
+      "During an outage, silence costs more than the bug": "What to tell customers during a service outage",
+      "The first thing a customer wants to know is not the root cause. It is \"is this on your side, and do you know?\" A public page that says so takes that question off your support queue and lets people plan around the problem.": "Use the name customers see in the product. If the team has only confirmed a problem with card payments, avoid extending the notice to all payment methods.",
+      "\"Some customers cannot complete payments since 3:10 AM. We are investigating. Next update by 3:45 AM.\"": "Example · “Some customers have been unable to complete payments since 3:10 am IST. We are investigating. Next update by 3:45 am IST.”",
+      "The time you give for the next update matters more than the time you give for a fix. If nothing has changed by then, post that nothing has changed. A page that goes quiet after the first message is worse than no page.": "If the cause is still unknown, say so. For example, “3:45 am IST. Payments are still affected. We are checking the payment service and will post again by 4:15 am IST.”",
+      "Bien Vitalis includes incidents and status pages alongside monitoring, so the people watching your systems and the people waiting on them are working from the same facts.": "Bien Vitalis supports incident records and status pages. Review the public wording separately so internal investigation details stay with the team.",
+      "Customers can forgive a failure. They find it much harder to forgive being left to guess.": "A status update should tell customers which service is affected, what they can still do and when they will hear more.",
+      "Something is broken. Your engineers are working on it, heads down. Meanwhile customers refresh the page, try again, contact support and ask each other whether it is just them. From where they stand, nobody at your company has noticed.": "A payment fails after a customer submits an order. Before trying again, the customer needs to know whether the order went through and where to check for an update.",
+      "A status page answers the first question": "Identify the affected service",
+      "Say what is true, when you know it": "Publish the first confirmed facts",
+      "Early in an incident you may know very little. Say that.": "An initial update can describe the impact before the investigation establishes a cause.",
+      "That message has no cause and no promise about a fix, and it is still useful. It says what is affected, since when, what you are doing and when you will speak again.": "This example distinguishes the start of the disruption from the deadline for the next update.",
+      "Keep the next-update promise": "Follow up at the stated time",
+      "Write for the person affected": "Review the wording before publication",
+      "Name the thing they use, \"payments\" or \"login\", not the internal service name.": "Use customer-facing terms such as “card payments” or “sign-in”.",
+      "Describe the effect, not the architecture.": "Explain which actions customers can complete and which may fail.",
+      "Avoid \"a small number of users\" unless you have checked.": "Only quantify the number of affected customers when you have verified the figure.",
+      "Do not mark it resolved until you have tested the customer's own path.": "Check the affected transaction before describing the service as restored.",
+      "Decide the roles before the incident": "Assign responsibility for updates",
+      "The person fixing the problem should not also be writing the updates. Agree in advance who posts, who approves and what the first message looks like. A prepared sentence with blanks to fill is much easier at 3 AM than an empty box.": "Agree who confirms the technical facts, who approves the wording and who publishes it. Document a backup for each role so the incident lead can continue the investigation.",
+      "Close the loop": "Confirm recovery",
+      "When it is over, say what happened in plain words and what you have changed. You do not need to publish every detail. You do need to show that someone looked.": "State when service resumed, how the team verified recovery and whether customers need to take any further action."
+    }
+  },
+  {
+    "slug": "new-hire-first-difficult-customer",
+    "date": "2026-12-20",
+    "category": "Workplace conversations",
+    "title": "Your new hire should not meet their first angry customer on a live call",
+    "excerpt": "Product training tells people what to say. It does not let them find out how it feels to be interrupted while saying it.",
+    "paragraphs": [
+      [
+        "normal",
+        "The first week is full of slides. Products, policies, systems, tone of voice. Then the headset goes on, and the third caller says, \"I have explained this three times already.\""
+      ],
+      [
+        "normal",
+        "Nothing in the slides covered the pause that follows."
+      ],
+      [
+        "h2",
+        "Knowing is not the same as saying"
+      ],
+      [
+        "normal",
+        "A new person can know the refund policy perfectly and still deliver it badly. Under pressure people speak faster, read from the screen, over-apologise or promise something to end the discomfort. These are habits of a stressed moment, and they only show up in one."
+      ],
+      [
+        "h2",
+        "Practise the few moments that matter most"
+      ],
+      [
+        "normal",
+        "Do not try to rehearse everything. Ask your experienced people which conversations they dread a new colleague getting. The list is usually short."
+      ],
+      [
+        "normal",
+        "A complaint that has already been repeated."
+      ],
+      [
+        "normal",
+        "A refusal the customer will not accept."
+      ],
+      [
+        "normal",
+        "A request for a manager."
+      ],
+      [
+        "normal",
+        "A customer who wants to leave."
+      ],
+      [
+        "h2",
+        "Let them fail where it is safe"
+      ],
+      [
+        "normal",
+        "Practising in front of a trainer and classmates feels like a test, so people protect themselves. Private practice with an AI counterpart that pushes back lets them try, stumble and try again without an audience."
+      ],
+      [
+        "h2",
+        "Give feedback that can be used on the next attempt"
+      ],
+      [
+        "normal",
+        "\"Be more empathetic\" is not usable. \"You explained the policy before acknowledging that they had already called twice\" is. Good feedback points at one moment and one change. Then the learner runs the same conversation again, while it is still fresh."
+      ],
+      [
+        "h2",
+        "A simple first-week plan"
+      ],
+      [
+        "normal",
+        "One difficult conversation a day, a short debrief, a second attempt. On the fifth day, a manager listens to one and talks it through. The manager's judgement still matters: practice tools can coach, but people decide who is ready."
+      ],
+      [
+        "normal",
+        "Bien Elevate lets your team rehearse these conversations in text, voice or video and get structured coaching after each try, so the first hard call is not the first time they have heard those words."
+      ]
+    ],
+    "edits": {
+      "Practising in front of a trainer and classmates feels like a test, so people protect themselves. Private practice with an AI counterpart that pushes back lets them try, stumble and try again without an audience.": "A first attempt can feel like a test. Give the learner time to try different openings and explain who will be able to see or hear their practice.",
+      "One difficult conversation a day, a short debrief, a second attempt. On the fifth day, a manager listens to one and talks it through. The manager's judgement still matters: practice tools can coach, but people decide who is ready.": "Try one difficult conversation a day, a short debrief and a second attempt. At the end of the week, let the learner choose an example to discuss with a manager.",
+      "Bien Elevate lets your team rehearse these conversations in text, voice or video and get structured coaching after each try, so the first hard call is not the first time they have heard those words.": "In Bien Elevate, teams can rehearse the same customer concern and use feedback to refine their response.",
+      "Your new hire should not meet their first angry customer on a live call": "Preparing new hires for a repeat customer complaint",
+      "Product training tells people what to say. It does not let them find out how it feels to be interrupted while saying it.": "A first-week practice plan for support teams handling a complaint that a customer has already raised several times.",
+      "The first week is full of slides. Products, policies, systems, tone of voice. Then the headset goes on, and the third caller says, \"I have explained this three times already.\"": "“I’ve explained this three times already.” A customer opens a call with a complaint about the process before the new support representative has even asked about the original issue.",
+      "Nothing in the slides covered the pause that follows.": "The representative needs to acknowledge the previous contacts, establish what remains unresolved and agree on the next step.",
+      "Knowing is not the same as saying": "Start with the opening response",
+      "A new person can know the refund policy perfectly and still deliver it badly. Under pressure people speak faster, read from the screen, over-apologise or promise something to end the discomfort. These are habits of a stressed moment, and they only show up in one.": "A new hire may know the refund policy but begin by reading it aloud. Ask the learner to acknowledge the delay and confirm what the customer still needs before explaining the policy.",
+      "Practise the few moments that matter most": "Vary the customer’s request",
+      "Do not try to rehearse everything. Ask your experienced people which conversations they dread a new colleague getting. The list is usually short.": "Keep the case details constant and change one part of the conversation. For example, the customer may ask for:",
+      "A complaint that has already been repeated.": "An explanation of why the issue remains open.",
+      "A refusal the customer will not accept.": "A review of a previous refusal.",
+      "A request for a manager.": "A conversation with a manager.",
+      "A customer who wants to leave.": "A cancellation and a final statement.",
+      "Let them fail where it is safe": "Explain who can review the session",
+      "Give feedback that can be used on the next attempt": "Give feedback on one observable behaviour",
+      "\"Be more empathetic\" is not usable. \"You explained the policy before acknowledging that they had already called twice\" is. Good feedback points at one moment and one change. Then the learner runs the same conversation again, while it is still fresh.": "Instead of asking for more empathy, identify the sequence. “You explained the policy before acknowledging the two earlier calls. How would you open the conversation if you started with those calls?”",
+      "A simple first-week plan": "A first-week practice schedule"
+    }
+  },
+  {
+    "slug": "collections-call-first-thirty-seconds",
+    "date": "2026-12-19",
+    "category": "Workplace conversations",
+    "title": "\"I am not paying that.\" What your agent says next decides the call",
+    "excerpt": "Collections training usually teaches the policy. The call is won or lost on how someone holds that policy while a customer pushes back.",
+    "paragraphs": [
+      [
+        "normal",
+        "A borrower picks up, hears the reason for the call and cuts in: \"I am not paying that. Nobody told me about this charge.\""
+      ],
+      [
+        "normal",
+        "Your agent knows the policy. They passed the quiz on it last week. And in the next few seconds many good agents still do one of three things: they read the script louder, they apologise for the charge as if it were a mistake, or they promise something they cannot deliver."
+      ],
+      [
+        "normal",
+        "None of these is a knowledge problem. It is a rehearsal problem."
+      ],
+      [
+        "h2",
+        "Why the policy deck does not help here"
+      ],
+      [
+        "normal",
+        "A slide can explain how a late fee is calculated. It cannot interrupt, sound tired, accuse you of hiding terms or ask the same question a third time. A customer does all of that, and an agent meets it for the first time on a live, recorded call."
+      ],
+      [
+        "h2",
+        "What a calm answer sounds like"
+      ],
+      [
+        "normal",
+        "Here is an illustrative example. Weak: \"Sir, as per the agreement you signed, the charge is applicable.\""
+      ],
+      [
+        "normal",
+        "Stronger: \"I can hear this was not what you expected. Let me show you where the charge comes from, and then we will look at what you can manage this month.\""
+      ],
+      [
+        "normal",
+        "The second answer does not give the policy away. It acknowledges the person, explains before insisting and moves to a next step."
+      ],
+      [
+        "h2",
+        "Four moments worth practising"
+      ],
+      [
+        "normal",
+        "The flat refusal: \"I am not paying.\""
+      ],
+      [
+        "normal",
+        "The blame: \"Your branch never told me.\""
+      ],
+      [
+        "normal",
+        "The hardship: \"I lost my job last month.\""
+      ],
+      [
+        "normal",
+        "The escalation: \"Get me your manager, now.\""
+      ],
+      [
+        "h2",
+        "Rehearse it before it is real"
+      ],
+      [
+        "normal",
+        "Bien Elevate lets your team practise these conversations with an AI counterpart in text, voice or video. The pattern is simple: choose a scenario, practise it, then debrief. After each session the learner gets structured feedback on clarity, tone and what to say next."
+      ],
+      [
+        "normal",
+        "People stay in charge. The agent decides which phrasing fits, and your leaders shape the scenarios around the situations your teams really face."
+      ],
+      [
+        "normal",
+        "A good first test: ask two experienced agents for the hardest call they took this month. Turn those two calls into practice scenarios before you write another slide."
+      ],
+      [
+        "normal",
+        "Try a practice conversation on Bien Elevate"
+      ]
+    ],
+    "edits": {
+      "\"I am not paying that.\" What your agent says next decides the call": "How to practise a conversation about a disputed fee",
+      "Collections training usually teaches the policy. The call is won or lost on how someone holds that policy while a customer pushes back.": "A training example for teams learning to acknowledge a disputed charge and check the facts before responding.",
+      "Your agent knows the policy. They passed the quiz on it last week. And in the next few seconds many good agents still do one of three things: they read the script louder, they apologise for the charge as if it were a mistake, or they promise something they cannot deliver.": "A colleague may know the policy and still struggle when someone challenges a charge. An immediate promise or a rigid reply can both get in the way.",
+      "None of these is a knowledge problem. It is a rehearsal problem.": "Use a fictional example for training. Check your organisation’s approved procedures with a qualified reviewer before using any wording in a customer call.",
+      "A slide can explain how a late fee is calculated. It cannot interrupt, sound tired, accuse you of hiding terms or ask the same question a third time. A customer does all of that, and an agent meets it for the first time on a live, recorded call.": "Ask the learner to distinguish a request for an explanation from a dispute about the original disclosure. The distinction determines which facts the representative needs to verify.",
+      "Here is an illustrative example. Weak: \"Sir, as per the agreement you signed, the charge is applicable.\"": "Compare two fictional openings. The first assumes the charge is valid. “The fee is in your agreement.”",
+      "Stronger: \"I can hear this was not what you expected. Let me show you where the charge comes from, and then we will look at what you can manage this month.\"": "The second leaves room to check. “I hear that this charge was unexpected. Can we look at what you were told and what appears on the statement?”",
+      "The second answer does not give the policy away. It acknowledges the person, explains before insisting and moves to a next step.": "Ask the learner when to pause and involve the person responsible for disputes. Avoid implying that payment terms have been agreed.",
+      "Bien Elevate lets your team practise these conversations with an AI counterpart in text, voice or video. The pattern is simple: choose a scenario, practise it, then debrief. After each session the learner gets structured feedback on clarity, tone and what to say next.": "In a Bien Elevate practice session, focus on how the representative identifies the concern and explains what they can verify.",
+      "People stay in charge. The agent decides which phrasing fits, and your leaders shape the scenarios around the situations your teams really face.": "Ask the trainer to flag any unsupported promise and check whether the representative identified the appropriate referral procedure.",
+      "A good first test: ask two experienced agents for the hardest call they took this month. Turn those two calls into practice scenarios before you write another slide.": "Keep real borrower information out of the exercise.",
+      "Try a practice conversation on Bien Elevate": "",
+      "A borrower picks up, hears the reason for the call and cuts in: \"I am not paying that. Nobody told me about this charge.\"": "A borrower challenges a fee on a statement. “I’m not paying that. Nobody told me about this charge.” The representative must establish what the borrower disputes before discussing the account.",
+      "Why the policy deck does not help here": "Separate policy knowledge from the response",
+      "What a calm answer sounds like": "Compare two opening responses",
+      "Four moments worth practising": "Four variations for the exercise",
+      "The flat refusal: \"I am not paying.\"": "Refusal · “I’m not paying that.”",
+      "The blame: \"Your branch never told me.\"": "Disclosure dispute · “The branch never mentioned that charge.”",
+      "The hardship: \"I lost my job last month.\"": "Financial hardship · “I lost my job last month.”",
+      "The escalation: \"Get me your manager, now.\"": "Escalation request · “I want to speak to your manager.”",
+      "Rehearse it before it is real": "Review the response with a trainer"
+    }
+  },
+  {
+    "slug": "feedback-conversation-managers-postpone",
+    "date": "2026-12-19",
+    "category": "Workplace conversations",
+    "title": "The feedback conversation your managers keep moving to next week",
+    "excerpt": "Most managers know what needs to be said. What they lack is a safe place to say it badly the first time.",
+    "paragraphs": [
+      [
+        "normal",
+        "The one-on-one is in the calendar. The problem is clear: deadlines have slipped three times and the rest of the team has noticed. Then the meeting starts, the manager asks how the weekend was, mentions \"small delays\" near the end and both people leave relieved."
+      ],
+      [
+        "normal",
+        "Nothing has changed. Next month the conversation is harder."
+      ],
+      [
+        "h2",
+        "The avoidance is rarely about courage"
+      ],
+      [
+        "normal",
+        "A manager can usually write the message perfectly. Saying it is different, because the other person replies. \"That was not my fault.\" \"You never said it was urgent.\" Or silence, which is often the hardest reply of all."
+      ],
+      [
+        "normal",
+        "Without practice, people soften the message until it disappears or harden it until the other person stops listening."
+      ],
+      [
+        "h2",
+        "A shape that holds up under pushback"
+      ],
+      [
+        "normal",
+        "Start with what you saw, not what you concluded: \"The last three reports arrived after the agreed date.\""
+      ],
+      [
+        "normal",
+        "Say why it matters: \"Finance could not close on time.\""
+      ],
+      [
+        "normal",
+        "Ask, then actually wait: \"What is getting in the way?\""
+      ],
+      [
+        "normal",
+        "Agree on one checkable next step with a date."
+      ],
+      [
+        "normal",
+        "Reading this takes a minute. Doing it while someone is upset takes repetition."
+      ],
+      [
+        "h2",
+        "Practise where a mistake costs nothing"
+      ],
+      [
+        "normal",
+        "With Bien Elevate a manager can run the conversation before the real one. The AI plays the other person, and the debrief points at where the message got vague, where the tone turned and what could be said instead. It is private practice, so a clumsy first attempt stays a first attempt."
+      ],
+      [
+        "normal",
+        "The suggestions are only suggestions. The manager chooses what sounds like them, and the real conversation remains entirely theirs."
+      ],
+      [
+        "normal",
+        "If one of your managers has a talk they have postponed twice, that is the scenario to start with."
+      ],
+      [
+        "normal",
+        "Rehearse it on Bien Elevate"
+      ]
+    ],
+    "edits": {
+      "Practise where a mistake costs nothing": "Rehearse the follow-up",
+      "With Bien Elevate a manager can run the conversation before the real one. The AI plays the other person, and the debrief points at where the message got vague, where the tone turned and what could be said instead. It is private practice, so a clumsy first attempt stays a first attempt.": "With Bien Elevate, a manager can rehearse a difficult conversation and review the feedback. Leave out real names and sensitive details. Check who can access the practice record before starting.",
+      "Rehearse it on Bien Elevate": "",
+      "The feedback conversation your managers keep moving to next week": "How managers can address repeated missed deadlines",
+      "Most managers know what needs to be said. What they lack is a safe place to say it badly the first time.": "A practical example of how to describe a performance issue, understand what caused it and agree on a follow-up date.",
+      "The one-on-one is in the calendar. The problem is clear: deadlines have slipped three times and the rest of the team has noticed. Then the meeting starts, the manager asks how the weekend was, mentions \"small delays\" near the end and both people leave relieved.": "Three reports have arrived after the agreed deadline. In a one-to-one meeting, the manager mentions “a few small delays” without describing the consequences for the finance team.",
+      "Nothing has changed. Next month the conversation is harder.": "The employee leaves the meeting without knowing which deadline matters or what needs to change.",
+      "The avoidance is rarely about courage": "Prepare for a different account of events",
+      "A manager can usually write the message perfectly. Saying it is different, because the other person replies. \"That was not my fault.\" \"You never said it was urgent.\" Or silence, which is often the hardest reply of all.": "The employee may have been waiting for figures from a colleague or working to a different deadline. Ask the manager to prepare for both explanations before the discussion.",
+      "Without practice, people soften the message until it disappears or harden it until the other person stops listening.": "Practise how to acknowledge a dependency while keeping the original commitment clear.",
+      "A shape that holds up under pushback": "Structure the discussion around the work",
+      "Start with what you saw, not what you concluded: \"The last three reports arrived after the agreed date.\"": "Describe the pattern. “The last three reports arrived after the agreed date.”",
+      "Say why it matters: \"Finance could not close on time.\"": "Explain the impact. “Finance could not close the accounts on time.”",
+      "Ask, then actually wait: \"What is getting in the way?\"": "Ask about the cause. “Which part of the reporting process held up delivery?”",
+      "Agree on one checkable next step with a date.": "Agree on an owner and a date. “Can we review the figures together on Thursday before the Friday deadline?”",
+      "Reading this takes a minute. Doing it while someone is upset takes repetition.": "If the delay depends on another team, agree who will contact that team and when to escalate.",
+      "The suggestions are only suggestions. The manager chooses what sounds like them, and the real conversation remains entirely theirs.": "For a second attempt, change one detail. The employee now says the deadline was never confirmed. Ask the manager to establish what was agreed before proposing a new date.",
+      "If one of your managers has a talk they have postponed twice, that is the scenario to start with.": "The manager remains responsible for assessing the circumstances and deciding how to proceed."
+    }
+  },
+  {
+    "slug": "roleplay-practice-that-feels-real",
+    "date": "2026-12-19",
+    "category": "Workplace conversations",
+    "title": "Why classroom roleplay feels fake, and how to make practice count",
+    "excerpt": "When a colleague plays the angry customer, everyone knows how it ends. Useful practice needs pressure, privacy and a clear debrief.",
+    "paragraphs": [
+      [
+        "normal",
+        "You have seen it. Two colleagues sit facing each other, the rest of the room watches and one of them says, \"I am very unhappy with your service,\" while trying not to laugh."
+      ],
+      [
+        "normal",
+        "It is not their fault. The format works against them."
+      ],
+      [
+        "h2",
+        "Three reasons it falls flat"
+      ],
+      [
+        "normal",
+        "The partner is too kind. A colleague lets you finish your sentence and gives in when you struggle."
+      ],
+      [
+        "normal",
+        "The room is watching. People protect their image instead of trying something new."
+      ],
+      [
+        "normal",
+        "The feedback is vague. \"Good, but be more confident\" is not something anyone can act on tomorrow morning."
+      ],
+      [
+        "h2",
+        "What useful practice needs"
+      ],
+      [
+        "normal",
+        "A specific situation: who the person is, what they want and what they are worried about."
+      ],
+      [
+        "normal",
+        "Real resistance: at least one objection the learner did not prepare for."
+      ],
+      [
+        "normal",
+        "Privacy: room to fail and try again."
+      ],
+      [
+        "normal",
+        "A debrief that names a phrase, not a personality trait."
+      ],
+      [
+        "h2",
+        "Writing a scenario worth practising"
+      ],
+      [
+        "normal",
+        "Weak brief: \"Handle an unhappy customer.\""
+      ],
+      [
+        "normal",
+        "Better brief: \"A policyholder's claim was partly rejected. They have called twice, they believe they were misled when they bought the policy and they want a yes or no today.\""
+      ],
+      [
+        "normal",
+        "The second one forces a choice. You cannot satisfy it with a polite greeting."
+      ],
+      [
+        "h2",
+        "Where Bien Elevate fits"
+      ],
+      [
+        "normal",
+        "Bien Elevate is built around this loop: choose, practise, debrief. Learners rehearse workplace conversations in text, voice or video and receive structured coaching after each session. Teams can run the same hard situation several times and hear how a different opening changes what follows."
+      ],
+      [
+        "normal",
+        "AI practice does not replace a good coach. It gives people many more attempts before the coach ever sits down with them."
+      ],
+      [
+        "normal",
+        "Start practising on Bien Elevate"
+      ]
+    ],
+    "edits": {
+      "Why classroom roleplay feels fake, and how to make practice count": "Designing AI roleplay scenarios around a decision",
+      "When a colleague plays the angry customer, everyone knows how it ends. Useful practice needs pressure, privacy and a clear debrief.": "Use a disputed insurance claim to compare a general training brief with one that tests a specific response.",
+      "You have seen it. Two colleagues sit facing each other, the rest of the room watches and one of them says, \"I am very unhappy with your service,\" while trying not to laugh.": "A useful roleplay brief defines the decision the learner needs to make. In a claims conversation, that might be whether to explain a decision, verify a missing document or refer the case for review.",
+      "It is not their fault. The format works against them.": "Keep the situation constant across attempts so a coach can compare how different responses affect the conversation.",
+      "Three reasons it falls flat": "Why a practice exercise can feel predictable",
+      "Privacy: room to fail and try again.": "Clear expectations about who can observe an attempt and how it will be reviewed.",
+      "Bien Elevate is built around this loop: choose, practise, debrief. Learners rehearse workplace conversations in text, voice or video and receive structured coaching after each session. Teams can run the same hard situation several times and hear how a different opening changes what follows.": "Use Bien Elevate to practise the exchange with AI. After reviewing the feedback, try a different opening while keeping the claim details unchanged.",
+      "AI practice does not replace a good coach. It gives people many more attempts before the coach ever sits down with them.": "Compare the two attempts. Which response made it clear what the policyholder could expect from the review?",
+      "Start practising on Bien Elevate": "",
+      "The partner is too kind. A colleague lets you finish your sentence and gives in when you struggle.": "The customer accepts the first explanation, so the learner never has to handle a follow-up question.",
+      "The room is watching. People protect their image instead of trying something new.": "The learner knows the expected answer in advance and can repeat it without checking the facts.",
+      "The feedback is vague. \"Good, but be more confident\" is not something anyone can act on tomorrow morning.": "The feedback describes the learner as “confident” but omits the response that helped resolve the concern.",
+      "What useful practice needs": "What to include in a training brief",
+      "A specific situation: who the person is, what they want and what they are worried about.": "The customer’s objective and the facts available to each participant.",
+      "Real resistance: at least one objection the learner did not prepare for.": "An objection that requires the learner to clarify a detail.",
+      "A debrief that names a phrase, not a personality trait.": "A review question linked to a specific phrase or decision.",
+      "Writing a scenario worth practising": "Two versions of a claims scenario",
+      "Weak brief: \"Handle an unhappy customer.\"": "General brief · “Handle an unhappy customer.”",
+      "Better brief: \"A policyholder's claim was partly rejected. They have called twice, they believe they were misled when they bought the policy and they want a yes or no today.\"": "Decision-based brief · “A policyholder has called twice about a partial settlement. They want to know today whether the insurer will cover the remaining amount. The review is still open.”",
+      "The second one forces a choice. You cannot satisfy it with a polite greeting.": "The second brief asks the learner to explain what is known without promising a settlement. A coach can check whether the learner also gave the policyholder a clear next step.",
+      "Where Bien Elevate fits": "Review the next attempt"
+    }
+  },
+  {
+    "slug": "customers-found-the-outage-first",
+    "date": "2026-12-19",
+    "category": "Service reliability",
+    "title": "When your customer reports the outage before your team does",
+    "excerpt": "Expired certificates and quiet failures rarely announce themselves. The goal is to know first, wake the right person and tell customers the truth.",
+    "paragraphs": [
+      [
+        "normal",
+        "The first signal is a message from a customer: \"Is your portal down?\" Someone on your side opens it, sees a browser security warning and realises a certificate expired overnight."
+      ],
+      [
+        "normal",
+        "The fix may take minutes. Explaining why a customer told you takes much longer."
+      ],
+      [
+        "h2",
+        "Failures that stay quiet"
+      ],
+      [
+        "normal",
+        "A TLS certificate or a domain reaches its expiry date."
+      ],
+      [
+        "normal",
+        "A DNS record changes and nobody notices."
+      ],
+      [
+        "normal",
+        "The home page loads, but a step in the login or payment API fails."
+      ],
+      [
+        "normal",
+        "A scheduled job stops running."
+      ],
+      [
+        "normal",
+        "A single check that only asks \"does the page open?\" can miss most of these."
+      ],
+      [
+        "h2",
+        "Noise is the other problem"
+      ],
+      [
+        "normal",
+        "If every network hiccup pages someone at 2 a.m., people start ignoring alerts. Good monitoring confirms a failure from more than one location before it wakes anyone, then sends it to the person who is on call, with an escalation if they do not answer."
+      ],
+      [
+        "h2",
+        "Three jobs: watch, alert, communicate"
+      ],
+      [
+        "normal",
+        "Bien Vitalis covers HTTP, API, TCP, DNS, ICMP, SSL/TLS and domain checks, with multi-region probes and private probes inside your network. Multi-location confirmation reduces false alarms. On-call schedules and escalations route the alert. Incidents, postmortems, status pages and SLO reports sit in the same workspace."
+      ],
+      [
+        "normal",
+        "Your engineers stay in control: they acknowledge, run the timeline and decide what customers are told."
+      ],
+      [
+        "h2",
+        "What it is not"
+      ],
+      [
+        "normal",
+        "Vitalis is not an application performance monitoring tool, a log platform or real-user monitoring. It watches whether your services are reachable and healthy from outside, and helps your team respond."
+      ],
+      [
+        "normal",
+        "Today, check one thing: when does your most important certificate expire, and who would be told?"
+      ],
+      [
+        "normal",
+        "Explore Bien Vitalis"
+      ]
+    ],
+    "edits": {
+      "The first signal is a message from a customer: \"Is your portal down?\" Someone on your side opens it, sees a browser security warning and realises a certificate expired overnight.": "A customer reports that the portal is unavailable. The home page still responds, but the sign-in service presents an expired certificate. The home page check never tested the failing endpoint.",
+      "If every network hiccup pages someone at 2 a.m., people start ignoring alerts. Good monitoring confirms a failure from more than one location before it wakes anyone, then sends it to the person who is on call, with an escalation if they do not answer.": "Choose confirmation rules that fit the risk. Another location may help distinguish a local network issue from an outage. Agree on conditions that need immediate escalation.",
+      "Bien Vitalis covers HTTP, API, TCP, DNS, ICMP, SSL/TLS and domain checks, with multi-region probes and private probes inside your network. Multi-location confirmation reduces false alarms. On-call schedules and escalations route the alert. Incidents, postmortems, status pages and SLO reports sit in the same workspace.": "For the portal example, check the public home page and the sign-in endpoint separately. Bien Vitalis supports HTTP response and TLS certificate checks.",
+      "Your engineers stay in control: they acknowledge, run the timeline and decide what customers are told.": "Compare the first failure, the first notification and the acknowledgement. If an alert reached the wrong person, review the on-call assignment before changing the check.",
+      "Vitalis is not an application performance monitoring tool, a log platform or real-user monitoring. It watches whether your services are reachable and healthy from outside, and helps your team respond.": "Vitalis focuses on uptime monitoring and incident response. Application tracing, log analysis and real-user monitoring fall outside this scope.",
+      "Explore Bien Vitalis": "",
+      "When your customer reports the outage before your team does": "When customers report an outage before the monitoring team",
+      "Expired certificates and quiet failures rarely announce themselves. The goal is to know first, wake the right person and tell customers the truth.": "Trace a missed failure from the customer’s first report to the endpoint, alert rule or handover that needs attention.",
+      "The fix may take minutes. Explaining why a customer told you takes much longer.": "In this example, the team needs to review which parts of the sign-in process its checks cover.",
+      "Failures that stay quiet": "Identify gaps in coverage",
+      "A TLS certificate or a domain reaches its expiry date.": "A certificate expires on a subdomain used by the portal.",
+      "A DNS record changes and nobody notices.": "A DNS change directs some customers to the wrong endpoint.",
+      "The home page loads, but a step in the login or payment API fails.": "The home page loads, but a request to the payment API fails.",
+      "A scheduled job stops running.": "A scheduled job stops updating the information customers see.",
+      "A single check that only asks \"does the page open?\" can miss most of these.": "For each failure, identify the evidence that would reveal it. An endpoint response can establish reachability while leaving the freshness of the underlying data unverified.",
+      "Noise is the other problem": "Review the time between failure and notification",
+      "Three jobs: watch, alert, communicate": "Trace a single failure through the response process",
+      "What it is not": "Define what the investigation still requires",
+      "Today, check one thing: when does your most important certificate expire, and who would be told?": "Before closing the review, assign an owner to test the missed failure and document the expected alert."
+    }
+  },
+  {
+    "slug": "questions-before-buying-workplace-ai",
+    "date": "2026-12-19",
+    "category": "Choosing enterprise AI",
+    "title": "Five questions to ask before AI touches your people decisions",
+    "excerpt": "A confident demo is easy. Before AI coaches or assesses your team, ask where the data goes, what the feedback means and who makes the call.",
+    "paragraphs": [
+      [
+        "normal",
+        "The demo goes well. A score appears, a chart moves and someone in the room asks, \"What does 72 mean?\" If the answer is unclear, your employees will ask the same thing, with more at stake."
+      ],
+      [
+        "normal",
+        "Here are five questions to ask any vendor, including us."
+      ],
+      [
+        "h2",
+        "1. Who makes the final decision?"
+      ],
+      [
+        "normal",
+        "AI can prepare, coach and highlight gaps. Hiring, evaluation and customer actions should be signed off by a person. Ask where that sign-off happens in the product."
+      ],
+      [
+        "h2",
+        "2. Is our data kept separate?"
+      ],
+      [
+        "normal",
+        "Your courses, practice sessions, playbooks and progress should stay in your own workspace and never be pooled across customers."
+      ],
+      [
+        "h2",
+        "3. Can someone understand the feedback?"
+      ],
+      [
+        "normal",
+        "A score without context invites distrust. Look for feedback that says which phrase or behaviour it refers to and what could be done differently."
+      ],
+      [
+        "h2",
+        "4. Who can see what?"
+      ],
+      [
+        "normal",
+        "Ask about single sign-on and explicit roles. A learner, a manager and an administrator should not have the same view."
+      ],
+      [
+        "h2",
+        "5. What does the product not do?"
+      ],
+      [
+        "normal",
+        "A vendor that can state its limits clearly is easier to evaluate than one that says yes to everything."
+      ],
+      [
+        "h2",
+        "Our own answer"
+      ],
+      [
+        "normal",
+        "At Bien Technologies the standard is practical AI with people in control: private customer workspaces, explainable feedback, OIDC and SAML sign-in with explicit roles, and plainly stated product boundaries. Our interfaces target WCAG 2.1 AA."
+      ],
+      [
+        "normal",
+        "Do not take a paragraph as proof. Security and legal teams can ask us for a walkthrough of tenancy, identity and data boundaries."
+      ],
+      [
+        "normal",
+        "Read our responsible AI commitments"
+      ]
+    ],
+    "edits": {
+      "The demo goes well. A score appears, a chart moves and someone in the room asks, \"What does 72 mean?\" If the answer is unclear, your employees will ask the same thing, with more at stake.": "A vendor demonstrates an assessment with a score of 72. Before using that score in a review, the buyer needs to understand the criteria, the available evidence and who can challenge the result.",
+      "Your courses, practice sessions, playbooks and progress should stay in your own workspace and never be pooled across customers.": "Ask how the vendor restricts access to your workspace and how those restrictions extend to exports, backups and support staff.",
+      "At Bien Technologies the standard is practical AI with people in control: private customer workspaces, explainable feedback, OIDC and SAML sign-in with explicit roles, and plainly stated product boundaries. Our interfaces target WCAG 2.1 AA.": "Bien Elevate and Bien Vitalis apply workspace controls to different records. In Elevate, examine access to an evaluation. In Vitalis, review who can approve a post-incident report.",
+      "Do not take a paragraph as proof. Security and legal teams can ask us for a walkthrough of tenancy, identity and data boundaries.": "For a technical review, bring a sample role matrix and your requirements for data retention and provider access.",
+      "Read our responsible AI commitments": "",
+      "Five questions to ask before AI touches your people decisions": "Five questions for evaluating workplace AI software",
+      "A confident demo is easy. Before AI coaches or assesses your team, ask where the data goes, what the feedback means and who makes the call.": "A procurement checklist for reviewing decision authority, workspace access, feedback and product limitations before a pilot.",
+      "Here are five questions to ask any vendor, including us.": "Use one representative workflow throughout the evaluation. Ask the vendor to show how each control applies to that example.",
+      "AI can prepare, coach and highlight gaps. Hiring, evaluation and customer actions should be signed off by a person. Ask where that sign-off happens in the product.": "Identify the person accountable for the decision. Ask which steps require approval, whether a reviewer can request changes and what happens if the reviewer disagrees.",
+      "2. Is our data kept separate?": "2. How are customer records separated?",
+      "3. Can someone understand the feedback?": "3. What evidence supports the feedback?",
+      "A score without context invites distrust. Look for feedback that says which phrase or behaviour it refers to and what could be done differently.": "Select one assessment criterion and ask the vendor to trace the feedback to a specific response. Check whether a reviewer can distinguish an observation from an interpretation.",
+      "4. Who can see what?": "4. Which roles can view or change a record?",
+      "Ask about single sign-on and explicit roles. A learner, a manager and an administrator should not have the same view.": "Compare the same record from the perspective of a learner, a manager and an administrator. Ask how role changes affect access and which actions appear in the review history.",
+      "5. What does the product not do?": "5. What is included in the proposed deployment?",
+      "A vendor that can state its limits clearly is easier to evaluate than one that says yes to everything.": "Separate features available during the pilot from optional integrations and planned capabilities. Confirm any dependencies on external providers before committing to a rollout.",
+      "Our own answer": "Applying the checklist to BIEN products"
+    }
+  }
+]
