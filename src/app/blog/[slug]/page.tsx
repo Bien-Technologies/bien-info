@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import React from 'react';
+import { articleCover } from '@/data/articleCover';
 import Link from 'next/link';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -49,6 +50,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = post.seoTitle || post.title;
   const description = post.seoDescription || post.excerpt;
   const cover = urlForImage(post.cover) ?? post.cover?.asset?.url;
+  const shareImage = cover || new URL(articleCover(post.slug).replace(/\.svg$/, '.png'), SITE.domain).href;
   const canonical = `${SITE.domain}/blog/${post.slug}/`;
 
   return {
@@ -62,7 +64,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url: canonical,
       type: 'article',
       publishedTime: post.publishedAt,
-      images: cover ? [{ url: cover, alt: post.cover?.alt || post.title }] : undefined,
+      images: [{ url: shareImage, alt: post.cover?.alt || post.title }],
+      siteName: SITE.name,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [shareImage],
     },
   };
 }
@@ -76,6 +85,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
   const plain = portableTextToPlainText(post.body);
   const readingMinutes = estimateReadingMinutes(plain);
   const cover = urlForImage(post.cover) ?? post.cover?.asset?.url;
+  const shareImage = cover || new URL(articleCover(post.slug).replace(/\.svg$/, '.png'), SITE.domain).href;
   const allPosts = await getPublishedPosts();
   const related = relatedPosts(allPosts, post);
   const indexRelated = buildSearchIndex(related, false).posts;
@@ -88,11 +98,10 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     headline: post.title,
     description: post.excerpt,
     datePublished: post.publishedAt,
-    image: cover,
-    author: {
-      '@type': 'Person',
-      name: post.author?.name,
-    },
+    image: shareImage,
+    author: post.author?.name && post.author.name !== 'Bien Technologies Team'
+      ? { '@type': 'Person', name: post.author.name }
+      : { '@type': 'Organization', name: SITE.name, url: SITE.domain },
     publisher: {
       '@type': 'Organization',
       name: SITE.name,
@@ -126,17 +135,15 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         </header>
 
         <div className="wrap wrap-narrow">
-          {cover ? (
-            <img
-              className="blog-cover"
-              src={cover}
-              alt={post.cover?.alt || post.title}
-              width={1200}
-              height={675}
-              loading="eager"
-              decoding="async"
-            />
-          ) : null}
+          <img
+            className="blog-cover"
+            src={cover || articleCover(post.slug)}
+            alt={post.cover?.alt || ''}
+            width={1200}
+            height={675}
+            loading="eager"
+            decoding="async"
+          />
           <BlogPostProse value={post.body} />
           <BlogShareLinks title={post.title} url={canonical} />
           <div className="link-row" style={{ marginBottom: 56 }}>

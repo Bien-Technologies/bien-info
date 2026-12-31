@@ -10,10 +10,14 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
   const s = getSolution((await params).slug);
   if (!s) notFound();
+  const url = '/solutions/' + s.slug + '/';
+  const images = ['/editorial/' + s.slug + '.png'];
   return {
     title: s.metaTitle,
+    openGraph: { type: 'website', title: s.metaTitle, description: s.summary, url, images },
+    twitter: { card: 'summary_large_image', title: s.metaTitle, description: s.summary, images },
     description: s.summary,
-    alternates: { canonical: '/solutions/' + s.slug + '/' },
+    alternates: { canonical: url },
   };
 }
 export default async function Solution({ params }: Props) {
@@ -37,9 +41,12 @@ export default async function Solution({ params }: Props) {
           </>
         }
         visual={
-          <blockquote className="quote">
-            <span className="kicker">Example · {s.demo.counterpart}</span>“{s.demo.line}”
-          </blockquote>
+          <div className="industry-banner">
+            <img src={`/editorial/${s.slug}.svg`} width={640} height={360} alt="" />
+            <blockquote className="quote">
+              <span className="kicker">Example · {s.demo.counterpart}</span>“{s.demo.line}”
+            </blockquote>
+          </div>
         }
       >
         {s.summary}

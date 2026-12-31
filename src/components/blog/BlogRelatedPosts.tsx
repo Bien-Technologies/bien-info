@@ -1,5 +1,5 @@
 import React from 'react';
-import { BlogPostCard } from './BlogPostCard';
+import Link from 'next/link';
 import type { BlogSearchIndexPost } from '@/lib/sanity/types';
 
 export function BlogRelatedPosts({ posts }: { posts: BlogSearchIndexPost[] }) {
@@ -9,11 +9,16 @@ export function BlogRelatedPosts({ posts }: { posts: BlogSearchIndexPost[] }) {
       <h2 id="blog-related-heading" className="h-section" style={{ marginBottom: 28 }}>
         Related articles
       </h2>
-      <div className="blog-grid">
-        {posts.map((p) => (
-          <BlogPostCard key={p.slug} post={p} />
+      <ul className="related-reading">
+        {posts.map((post) => (
+          <li key={post.slug}>
+            <Link href={`/blog/${post.slug}/`}>
+              <span>{post.t}</span>
+              <span className="blog-meta">{post.readingMinutes} min read <span aria-hidden="true">→</span></span>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

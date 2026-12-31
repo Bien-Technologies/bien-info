@@ -39,17 +39,27 @@ export default function Solutions() {
             </p>
             <a href={'/solutions/' + team.slug + '/'}>View the sales example →</a>
           </div>
-          <blockquote>
-            “{team.demo.line}”<cite>Example · {team.demo.counterpart}</cite>
-          </blockquote>
+          <a
+            className="team-banner"
+            href={'/solutions/' + team.slug + '/'}
+            aria-label="Explore the enterprise sales scenario"
+          >
+            <img src="/editorial/enterprise-teams.svg" alt="" width={640} height={360} />
+            <blockquote>
+              “{team.demo.line}”<cite>Example · {team.demo.counterpart}</cite>
+            </blockquote>
+          </a>
         </section>
       </div>
-      <section className="editorial">
+      <section className="industry-library">
         <h2>Choose an industry</h2>
-        <div>
+        <div className="industry-grid">
           {INDUSTRIES.map((s) => (
-            <a className="entry" href={'/solutions/' + s.slug + '/'} key={s.slug}>
-              <h3>{s.name} →</h3>
+            <a className="industry-story" href={'/solutions/' + s.slug + '/'} key={s.slug}>
+              <img src={`/editorial/${s.slug}.svg`} width={640} height={360} alt="" loading="lazy" />
+              <h3>
+                {s.name} <span aria-hidden="true">→</span>
+              </h3>
               <p>{s.summary}</p>
             </a>
           ))}
