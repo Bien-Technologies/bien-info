@@ -158,3 +158,25 @@ input::placeholder, textarea::placeholder {color:var(--ink-3);opacity:1}
 @media(forced-colors:active){
   .zoom-image,.second {border:2px solid ButtonText}
 }
+
+.negotiation-art {
+  position:relative; isolation:isolate; display:block; overflow:hidden;
+  background:radial-gradient(circle at 72% 45%, #ffc257 0 25%, transparent 25.2%),
+    radial-gradient(ellipse at 20% 70%, #7372e7 0 44%, transparent 44.2%),light-dark(#ffddd1,#33204b);
+}
+.negotiation-art::before {
+  content:"";position:absolute;inset:0 0 0 58%;
+  background:radial-gradient(#51234455 1px,transparent 1.4px) 0 0/7px 7px;
+  mask-image:linear-gradient(130deg, transparent,black);
+}
+.team-banner .negotiation-art img {position:relative;aspect-ratio:1120/747;transition:none;transform:none}
+.on-call-art {position:relative;isolation:isolate;margin:0;overflow:hidden;border-radius:14px 14px 60px 14px;background:#072842}
+.on-call-art .rotation-art {display:block;width:100%;height:auto}
+.on-call-art .rotation-brand {position:absolute;width:35%;height:auto;left:7%;top:50%;transform:translateY(-50%)}
+@media(min-width:881px){
+  .intro section:has(.on-call-art) {grid-template-columns:43% 52%;gap:5%}
+  .intro section:has(.on-call-art) h1 {font-size:clamp(46px,4.6vw,76px)}
+}
+@media(max-width:880px){
+  .intro section:has(.on-call-art) {grid-template-columns:minmax(0,1fr);gap:32px}
+}

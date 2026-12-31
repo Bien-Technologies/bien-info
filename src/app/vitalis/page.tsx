@@ -55,9 +55,10 @@ export default function Vitalis() {
         label="Bien Vitalis"
         title="Uptime monitoring and incident response."
         visual={
-          <div className="vmark">
-            <span className="brand-pair" role="img" aria-label="Bien Vitalis"><img src="/brand/vitalis-mark.webp" alt="" /><img src="/brand/vitalis-dark.webp" alt="" /></span>
-          </div>
+          <figure className="on-call-art">
+            <img className="rotation-art" src="/art/vitalis/on_call.webp" alt="An on-call alert passes to the next responder in the rotation." width={1920} height={800} />
+            <img className="rotation-brand" src="/brand/vitalis-dark.webp" alt="Bien Vitalis" width={240} />
+          </figure>
         }
         action={
           <div className="product-next">

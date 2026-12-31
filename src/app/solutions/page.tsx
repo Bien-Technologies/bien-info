@@ -48,7 +48,7 @@ export default function Solutions() {
             className="team-banner"
             href={'/solutions/' + team.slug + '/'}
           >
-            <img src="/editorial/enterprise-teams.svg" alt="" width={640} height={360} />
+            <span className="negotiation-art"><img loading="lazy" src="/art/elevate/negotiation.webp" alt="" width={1120} height={747} /></span>
             <blockquote>
               “{team.demo.line}”<cite>Example · {team.demo.counterpart}</cite>
             </blockquote>
