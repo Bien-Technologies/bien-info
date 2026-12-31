@@ -1,3 +1,5 @@
+import { Plans } from '@/components/Plans';
+import { review, listLanguages, vitalisLanguages } from '@/data/pilot';
 import { Intro, Closing, More } from '@/components/Editorial';
 export const metadata = {
   title: 'Website and API uptime monitoring with Bien Vitalis',
@@ -6,6 +8,7 @@ export const metadata = {
   openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/vitalis/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/vitalis/' },
 };
+const incidentHelp = false;
 const topics = [
   [
     'monitoring',
@@ -41,7 +44,7 @@ const topics = [
     'integrations',
     'Notification channels',
     'Select a supported destination for each team and test delivery with the person on call. Confirm the backup route if the primary channel is unavailable.',
-    'A delivery attempt alone does not confirm that a responder saw the alert.',
+    'Ask the responder to acknowledge the alert, so everyone knows it was seen.',
   ],
 ];
 export default function Vitalis() {
@@ -51,19 +54,16 @@ export default function Vitalis() {
         beta
         label="Bien Vitalis"
         title="Uptime monitoring and incident response."
-        action={
-          <>
-            <a className="btn" href="https://www.bienvitalis.com/">
-              Visit Bien Vitalis
-            </a>
-            <a className="second" href="/contact/?product=vitalis&type=demo">
-              Book a demo
-            </a>
-          </>
-        }
         visual={
           <div className="vmark">
-            <img src="/brand/vitalis-mark.png" srcSet="/brand/vitalis-mark.svg 2x" alt="Bien Vitalis" />
+            <span className="brand-pair" role="img" aria-label="Bien Vitalis"><img src="/brand/vitalis-mark.webp" alt="" /><img src="/brand/vitalis-dark.webp" alt="" /></span>
+          </div>
+        }
+        action={
+          <div className="product-next">
+            <a className="btn" href="/contact/?type=pilot&product=vitalis">Apply for the pilot</a>
+            <div><a href="https://www.bienvitalis.com/sign-up">Start a free trial ↗</a>
+              <a href="/contact/?product=vitalis&type=demo">Book a demo</a></div>
           </div>
         }
       >
@@ -72,23 +72,24 @@ export default function Vitalis() {
       </Intro>
       <div className="mint" id="overview">
         <section className="editorial">
-          <h2>A portal can load while sign-in fails</h2>
+          <h2>Check the services your customers use</h2>
           <div className="copy">
             <p>
-              A successful request to the home page only confirms that page responded. A separate check on the
-              authentication endpoint can reveal a failure that prevents customers from signing in.
+              Monitor important steps such as sign-in and payment, as well as your homepage.
             </p>
+
             <a href="/blog/customers-found-the-outage-first/">Read the monitoring guide →</a>
           </div>
         </section>
       </div>
+      {(incidentHelp || review) && <section className="editorial"><h2>AI help during an incident</h2><div><p>Bien Vitalis can draft an incident note or suggest an acknowledgement. A person approves it.</p>{!incidentHelp && <small className="preview-gap">Awaiting confirmation</small>}</div></section>}
       <section className="steps">
         {topics.map(([id, title, text, question]) => (
           <div id={id} key={id}>
             <h2>{title}</h2>
             <div>
               <p>{text}</p>
-              <b>{question}</b>
+              <p>{question}</p>
                 <p><a className="link" href={'/guides/incident-response-drill/#' + id}>
                   Try the {title.toLowerCase()} exercise →
                 </a></p>
@@ -96,6 +97,10 @@ export default function Vitalis() {
           </div>
         ))}
       </section>
+      <section className="editorial"><h2>Available languages</h2>
+        <p>Bien Vitalis supports {listLanguages(vitalisLanguages)}.</p>
+      </section>
+      <Plans id="vitalis" />
       <div id="faq" className="wash">
         <More
           title="Planning a pilot"
@@ -106,7 +111,7 @@ export default function Vitalis() {
             ],
             [
               'Does Vitalis provide application performance monitoring?',
-              'No. Vitalis monitors service availability. Application tracing, log analysis and infrastructure metrics are outside its scope.',
+              'Vitalis focuses on availability, alerts and incident response. You can use it alongside your tools for application tracing, log analysis and infrastructure metrics.',
             ],
             [
               'How do we validate escalation?',
@@ -115,10 +120,10 @@ export default function Vitalis() {
           ]}
         />
       </div>
-      <section className="editorial">
-        <h2>Buyer’s guide</h2>
+      <section className="guide-row">
+        <p><strong>Buyer’s guide</strong> · Check monitoring coverage, alert timing and escalation before choosing a plan.</p>
         <div className="copy">
-          <a href="/guides/website-uptime-monitoring/">How to test a website uptime monitor →</a>
+          <a href="/guides/website-uptime-monitoring/">Test a website uptime monitor →</a>
         </div>
       </section>
       <Closing

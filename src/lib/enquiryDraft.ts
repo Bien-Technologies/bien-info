@@ -1,6 +1,7 @@
 import { SITE } from '@/data/site';
 
 const openings = {
+  pilot: 'I’d like to apply for the Bien Technologies beta pilot.',
   demo: 'I’d like to arrange a product demonstration.',
   information: 'Please send me more information about the product options below.',
   technical: 'I’d like to discuss our technical requirements with your product team.',
@@ -23,16 +24,19 @@ export function enquiryDraft(topic: Topic, data: FormData) {
   const product = value('product') === 'Both products' ? 'Bien Elevate and Bien Vitalis' : value('product');
   const industry = value('solution');
   const phone = value('phone');
-  const subject = [value('enquiry_type'), product, industry, value('company')].filter(Boolean).join(' · ');
+  const subject = [value('enquiry_type'), product, value('plan'), industry, value('company')].filter(Boolean).join(' · ');
   const more = topic === 'demo'
     ? 'Could you share a few suitable times for the demonstration?'
     : 'Please let me know if you need any further details.';
   return mailto(subject, [
     'Hello Bien Technologies team,', '', openings[topic],
     ...(product ? [`Product: ${product}`] : []),
+    ...(value('plan') ? ['Plan: ' + value('plan')] : []),
     ...(industry ? [`Use case: ${industry}`] : []),
-    '', value('message'), '', more, '', 'Kind regards,',
-    value('name'), value('company'), value('email'), ...(phone ? [`Phone: ${phone}`] : []),
+    ...(value('team_size') ? [`Team size: ${value('team_size')}`] : []),
+    ...(value('languages') ? [`Preferred Elevate languages: ${value('languages')}`] : []),
+    '', topic === 'pilot' ? 'Main use case: ' + value('message') : value('message'), '', more, '', 'Kind regards,',
+    value('name'), ...(value('company') ? [value('company')] : []), value('email'), ...(phone ? [`Phone: ${phone}`] : []),
   ]);
 }
 

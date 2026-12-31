@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { industries, teamCases } from '@/data/workshops';
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/data/site';
@@ -12,6 +13,8 @@ const CORE_ROUTES = [
   '/vitalis/',
   '/responsible-ai/',
   '/company/',
+  '/beta-pilot/',
+  '/pricing/',
   '/contact/',
   '/privacy/',
   '/accessibility/',
@@ -26,6 +29,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogPosts = await getPublishedPosts();
   const coreEntries: MetadataRoute.Sitemap = CORE_ROUTES.map((route) => ({
     url: `${SITE.domain}${route}`,
+    ...(existsSync('public/elevate/manifest.json') && (route === '/solutions/' || route === '/beta-pilot/') ? {
+      images: (route === '/solutions/' ? ['voice','scenario','feedback','team'] : ['feedback'])
+        .map(name=>SITE.domain+'/elevate/'+name+'-1920.webp'),
+    } : {}),
     changeFrequency: route === '/' || route === '/solutions/' ? 'weekly' : 'monthly',
     priority:
       route === '/'

@@ -4,6 +4,7 @@ import { SITE } from '@/data/site';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import './globals.css';
+import './theme.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
@@ -80,8 +81,23 @@ const JSON_LD = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB">
+    <html lang="en-GB" suppressHydrationWarning>
       <head>
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1220" />
+        <script dangerouslySetInnerHTML={{ __html: `
+          (function () {
+            var choice = 'system';
+            try { choice = localStorage.getItem('bien-theme') || 'system'; } catch {}
+            if (choice === 'light' || choice === 'dark') {
+              document.documentElement.dataset.theme = choice;
+              document.querySelectorAll('meta[name=theme-color]').forEach(function (tag) {
+                tag.content = choice === 'dark' ? '#0b1220' : '#ffffff';
+              });
+            }
+          })()
+        ` }} />
         <link
           rel="preload"
           href="/fonts/source-sans-3-latin-wght-normal.woff2"

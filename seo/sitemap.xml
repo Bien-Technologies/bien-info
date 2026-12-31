@@ -26,6 +26,16 @@
 <priority>0.7</priority>
 </url>
 <url>
+<loc>https://www.bientechnologies.com/beta-pilot/</loc>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://www.bientechnologies.com/pricing/</loc>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
 <loc>https://www.bientechnologies.com/contact/</loc>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>

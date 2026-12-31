@@ -19,7 +19,7 @@ export const SOLUTIONS: Solution[] = [
     slug: 'bfsi',
     name: 'Banking and financial services',
     kind: 'industry',
-    headline: 'Explain loan terms and disputed fees.',
+    headline: 'Banking and financial services training with AI roleplay',
     summary:
       'Help lending teams explain how charges apply, respond to disputes and recognise when a case needs further review.',
     metaTitle: 'Banking roleplay for lending and collections teams',
@@ -59,7 +59,7 @@ export const SOLUTIONS: Solution[] = [
     slug: 'insurance',
     name: 'Insurance',
     kind: 'industry',
-    headline: 'Explain a partial claim settlement.',
+    headline: 'Insurance claims training with AI roleplay',
     summary:
       'Prepare claims teams to explain a coverage decision, identify missing information and describe how a policyholder can request a review.',
     metaTitle: 'Insurance claims training with AI roleplay',
@@ -74,7 +74,7 @@ export const SOLUTIONS: Solution[] = [
       },
       { title: 'Policy exclusion', detail: 'A customer learns that a condition has a waiting period.' },
       { title: 'Renewal conversation', detail: 'A long-standing customer questions a higher premium.' },
-      { title: 'Sensitive call', detail: 'A family member calls about a claim after a bereavement.' },
+      { title: 'Policy update', detail: 'A caller asks how to add a family member to a policy.' },
     ],
     prompt: 'How would you distinguish a policy exclusion from a document that is still missing?',
     demo: {
@@ -92,7 +92,7 @@ export const SOLUTIONS: Solution[] = [
     slug: 'automobile',
     name: 'Automotive',
     kind: 'industry',
-    headline: 'Explain the difference between two service estimates.',
+    headline: 'Automotive sales and service training with AI roleplay',
     summary:
       'Train showroom and service advisers to compare offers, explain repair costs and respond to requests for a discount.',
     metaTitle: 'Automotive sales and service adviser training',
@@ -125,9 +125,9 @@ export const SOLUTIONS: Solution[] = [
     slug: 'education',
     name: 'Education',
     kind: 'industry',
-    headline: 'Prepare students for placement interviews.',
+    headline: 'AI roleplay for placement interviews in education',
     summary:
-      'Help students explain project decisions, defend a method and respond when an interviewer changes the constraints.',
+      'Help students prepare for campus placements with AI interview roleplay. Practise explaining project decisions and adapting when an interviewer changes the brief.',
     metaTitle: 'AI mock interviews for campus placements',
     challengeTitle: 'Assess the reasoning behind a project decision',
     challenge:
@@ -162,7 +162,7 @@ export const SOLUTIONS: Solution[] = [
     slug: 'aviation',
     name: 'Aviation',
     kind: 'industry',
-    headline: 'Manage passenger communication during delays.',
+    headline: 'Aviation customer service training with AI roleplay',
     summary:
       'Prepare gate and ground staff to explain rebooking options, handle escalations and give accurate updates while details are still changing.',
     metaTitle: 'Airline customer service training for ground staff',
@@ -202,7 +202,7 @@ export const SOLUTIONS: Solution[] = [
     slug: 'enterprise-teams',
     name: 'Enterprise teams',
     kind: 'function',
-    headline: 'Prepare teams for pricing objections.',
+    headline: 'AI roleplay for enterprise sales and customer service training',
     summary:
       'Use AI roleplay in onboarding and sales coaching to practise budget discussions, review responses with a manager and test a different approach.',
     metaTitle: 'Sales objection handling and team coaching',

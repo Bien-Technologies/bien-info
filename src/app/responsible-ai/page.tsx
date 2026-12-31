@@ -1,8 +1,10 @@
+import { RecordingNotice, scoring } from '@/components/ElevateScreens';
+import { AgentReview } from '@/components/Agents';
 import { Intro, Closing } from '@/components/Editorial';
 export const metadata = {
   title: 'Security and responsible AI',
   description:
-    'Review workspace access, AI providers, decision records and human approval in Bien Elevate and Bien Vitalis.',
+    'Review workspace access, data separation, AI providers, decision records and human approval in Bien Elevate and Bien Vitalis before a technical review.',
   openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/responsible-ai/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/responsible-ai/' },
 };
@@ -55,18 +57,27 @@ export default function Security() {
         Provider settings and review policies can vary by workspace.
       </Intro>
       <section className="jump" id="matrix-heading" aria-label="Review topics">
-        {['Access', 'Customer data', 'Architecture', 'AI providers', 'Records', 'Human approval'].map(
+        {['AI agents', 'Access', 'Customer data', 'Architecture', 'AI providers', 'Records', 'Human approval'].map(
           (label, i) => (
             <a
               key={label}
-              href={'#' + ['access', 'data', 'architecture', 'providers', 'records', 'approval'][i]}
+              href={'#' + ['agents', 'access', 'data', 'architecture', 'providers', 'records', 'approval'][i]}
             >
               {label}
             </a>
           ),
         )}
       </section>
-      {topics.map(([heading, e, v, limit], i) => (
+      <section className="editorial" id="agents">
+        <h2>AI agents and human approval</h2>
+        <div className="copy">
+          <p>Our agents help with everyday tasks and suggest the next step. When an action needs approval, a person decides.</p>
+          <h3>Bien Elevate</h3><AgentReview />
+          <p>{scoring}</p><RecordingNotice />
+          <p>Both products are in beta. Check important AI feedback before acting on it.</p>
+        </div>
+      </section>
+      {topics.map(([heading, e, v], i) => (
         <div key={heading}>
           {i === 2 && (
             <div className="wash" id="architecture">
@@ -109,21 +120,20 @@ export default function Security() {
                 <p>{v}</p>
               </div>
             </div>
-            <p className="limit">
-              <b>For your review</b> {limit}
-            </p>
+
           </section>
         </div>
       ))}
       <div className="wash" id="practice-heading">
         <section className="editorial" id="detail-heading">
-          <h2>What to verify before a pilot</h2>
+          <h2>Plan your technical review</h2>
           <div className="copy">
             <p>
               Choose a workflow and identify the records it uses, the people who can view them and the
               decisions that need approval. Bring your identity, retention and data handling requirements to
               the technical review.
             </p>
+            <ul>{topics.map(([heading, , , limit]) => <li key={heading}>{limit}</li>)}</ul>
             <p>
               For enquiries submitted on this website, read the <a href="/privacy/">website privacy notice</a>
               .

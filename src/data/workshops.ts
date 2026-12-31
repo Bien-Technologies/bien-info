@@ -29,7 +29,7 @@ export const teamCases = [
   {
     slug: 'onboarding', title: 'Employee onboarding roleplay for approval requests',
     heading: '“The last person approved it straight away.”', role: 'Account contact',
-    brief: 'A new colleague is asked to waive a renewal fee. They can submit an exception for review, but only the account lead can approve it. The customer needs a decision today.',
+    brief: 'A new colleague receives a request to waive a renewal fee. Practise explaining how to request an exception when only the account lead can approve it.',
     options: ['Confirm the waiver and ask the lead afterwards.', 'Explain who can approve it and offer to prepare the request.'],
     feedback: ['A promise creates a commitment that the new colleague cannot honour. Separate the request from the decision before discussing timing.', 'The customer now knows who decides. Capture the previous agreement and find out when a response is needed.'],
     answer: 'I can submit a waiver request today. The account lead decides whether it can be approved. Do you have the reference from your last renewal?',
@@ -70,12 +70,12 @@ export const industries: Record<string, {
   },
   insurance: {
     title: 'Insurance roleplay scripts for claims and renewals', role: 'Caller',
-    brief: 'Prepare a fictional claim file with one outstanding document and one disputed decision. Practise explaining the difference between what is missing and what has been decided.',
+    brief: 'Practise explaining a missing document, a disputed decision and a renewal quote. Help a caller check how to add a family member to an insurance policy.',
     rounds: [
       ['supporting-documents', 'I sent the receipt. What else are you waiting for?', 'Let’s check what has been logged against the claim. I’ll identify the exact item still listed as missing and how to send it.', 'The caller has a submission reference. Check the record before requesting a second copy.'],
       ['policy-exclusion', 'Are you saying this will never be covered?', 'Let’s read the wording and dates together. I want to check whether the decision refers to a waiting period or an exclusion.', 'The caller disputes the start date. Explain how to request a review without predicting its outcome.'],
       ['renewal', 'I haven’t made a claim. Why has my premium changed?', 'May we compare the two renewal summaries, starting with the cover and selected options? I’ll flag any difference I cannot explain from them.', 'The cover is identical. Ask the adviser to identify where to obtain the pricing explanation.'],
-      ['sensitive-call', 'My father died and I don’t know where to begin.', 'I’m sorry for your loss. We can take this one step at a time. I can explain the process before we discuss any private details.', 'The caller asks for a payment figure. Practise explaining the authority check gently before sharing any case information.'],
+      ['policy-update', 'How do I add a family member to my policy?', 'Let’s check your policy first. Then I can explain which details we need and how to request the change.', 'The caller wants to know when cover will start. Check the effective date before confirming it.'],
     ],
   },
   automobile: {
@@ -100,7 +100,7 @@ export const industries: Record<string, {
   },
   aviation: {
     title: 'Airline customer service roleplay for flight disruptions', role: 'Passenger or supervisor',
-    brief: 'Give the gate team a fictional departure board and a time for the next briefing. Change one detail between rounds and listen for how the team corrects earlier information.',
+    brief: 'Give the gate team a fictional departure board and a time for the next briefing. Change one detail and listen for how the team corrects earlier information.',
     rounds: [
       ['delay', 'Will this flight leave by six?', 'We haven’t received a confirmed departure time. The next update is due at the gate at five. Are you travelling on a connection?', 'The briefing is delayed. Practise giving an update at the promised time even when there is no new departure estimate.'],
       ['rebooking', 'Which route will get me there first?', 'Let’s compare scheduled arrival times, transfer windows and confirmed seats before you choose.', 'The earlier arrival is on standby. Ask the adviser to make the difference between availability and a confirmed seat clear.'],

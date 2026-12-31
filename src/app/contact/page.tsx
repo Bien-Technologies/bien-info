@@ -1,3 +1,4 @@
+import { visiblePlans } from '@/components/Plans';
 import { directDraft } from '@/lib/enquiryDraft';
 import type { Metadata } from 'next';
 import React from 'react';
@@ -6,9 +7,9 @@ import { SITE, elevateUrl } from '@/data/site';
 import { ContactForm } from '@/components/ContactForm';
 
 export const metadata: Metadata = {
-  title: 'Book a product demo or contact us',
+  title: 'Apply for the beta pilot or book a demo',
   description:
-    'Request a demo of Bien Elevate or Bien Vitalis, arrange a technical review or contact Bien Technologies about partnerships and investment.',
+    'Apply for the Bien Elevate or Bien Vitalis beta pilot, book a 20-minute product demonstration, request a technical review or contact Bien Technologies.',
   openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/contact/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: `${SITE.domain}/contact/` },
 };
@@ -20,19 +21,26 @@ export default function ContactPage() {
         <div className="wrap">
           <span className="kicker">Contact Bien Technologies</span>
           <h1 id="contact-heading" className="h-page">
-            Book a demo or contact us
+            Apply for the pilot or book a demo
           </h1>
           <p className="lede">
-            Request a demonstration of Bien Elevate, Bien Vitalis or both. For a technical review, select
-            Technical evaluation.
+            Choose Bien Elevate, Bien Vitalis or both. You can also request a technical review or send a general enquiry.
           </p>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap contact-grid">
-          <ContactForm />
-          <aside className="contact-aside" aria-label="Other ways to reach us">
+          <ContactForm plans={{elevate:visiblePlans("elevate").map(p=>p.name), vitalis:visiblePlans("vitalis").map(p=>p.name)}} />
+          <aside className="contact-aside" aria-label="Next steps and contact details">
+            <div className="contact-next">
+              <h2 className="h-sub">What happens next</h2>
+              <ol className="next-steps">
+                <li>We review your enquiry and the products you’ve selected.</li>
+                <li>We contact you to discuss your use case.</li>
+                <li>We agree on the next step. If you book a product demo, it lasts 20 minutes.</li>
+              </ol>
+            </div>
             <h2 className="h-sub">Other ways to reach us</h2>
             <dl>
               <div>
@@ -59,10 +67,10 @@ export default function ContactPage() {
                 <dt>Products</dt>
                 <dd className="link-row" style={{ marginTop: 6 }}>
                   <a className="link" href={elevateUrl('home', 'contact')}>
-                    Explore Bien Elevate
+                    Explore Bien Elevate (Beta) ↗
                   </a>
                   <Link className="link" href="/vitalis/">
-                    Explore Bien Vitalis
+                    Explore Bien Vitalis (Beta)
                   </Link>
                 </dd>
               </div>
