@@ -1,0 +1,18 @@
+import { SITE } from '@/data/site';
+
+export function SearchTrail({ parent, title, path }: {
+  parent: [string, string];
+  title: string;
+  path: string;
+}) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [['Home', '/'], parent, [title, path]].map(([name, route], index) => ({
+      '@type': 'ListItem', position: index + 1, name, item: SITE.domain + route,
+    })),
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{
+    __html: JSON.stringify(data).replace(/</g, '\\u003c'),
+  }} />;
+}

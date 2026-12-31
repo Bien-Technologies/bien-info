@@ -22,7 +22,7 @@ export const SOLUTIONS: Solution[] = [
     headline: 'Explain loan terms and disputed fees.',
     summary:
       'Help lending teams explain how charges apply, respond to disputes and recognise when a case needs further review.',
-    metaTitle: 'Conversation practice for banking and financial services',
+    metaTitle: 'Banking roleplay for lending and collections teams',
     challengeTitle: 'Separate upfront fees from early repayment costs',
     challenge:
       'A borrower comparing offers may focus on the processing fee. Ask advisers to explain which costs apply at the start of the loan and which depend on when the borrower repays it.',
@@ -62,7 +62,7 @@ export const SOLUTIONS: Solution[] = [
     headline: 'Explain a partial claim settlement.',
     summary:
       'Prepare claims teams to explain a coverage decision, identify missing information and describe how a policyholder can request a review.',
-    metaTitle: 'Conversation practice for insurance teams',
+    metaTitle: 'Insurance claims training with AI roleplay',
     challengeTitle: 'Distinguish a coverage decision from a pending review',
     challenge:
       'A policyholder needs to know which items the insurer assessed, which remain under review and what information could change the decision.',
@@ -95,7 +95,7 @@ export const SOLUTIONS: Solution[] = [
     headline: 'Explain the difference between two service estimates.',
     summary:
       'Train showroom and service advisers to compare offers, explain repair costs and respond to requests for a discount.',
-    metaTitle: 'Conversation practice for automotive dealerships',
+    metaTitle: 'Automotive sales and service adviser training',
     challengeTitle: 'Make the scope of work clear',
     challenge:
       'Two estimates may cover different parts, labour or warranty terms. Establish what each quote includes before discussing the price difference.',
@@ -128,7 +128,7 @@ export const SOLUTIONS: Solution[] = [
     headline: 'Prepare students for placement interviews.',
     summary:
       'Help students explain project decisions, defend a method and respond when an interviewer changes the constraints.',
-    metaTitle: 'Speaking practice for students and educators',
+    metaTitle: 'AI mock interviews for campus placements',
     challengeTitle: 'Assess the reasoning behind a project decision',
     challenge:
       'A prepared project summary can obscure how a student made a decision. Change one constraint and ask what the student would keep, defer or measure.',
@@ -165,7 +165,7 @@ export const SOLUTIONS: Solution[] = [
     headline: 'Manage passenger communication during delays.',
     summary:
       'Prepare gate and ground staff to explain rebooking options, handle escalations and give accurate updates while details are still changing.',
-    metaTitle: 'Passenger conversation practice for aviation teams',
+    metaTitle: 'Airline customer service training for ground staff',
     challengeTitle: 'Set expectations while a connection is uncertain',
     challenge:
       'A passenger may need to decide whether to wait at the gate or speak to another team. Give a confirmed update, identify who is checking alternatives and agree when to follow up.',
@@ -205,7 +205,7 @@ export const SOLUTIONS: Solution[] = [
     headline: 'Prepare teams for pricing objections.',
     summary:
       'Use AI roleplay in onboarding and sales coaching to practise budget discussions, review responses with a manager and test a different approach.',
-    metaTitle: 'Conversation practice for sales, support, onboarding and managers',
+    metaTitle: 'Sales objection handling and team coaching',
     challengeTitle: 'What to listen for during a sales review',
     challenge:
       'Ask the sales representative to identify the budget constraint in the buyer’s own words. Review whether the response addressed that constraint before discussing a discount.',

@@ -1,3 +1,4 @@
+import { industries, teamCases } from '@/data/workshops';
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/data/site';
 import { SOLUTIONS } from '@/data/solutions';
@@ -16,6 +17,8 @@ const CORE_ROUTES = [
   '/accessibility/',
   '/guides/ai-sales-roleplay/',
   '/guides/website-uptime-monitoring/',
+  '/guides/incident-response-drill/',
+  ...[...teamCases.map(t => t.slug), ...Object.keys(industries)].map(slug => '/roleplays/' + slug + '/'),
   '/blog/',
 ] as const;
 

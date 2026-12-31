@@ -4,6 +4,7 @@ export const metadata = {
   title: 'AI roleplay for sales and customer service training',
   description:
     'Explore Bien Elevate AI roleplay scenarios for sales objection handling, customer service training and manager feedback across five industries.',
+  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/solutions/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/solutions/' },
 };
 export default function Solutions() {

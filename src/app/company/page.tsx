@@ -1,8 +1,9 @@
 import { Intro } from '@/components/Editorial';
 import { Products } from '@/components/Brand';
 export const metadata = {
-  title: 'About Bien Technologies',
+  title: 'Our company and mission',
   description: 'Our mission, our vision and the principles behind Bien Elevate and Bien Vitalis.',
+  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/company/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/company/' },
 };
 export default function Company() {

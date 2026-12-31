@@ -6,7 +6,7 @@
     "dev": "concurrently -n web,studio -c blue,magenta \"npm:dev:web\" \"npm:studio\"",
     "blog:index": "tsx scripts/generate-blog-search-index.ts",
     "build": "npm run blog:index && next build",
-    "postbuild": "node scripts/static-aliases.mjs && npm run sitemap:check",
+    "postbuild": "node scripts/static-aliases.mjs && npm run sitemap:check && node scripts/check-discovery.mjs",
     "sitemap:check": "node scripts/check-sitemap.mjs",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",

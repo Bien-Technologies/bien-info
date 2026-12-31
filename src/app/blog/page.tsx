@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: 'AI roleplay and uptime monitoring insights',
   description:
     'Guides for learning, IT and procurement leaders on conversation training, service reliability and enterprise AI evaluation.',
+  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/blog/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: `${SITE.domain}/blog/` },
 };
 

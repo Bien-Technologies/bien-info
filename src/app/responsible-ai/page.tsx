@@ -3,6 +3,7 @@ export const metadata = {
   title: 'Security and responsible AI',
   description:
     'Review workspace access, AI providers, decision records and human approval in Bien Elevate and Bien Vitalis.',
+  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/responsible-ai/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/responsible-ai/' },
 };
 const topics = [

@@ -1,7 +1,10 @@
+import { scenarioPath } from '@/data/workshops';
+import { SearchTrail } from '@/components/SearchTrail';
+import { Scene } from '@/components/Scene';
 import { notFound } from 'next/navigation';
 import { SOLUTIONS, getSolution } from '@/data/solutions';
 import { contactHref } from '@/data/site';
-import { Intro, List, Closing } from '@/components/Editorial';
+import { Intro, Closing } from '@/components/Editorial';
 export const dynamicParams = false;
 export function generateStaticParams() {
   return SOLUTIONS.map(({ slug }) => ({ slug }));
@@ -26,6 +29,7 @@ export default async function Solution({ params }: Props) {
   const demo = contactHref({ product: 'elevate', type: 'demo', industry: s.slug });
   return (
     <>
+      <SearchTrail parent={['Solutions', '/solutions/']} title={s.name} path={'/solutions/' + s.slug + '/'} />
       <Intro
         beta
         label={'Bien Elevate · ' + s.name}
@@ -67,7 +71,20 @@ export default async function Solution({ params }: Props) {
           </div>
         </section>
       </div>
-      <List title="Related training scenarios" rows={s.scenarios} />
+      <section className="case-library">
+        <h2>Related training scenarios</h2>
+        <div className="case-links">
+          {s.scenarios.map((item, i) => (
+            <a key={item.title} href={scenarioPath(s.slug, i)}>
+              <Scene index={i} />
+              <div>
+                <h3>{item.title} <span aria-hidden="true">→</span></h3>
+                <p>{item.detail}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
       <div className="rose">
         <section className="editorial">
           <h2>{s.challengeTitle}</h2>

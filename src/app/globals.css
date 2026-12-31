@@ -1807,3 +1807,63 @@ article:has(.blog-cover) > header.page-hero {
     font-size: 15px;
   }
 }
+
+/* Illustrated scenario library and interactive buyer worksheets */
+.case-links, .workshop-lead {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 4%;
+}
+.case-links { margin-top: 32px; }
+.case-links a {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 26% minmax(0, 1fr);
+  gap: 5%;
+  padding-block: 22px;
+  border-top: 1px solid var(--line-2);
+  text-decoration: none;
+  color: var(--k);
+}
+.case-links a:hover h3, .case-links a:focus-visible h3 { text-decoration: underline; text-underline-offset: 5px; }
+.case-links h3 { font-size: clamp(22px,2vw,32px); color: var(--n); }
+.case-links h3 span { display: inline-block; }
+.case-links p, .workshop-lead p, .exercise p, .worksheet p { margin: 10px 0 0; font-weight: 400; }
+.scenario-art, .workshop-lead img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.workshop-lead { align-items: center; gap: 6%; }
+.workshop-lead h1 { font-size: clamp(36px,4vw,66px); line-height: 1.07; margin: 24px 0; letter-spacing: -.012em; }
+.turn-map { --accent: #ffdf74; background: #092762; color: white; padding: clamp(24px,3vw,50px); border-radius: 24px; margin: 0; }
+.turn-map.customer-support, .turn-map.incident { --accent: #76e2c9; background: #073e48; }
+.turn-map.manager-feedback { --accent: #ffb7c6; }
+.turn-map figcaption { color: var(--accent); font-weight: 600; }
+.turn-map blockquote { font-size: clamp(26px,2.7vw,42px); line-height: 1.18; margin: 14px 0 36px; color: inherit; font-weight: 600; }
+.turn-map ol { display: flex; list-style: none; padding: 0; margin: 0; text-align: center; }
+.turn-map li { flex: 1; position: relative; font-size: clamp(16px,1.28vw,20px); padding: 0 3px; line-height: 1.25; }
+.turn-map li::before { content:''; display:block; margin: 0 auto 15px; width:16px; height:16px; background: white; border-radius:50%; }
+.turn-map li:not(:last-child)::after { content:''; position: absolute; top: 7px; left:calc(50% + 8px); width:calc(100% - 16px); height:2px; background: #a5bdda; }
+.turn-map .decision { color: var(--accent); font-weight: 700; }
+.turn-map .decision::before { background: var(--accent); outline: 1px solid var(--accent); outline-offset: 5px; }
+.exercise, .worksheet, #scorecard, #calculator { scroll-margin-top: 100px; }
+.case-dialogue p { background: white; border: 1px solid var(--line); border-radius: 18px 18px 18px 2px; padding: 20px 24px; margin: 0 12% 18px 0; }
+.case-dialogue p:nth-child(2) { background: #e2eeff; margin-inline: 12% 0; border-radius: 18px 18px 2px; }
+.case-dialogue b { display: block; margin-bottom: 6px; color: var(--n); }
+.worksheet { min-width: 0; }
+.worksheet fieldset { min-width: 0; border: 0; padding: 0; margin: 0 0 22px; }
+.worksheet legend { font-weight: 700; font-size: 1.15em; padding: 0; }
+.worksheet label { display: flex; gap: 14px; align-items: center; padding: 12px 0; }
+.worksheet input[type=checkbox] { flex-shrink: 0; width: 21px; height: 21px; accent-color: var(--n); }
+.worksheet input[type=number] { width: 6em; margin-left:auto; border: 1px solid var(--ink-3); border-radius: 8px; color: var(--k); background: white; font: inherit; padding: 10px; }
+.worksheet output { display: block; margin: 18px 0; background: #e1f7ef; color: #114e43; border-radius: 12px; padding: 16px; font-weight: 600; }
+.worksheet button, .archive-links summary { cursor: pointer; font: inherit; font-weight: 600; text-align:left; background: white; color: var(--n); border: 1px solid #8baaca; border-radius: 12px; padding: 14px 18px; }
+.worksheet .response { display: block; width: 100%; margin-bottom: 12px; }
+.worksheet button:hover, .archive-links summary:hover { background: var(--blue-soft); }
+.worksheet button[aria-pressed=true] { color: white; background: var(--n); }
+.archive-links { margin-block: 36px; }
+@media (max-width: 880px) {
+  .case-links, .workshop-lead { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .case-links { gap: 0; }
+  .case-links a { align-items: start; grid-template-columns: 22% minmax(0,1fr); }
+  .turn-map { padding: 22px 14px; }
+  .turn-map li { overflow-wrap: anywhere; }
+  .worksheet input[type=number] { max-width: 40%; }
+}

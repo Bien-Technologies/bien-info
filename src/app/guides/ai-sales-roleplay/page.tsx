@@ -1,15 +1,19 @@
+import { RoleplayScorecard } from '@/components/GuideTools';
+import { SearchTrail } from '@/components/SearchTrail';
 import { Closing, Intro, List } from '@/components/Editorial';
 
 export const metadata = {
-  title: 'How to evaluate AI sales roleplay software',
-  description: 'Run a sales objection handling exercise with two attempts and a manager review. Check whether AI feedback changes what a rep says next.',
+  title: 'AI sales roleplay scorecard and evaluation guide',
+  description: 'Use a free sales roleplay scorecard to assess two pricing conversations. Evaluate objection handling, discovery questions and AI coaching feedback.',
+  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/guides/ai-sales-roleplay/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/guides/ai-sales-roleplay/' },
 };
 
 export default function SalesRoleplayGuide() {
   return (
     <>
-      <Intro label="Buyer’s guide" title="How to evaluate AI sales roleplay software">
+      <SearchTrail parent={['Solutions', '/solutions/']} title={metadata.title} path={metadata.alternates.canonical} />
+      <Intro action={<a className="btn" href="#scorecard">Use the scorecard</a>} label="Buyer’s guide" title="How to evaluate AI sales roleplay software">
         If you’re looking for a Yoodli alternative for sales training, bring one difficult conversation
         to the demo. Can a rep use the feedback to handle the same objection differently on a second attempt?
       </Intro>
@@ -29,6 +33,7 @@ export default function SalesRoleplayGuide() {
         { title: 'Check the coaching advice', detail: 'Look for the moment the rep offered a discount or skipped a question. Can the rep identify one specific change to try without help from a manager?' },
         { title: 'Change the buying constraint', detail: 'This time the buyer can pay upfront, but the annual total is too high. Listen for a question that uncovers the new constraint before the rep proposes terms.' },
       ]} />
+      <RoleplayScorecard />
       <div className="wash">
         <section className="editorial">
           <h2>What should count as progress?</h2>

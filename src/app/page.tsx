@@ -1,5 +1,6 @@
 import { ApprovalIllustration, Hexagons, Products } from '@/components/Brand';
-export const metadata = { alternates: { canonical: '/' } };
+export const metadata = { title: { absolute: 'Bien Technologies | AI roleplay and uptime monitoring' }, openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/', images: ['/og/bien-og-1200x630.png'] },
+  alternates: { canonical: '/' } };
 export default function Home() {
   return (
     <>

@@ -6,6 +6,7 @@ import { SITE } from '@/data/site';
 export const metadata: Metadata = {
   title: 'Website privacy notice',
   description: 'What bientechnologies.com collects, how contact form enquiries are processed and how to reach us about privacy.',
+  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/privacy/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: `${SITE.domain}/privacy/` },
 };
 

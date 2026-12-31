@@ -21,7 +21,7 @@ export function BlogIndexClient({
   const [index, setIndex] = useState<BlogSearchIndex>(initialIndex);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string | null>(null);
-  const [visible, setVisible] = useState(PAGE_SIZE);
+
 
   useEffect(() => {
     let cancelled = false;
@@ -61,13 +61,7 @@ export function BlogIndexClient({
 
   const featured = featuredSlug ? index.posts.find((p) => p.slug === featuredSlug) : null;
 
-  useEffect(() => {
-    setVisible(PAGE_SIZE);
-  }, [query, category]);
-
-  const slice = filtered.slice(0, visible);
-  const canLoadMore = visible < filtered.length;
-
+  const slice = filtered.slice(0, PAGE_SIZE);
   return (
     <>
       {featured && !query && !category ? (
@@ -131,16 +125,13 @@ export function BlogIndexClient({
             </div>
           )}
 
-          {canLoadMore ? (
-            <div className="actions">
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={() => setVisible((v) => v + PAGE_SIZE)}
-              >
-                Load more articles
-              </button>
-            </div>
+          {filtered.length > PAGE_SIZE ? (
+            <details key={JSON.stringify([query, category])} className="archive-links">
+              <summary>More articles ({filtered.length - PAGE_SIZE})</summary>
+              {filtered.slice(PAGE_SIZE).map(post => (
+                <a key={post.slug} className="entry link" href={'/blog/' + post.slug + '/'}>{post.t} →</a>
+              ))}
+            </details>
           ) : null}
         </div>
       </section>

@@ -6,6 +6,7 @@ import { SITE } from '@/data/site';
 export const metadata: Metadata = {
   title: 'Accessibility statement',
   description: 'The accessibility target for bientechnologies.com, what has been checked, known limitations and how to report a problem.',
+  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/accessibility/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: `${SITE.domain}/accessibility/` },
 };
 

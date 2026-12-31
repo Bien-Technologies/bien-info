@@ -6,9 +6,10 @@ import { SITE, elevateUrl } from '@/data/site';
 import { ContactForm } from '@/components/ContactForm';
 
 export const metadata: Metadata = {
-  title: 'Contact Bien Technologies',
+  title: 'Book a product demo or contact us',
   description:
     'Request a demo of Bien Elevate or Bien Vitalis, arrange a technical review or contact Bien Technologies about partnerships and investment.',
+  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/contact/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: `${SITE.domain}/contact/` },
 };
 

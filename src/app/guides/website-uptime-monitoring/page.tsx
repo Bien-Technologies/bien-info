@@ -1,15 +1,19 @@
+import { DelayCalculator } from '@/components/GuideTools';
+import { SearchTrail } from '@/components/SearchTrail';
 import { Closing, Intro, List } from '@/components/Editorial';
 
 export const metadata = {
-  title: 'How to test website and API uptime monitoring',
-  description: 'Evaluate a website uptime monitor with a failed API response, an on-call handover and a recovery check. Includes a pilot checklist for operations teams.',
+  title: 'Uptime alert delay calculator and monitoring guide',
+  description: 'Estimate website monitoring alert delays from your check interval and delivery time. Test API response checks, escalation and recovery.',
+  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/guides/website-uptime-monitoring/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/guides/website-uptime-monitoring/' },
 };
 
 export default function UptimeGuide() {
   return (
     <>
-      <Intro label="Buyer’s guide" title="How to test a website uptime monitor">
+      <SearchTrail parent={['Bien Vitalis', '/vitalis/']} title={metadata.title} path={metadata.alternates.canonical} />
+      <Intro action={<a className="btn" href="#calculator">Calculate alert delay</a>} label="Buyer’s guide" title="How to test a website uptime monitor">
         Looking for an UptimeRobot alternative? Test what happens when your website responds but
         customers can’t sign in. Follow the alert from the first failed check to the person who confirms recovery.
       </Intro>
@@ -29,6 +33,7 @@ export default function UptimeGuide() {
         { title: 'Test the backup route', detail: 'Agree on a test window with both responders. Leave the first alert unacknowledged and check who receives it after the escalation interval.' },
         { title: 'Confirm recovery', detail: 'Restore the expected response. Ask the second responder to verify sign-in with a test account and compare that time with the recovery notification.' },
       ]} />
+      <DelayCalculator />
       <div className="wash">
         <section className="editorial">
           <h2>Which check interval fits?</h2>
@@ -36,6 +41,7 @@ export default function UptimeGuide() {
             <p>A failure just after a five-minute check can go unnoticed for almost five minutes before
               the next scheduled check. Allow time for confirmation, delivery and acknowledgement when
               deciding how quickly your team needs to hear about a failed sign-in.</p>
+            <p><a href="/guides/incident-response-drill/">Run the checkout outage drill →</a></p>
             <a href="/vitalis/">Explore uptime monitoring with Bien Vitalis →</a>
           </div>
         </section>

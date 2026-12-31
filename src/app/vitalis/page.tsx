@@ -1,8 +1,9 @@
 import { Intro, Closing, More } from '@/components/Editorial';
 export const metadata = {
-  title: 'Bien Vitalis | Uptime monitoring and incident management',
+  title: 'Website and API uptime monitoring with Bien Vitalis',
   description:
     'Monitor website uptime and API responses with Bien Vitalis. Route alerts to on-call teams, coordinate incident response and publish status updates.',
+  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/vitalis/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/vitalis/' },
 };
 const topics = [
@@ -88,6 +89,9 @@ export default function Vitalis() {
             <div>
               <p>{text}</p>
               <b>{question}</b>
+                <p><a className="link" href={'/guides/incident-response-drill/#' + id}>
+                  Try the {title.toLowerCase()} exercise →
+                </a></p>
             </div>
           </div>
         ))}

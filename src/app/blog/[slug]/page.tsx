@@ -1,3 +1,15 @@
+import { SearchTrail } from '@/components/SearchTrail';
+
+const exercises: Record<string, [string, string]> = {
+  'collections-call-first-thirty-seconds': ['/roleplays/bfsi/#collections-call', 'Practise a collections call'],
+  'feedback-conversation-managers-postpone': ['/roleplays/manager-feedback/', 'Try the disputed review exercise'],
+  'new-hire-first-difficult-customer': ['/roleplays/customer-support/', 'Practise a repeat complaint'],
+  'roleplay-practice-that-feels-real': ['/guides/ai-sales-roleplay/#scorecard', 'Use the sales roleplay scorecard'],
+  'customers-found-the-outage-first': ['/guides/website-uptime-monitoring/', 'Test a website uptime monitor'],
+  'status-page-customers-can-trust': ['/guides/incident-response-drill/#status', 'Practise a customer update'],
+  'on-call-alerts-people-actually-answer': ['/guides/website-uptime-monitoring/#calculator', 'Calculate alert delay'],
+  'ssl-certificate-expired-on-a-sunday': ['/guides/incident-response-drill/#alerting', 'Test the backup alert route'],
+};
 import type { Metadata } from 'next';
 import React from 'react';
 import { articleCover } from '@/data/articleCover';
@@ -112,8 +124,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
 
+      <SearchTrail parent={['Blog', '/blog/']} title={post.title} path={'/blog/' + post.slug + '/'} />
       <article>
         <header className="page-hero">
           <div className="wrap wrap-narrow">
@@ -145,6 +158,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
             decoding="async"
           />
           <BlogPostProse value={post.body} />
+          {exercises[post.slug] && <p><Link className="link" href={exercises[post.slug][0]}>
+            {exercises[post.slug][1]} →
+          </Link></p>}
           <BlogShareLinks title={post.title} url={canonical} />
           <div className="link-row" style={{ marginBottom: 56 }}>
             <Link href="/blog/" className="link">

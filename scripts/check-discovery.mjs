@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const root = process.argv[2] || 'out';
+const read = file => readFileSync(join(root, file), 'utf8');
+const pages = new Map();
+const titles = new Set();
+const descriptions = new Set();
+for (const [, url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const path = new URL(url).pathname;
+  const html = read(decodeURIComponent(path) + 'index.html');
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert(title && !titles.has(title), 'Missing or duplicate page title on ' + path);
+  assert(description && !descriptions.has(description), 'Missing or duplicate description on ' + path);
+  titles.add(title);
+  descriptions.add(description);
+  assert.equal(html.match(/<h1[ >]/g)?.length, 1, 'Expected one main heading on ' + path);
+  assert(html.includes('property="og:url" content="' + url + '"'), 'Incorrect sharing URL on ' + path);
+  const structured = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
+    .map(match => JSON.parse(match[1]));
+  if (/^\/(guides|roleplays|solutions|blog)\/[^/]+\/$/.test(path)) {
+    assert(structured.some(data => data['@type'] === 'BreadcrumbList' &&
+      data.itemListElement.at(-1).item === url), 'Missing breadcrumb for ' + path);
+  }
+  const links = [...html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)]
+    .map(match => new URL(match[1].replaceAll('&amp;', '&'), url))
+    .filter(link => link.origin === new URL(url).origin);
+  pages.set(path, { html, links });
+}
+const discovered = new Set(['/']);
+let exercises = 0;
+for (const path of discovered) {
+  for (const link of pages.get(path).links) {
+    const target = pages.get(link.pathname);
+    if (!target) {
+      // Sanity posts can be intentionally excluded from the sitemap.
+      assert(/^(?:\/blog\/[^/]+\/)$/.test(link.pathname) &&
+        read(decodeURIComponent(link.pathname) + 'index.html').includes('noindex'),
+        'Unresolved internal link on ' + path + ' → ' + link.pathname);
+      continue;
+    }
+    if (link.hash) {
+      assert(target.html.includes('id="' + decodeURIComponent(link.hash.slice(1)) + '"'),
+        'Broken section link on ' + path + ' → ' + link.href);
+    }
+    if (path.startsWith('/solutions/') && link.pathname.startsWith('/roleplays/')) exercises++;
+    discovered.add(link.pathname);
+  }
+}
+assert.deepEqual(discovered, new Set(pages.keys()), 'Pages unreachable through HTML links from the homepage');
+console.log('Verified titles, descriptions, sharing URLs, structured data and internal links on ' +
+  discovered.size + ' pages, including ' + exercises + ' scenario links.');
