@@ -8,33 +8,33 @@ type Plan = {
   rate: [number, number] | 'Free' | 'Custom';
   features: string[];
   seats?: number;
-  approval?: 'Tax included' | 'Tax excluded' | 'Free' | 'By agreement';
+  enabled: boolean;
 };
 
-// The server only sends approved entries to public builds.
+// Monthly beta offers for the public site. Each product manages its own checkout.
 const catalogue: Record<Product, Plan[]> = {
   elevate: [
-    {name:'Explore', audience:'Try AI roleplay', rate:'Free',
-      features:['Keep five 5-minute sessions for life and get one more on each monthly signup anniversary, with no rollover.', 'Voice and text share the same allowance.']},
-    {name:'Practice', audience:'Practise on your own', rate:[399,9],
+    /* 46 */ {enabled:false, name:'Explore', audience:'Try AI roleplay', rate:'Free',
+      features:['5 sessions that never expire', '1 extra session each month on your signup date. Unused extras expire each month.', 'Up to 5 minutes per session. Voice and text share the same allowance.']},
+    /* 47 */ {enabled:false, name:'Practice', audience:'Practise on your own', rate:[399,9],
       features:['8 sessions each month', '10 minutes per session', 'For one person']},
-    {name:'Coach', audience:'Coach a team', rate:[699,15], seats:5,
-      features:['20 sessions per seat', '150 voice minutes per seat', 'Shared monthly allowance']},
-    {name:'Enterprise', audience:'Set organisation-wide terms', rate:'Custom',
+    /* 48 */ {enabled:false, name:'Coach', audience:'Coach a team', rate:[699,15], seats:5,
+      features:['Each seat adds 20 sessions and 150 voice minutes per month', 'Your team shares both allowances']},
+    /* 49 */ {enabled:false, name:'Enterprise', audience:'Set organisation-wide terms', rate:'Custom',
       features:['Discuss single sign-on', 'Agree on workspace access', 'Set usage limits with our team']},
   ],
   vitalis: [
-    {name:'Watch', audience:'Monitor essential services', rate:[299,5],
+    /* 50 */ {enabled:false, name:'Watch', audience:'Monitor essential services', rate:[299,5],
       features:['10 monitors', 'Checks every 2 minutes']},
-    {name:'Respond', audience:'Check more services more often', rate:[999,19],
+    /* 51 */ {enabled:false, name:'Respond', audience:'Check more services more often', rate:[999,19],
       features:['50 monitors', 'Checks every minute']},
-    {name:'Enterprise', audience:'Set your monitoring requirements', rate:'Custom',
+    /* 52 */ {enabled:false, name:'Enterprise', audience:'Set your monitoring requirements', rate:'Custom',
       features:['Agree on the number of monitors', 'Choose check intervals with our team']},
   ],
 };
 
 export function visiblePlans(id: Product) {
-  return catalogue[id].filter(p => p.approval);
+  return catalogue[id].filter(plan => plan.enabled || review);
 }
 
 function Money({rates, units=1}: {rates:[number,number]; units?:number}) {
@@ -54,7 +54,7 @@ export function Plans({id, overview=false}: {id:Product; overview?:boolean}) {
       <div>
         <h2 id={heading+'-heading'}>{product} <small className="beta-label">Beta</small></h2>
         {overview && <p>{elevate ? 'For sales, support and people teams preparing for difficult conversations.' : 'For IT and operations teams responsible for websites, APIs and incident response.'}</p>}
-        <p>{elevate ? 'Start free, practise on your own or choose a paid plan for your team.' : 'Start a free trial, then choose a paid plan by monitor count and check frequency.'}</p>
+        <p>{elevate ? 'Start free. Choose a paid plan to practise more often or coach your team.' : 'Start a free trial, then choose a paid plan by monitor count and check frequency.'}</p>
       </div>
       {plans.some(p => Array.isArray(p.rate)) && <fieldset className="currencies">
         <legend>Monthly billing</legend>
@@ -65,11 +65,12 @@ export function Plans({id, overview=false}: {id:Product; overview?:boolean}) {
     {plans.length > 0 ? <>
       <div className="plan-grid">
         {plans.map(plan => {
-          const {name, rate, audience, features, approval, seats} = plan;
+          const {name, rate, audience, features, seats} = plan;
           const trial = !elevate && rate !== 'Custom';
           const self = rate === 'Free' || trial;
           return <article className="plan" key={name}>
             <h3>{name}</h3>
+            {!plan.enabled && <small className="preview-gap">Awaiting confirmation</small>}
             <p>{audience}</p>
             <div className="price">
               <strong>{Array.isArray(rate) ? <Money rates={rate}/> : rate}</strong>
@@ -82,19 +83,13 @@ export function Plans({id, overview=false}: {id:Product; overview?:boolean}) {
               {seats && Array.isArray(rate) && <li><b>{seats} seats minimum · <Money rates={rate} units={seats}/>/month</b></li>}
               {features.map(item => <li key={item}>{item}</li>)}
             </ul>
-            {!approval ? <small className="preview-gap">Awaiting confirmation</small> : Array.isArray(rate) && <small>{approval}</small>}
           </article>;
         })}
       </div>
       {team?.seats && Array.isArray(team.rate) && <SeatEstimate min={team.seats} rates={team.rate}/>}
-      {review && plans.some(p=>!p.approval) && <p className="plan-note">
-        {!elevate && '* SMS, WhatsApp and voice alerts use a separate prepaid balance. '}
-        <span className="preview-gap">[Tax inclusion awaiting confirmation]</span>
-      </p>}
     </> : <div className="plan-actions">
       <a className="btn" href={start}>{elevate ? 'Start free' : 'Start a free trial'} ↗</a>
-      <a href={info}>Ask about {product} pricing</a>
+      <a href={info}>Ask about pricing →</a>
     </div>}
-    {review && !plans.length && <p className="preview-gap">Plan details and pricing · Awaiting confirmation</p>}
   </section>;
 }

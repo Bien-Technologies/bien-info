@@ -13,9 +13,9 @@ export default function UptimeGuide() {
   return (
     <>
       <SearchTrail parent={['Bien Vitalis', '/vitalis/']} title={metadata.title} path={metadata.alternates.canonical} />
-      <Intro action={<a className="btn" href="#calculator">Calculate alert delay</a>} label="Buyer’s guide" title="How to test a website uptime monitor">
-        Looking for an UptimeRobot alternative? Test what happens when your website responds but
-        customers can’t sign in. Follow the alert from the first failed check to the person who confirms recovery.
+      <Intro action={<a className="btn" href="#calculator">Calculate alert delay</a>} beta label="Bien Vitalis · Buyer’s guide" title="How to test a website uptime monitor">
+        Test what happens when your website responds but
+        customers can’t sign in. Follow the alert from a failed check to the person who confirms recovery.
       </Intro>
       <div className="mint">
         <section className="editorial">
@@ -29,8 +29,8 @@ export default function UptimeGuide() {
         </section>
       </div>
       <List title="Follow the alert across a shift change" rows={[
-        { title: 'Measure the delay', detail: 'Record when the response changed, when the monitor detected it and when the alert arrived. The check interval describes only part of the wait.' },
-        { title: 'Test the backup route', detail: 'Agree on a test window with both responders. Leave the first alert unacknowledged and check who receives it after the escalation interval.' },
+        { title: 'Measure the delay', detail: 'Record when the response changed, when the monitor detected it and when the alert arrived. The check interval describes part of the wait.' },
+        { title: 'Test the backup route', detail: 'Agree on a test window with both responders. Leave the initial alert unacknowledged and check who receives it after the escalation interval.' },
         { title: 'Confirm recovery', detail: 'Restore the expected response. Ask the second responder to verify sign-in with a test account and compare that time with the recovery notification.' },
       ]} />
       <DelayCalculator />
@@ -46,6 +46,14 @@ export default function UptimeGuide() {
           </div>
         </section>
       </div>
+      <section className="editorial">
+        <h2>Questions to ask during a demo</h2>
+        <ul className="buyer-questions">
+          <li>Can you see why an alert was not sent?</li>
+          <li>Who is contacted if nobody responds?</li>
+          <li>Can you import your current monitors?</li>
+        </ul>
+      </section>
       <Closing title="See Bien Vitalis in a monitoring demo." href="/contact/?product=vitalis&type=demo" />
     </>
   );

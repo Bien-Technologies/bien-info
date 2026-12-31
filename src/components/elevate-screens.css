@@ -1,0 +1,66 @@
+section.walkthrough { max-width: 1100px; }
+.screen-step { margin-top: clamp(36px, 5vw, 76px); }
+.screen-step p { margin-top: 10px; }
+.screen-step .screen { margin-top: 24px; }
+.screen .zoom-image { display: block; }
+.brief-goals { display: none; }
+@media (min-width: 881px) {
+  main .intro section:has(.voice-practice) { grid-template-columns: minmax(0, 39%) minmax(0, 56%); gap: 5%; }
+  .intro:has(.voice-practice) h1 { overflow-wrap: anywhere; }
+}
+@media (max-width: 639px) {
+  .screen-scenario { display: none; }
+  .brief-goals { display: grid; gap: 12px; padding-inline-start: 1.4em; margin-top: 20px; }
+}
+
+body:has(dialog.zoom-view[open]) { overflow: hidden; }
+dialog.zoom-view {
+  width: min(96vw, 1960px);
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: clamp(10px, 1.2vw, 20px);
+  overflow: hidden;
+}
+dialog.zoom-view[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+}
+.zoom-tools { display: flex; flex-direction: row-reverse; justify-content: space-between; }
+.zoom-tools .zoom-toggle { display: none; }
+.zoom-tools button { min-height: 44px; padding: 8px 18px; cursor: pointer; font: inherit; }
+dialog.zoom-view .zoom-stage {
+  padding: 0;
+  margin: 0;
+  max-height: none;
+  min-height: 0;
+  overflow: hidden;
+}
+dialog.zoom-view .zoom-stage picture {
+  display: block;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+dialog.zoom-view .zoom-stage img {
+  width: 100%;
+  height: auto;
+  max-height: max(1px, calc(96dvh - 175px));
+  object-fit: contain;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+dialog.zoom-view p { margin: 0; }
+@media (max-width: 639px) {
+  .zoom-tools .zoom-toggle { display: inline-flex; }
+  dialog.zoom-view .zoom-stage { overflow-y: auto; }
+  dialog.zoom-view .zoom-stage img { max-height: none; }
+  dialog.zoom-view .zoom-stage[data-zoom='true'] { overflow: auto; max-height: 62dvh; }
+  dialog.zoom-view .zoom-stage[data-zoom='true'] img { width: 300%; max-width: none; }
+  .zoom-stage:focus-visible { outline-offset: -3px; }
+}

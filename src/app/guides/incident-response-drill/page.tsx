@@ -20,7 +20,7 @@ export default function Drill() {
   return <>
     <SearchTrail parent={['Bien Vitalis', '/vitalis/']} title={title} path={path} />
     <div className="mint"><section className="workshop-lead">
-      <div><a className="link" href="/vitalis/">← Bien Vitalis</a>
+      <div><a className="link" href="/vitalis/">← Bien Vitalis</a> <small className="beta-label">Beta</small>
         <h1>{title}</h1><p>Assign a responder, a facilitator and a communications lead. Read one event at a time.
         Use a test channel and fictional orders. All times below are examples.</p></div>
       <figure className="turn-map incident"><figcaption>Example timeline</figcaption>

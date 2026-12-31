@@ -1,3 +1,4 @@
+import { ProductDetail } from '@/components/ProductFeatures';
 import { RecordingNotice, scoring } from '@/components/ElevateScreens';
 import { AgentReview } from '@/components/Agents';
 import { Intro, Closing } from '@/components/Editorial';
@@ -57,11 +58,11 @@ export default function Security() {
         Provider settings and review policies can vary by workspace.
       </Intro>
       <section className="jump" id="matrix-heading" aria-label="Review topics">
-        {['AI agents', 'Access', 'Customer data', 'Architecture', 'AI providers', 'Records', 'Human approval'].map(
+        {['AI agents', 'Access', 'Customer data', 'AI providers', 'Records', 'Human approval'].map(
           (label, i) => (
             <a
               key={label}
-              href={'#' + ['agents', 'access', 'data', 'architecture', 'providers', 'records', 'approval'][i]}
+              href={'#' + ['agents', 'access', 'data', 'providers', 'records', 'approval'][i]}
             >
               {label}
             </a>
@@ -77,37 +78,11 @@ export default function Security() {
           <p>Both products are in beta. Check important AI feedback before acting on it.</p>
         </div>
       </section>
+      <ProductDetail id={36} />
+      <ProductDetail id={37} />
+      <span id="architecture" />
       {topics.map(([heading, e, v], i) => (
         <div key={heading}>
-          {i === 2 && (
-            <div className="wash" id="architecture">
-              <section id="arch-heading" className="flow">
-                <h2 id="flow-heading">How data flows to an external provider</h2>
-                <p>
-                  When a product uses an external AI provider, it sends a request outside the customer
-                  workspace and receives a response. Elevate and Vitalis use separate request paths.
-                </p>
-                {['Bien Elevate', 'Bien Vitalis'].map((name, index) => (
-                  <div className="lane" key={name}>
-                    <strong>{name}</strong>
-                    <div>
-                      <b>Customer workspace</b>
-                      <span>{index ? 'Incident records' : 'Practice records'}</span>
-                    </div>
-                    <span className="exchange">Request and response</span>
-                    <div>
-                      <b>External AI provider</b>
-                      <span>When configured</span>
-                    </div>
-                  </div>
-                ))}
-                <p>
-                  The diagram shows request flow only. Confirm the provider and processing location for the
-                  deployment under review.
-                </p>
-              </section>
-            </div>
-          )}
           <section className="review" id={['access', 'data', 'providers', 'records', 'approval'][i]}>
             <h2>{heading}</h2>
             <div className="pair">

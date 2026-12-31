@@ -22,11 +22,11 @@ Use development for commits and pushes. Publishing the corporate site from main 
 3. A pricing enquiry opens /contact/?type=information&product=elevate or the equivalent vitalis link. Preserve only a recognised, released plan for that product. A demo uses type=demo and lasts 20 minutes. A pilot uses type=pilot. None of these forms starts a subscription or takes payment.
 4. The hosting setting supplies the Web3Forms key. A successful HTTP response and service acknowledgement are both required before clearing the form. On failure retain the answers, allow a retry and offer the sales email. Service acceptance alone does not prove inbox delivery.
 5. The product handles checkout, subscription changes and entitlement checks. Before releasing prices, match each offer to its actual billing code, published price book, currency, billing period, seat rules, included usage, tax treatment, effective date and verified checkout. An operator publishes the price book following review. A website change alone cannot change a subscription.
-6. Set the individual plan approval in Plans.tsx only after sign-off. Check both currencies and all calls to action. Verify that unapproved terms stay out of HTML, search, image captions and structured data. If approval is withdrawn, turn the affected offer off and rebuild.
+6. Switch on each approved offer in Plans.tsx after sign-off. Check both currencies, the seat estimate, all actions and the plan passed to the contact form. Review mode displays pending offers. Keep the production export free of pending offers.
 
 ## Subscription model
 
-**Confirmed for the corporate website.** Elevate has a free entry point and paid options. Vitalis has a free trial and paid options. Pilot terms are independent. Keep prices, usage limits, trial lengths and costs out of both builds until confirmed. Review pages may label decisions awaiting confirmation. Do not calculate a draft quote.
+See the numbered commercial decisions below. The underlying product records document different implementation names. Verify the actual checkout before enabling a plan.
 
 **Elevate product decision record.** See course-forge-workspace/.cursor/plans/elevate_subscription_model_20261228.plan.md, especially the applied changes and subsequent corrections. The record describes the following model. Verify the active deployment and price book before quoting it.
 
@@ -42,11 +42,11 @@ Paid seat changes go through the application minimum check. The licence ledger r
 
 **Vitalis product decision record.** See course-forge-workspace/.cursor/plans/network_monitor_welcome_signup_scope_20261120.plan.md and the seat correction in nm_roleplay_plan_pricing_benchmark_20261122.plan.md. The self-service route creates a workspace for a product-specific trial. Enterprise enquiries go to sales. Monitor count and check interval guide plan selection. Treat responder licences separately from monitor allowances. Verify trial expiry, payment requirements, notification charges and account access with the current product owner before publication.
 
-**Unreconciled corporate drafts.** The earlier website draft used Explore, Practice, Coach and Enterprise for Elevate, and Watch, Respond and Enterprise for Vitalis. The draft offered monthly INR and USD pricing, a free session allowance and a team seat calculator. Its free allowance, individual tier and team names do not match the product record above. Do not map them by position or publish their draft rates. The proposed Vitalis alert balance also needs confirmation. No annual discount, automatic charge, cancellation, renewal, refund or tax policy is approved for website copy.
+The commercial tiers below supersede earlier website proposals. The product records above describe implementation and do not replace these decisions.
 
 ## Outstanding decisions
 
-- Approve each plan name, price, currency, interval, limits and tax treatment, plus trial length and the handling of separately billed alerts.
+- Confirm which plan cards may be published and verify checkout, tax treatment and trial terms. Do not advertise channels or rates for prepaid alerts.
 - Approve the practice coach, feedback assistant, scenario assistant, custom agents, voice recording notice and Vitalis incident drafting separately. Only the roleplay partner is confirmed. Practice is scored automatically and a person decides when review is required.
 - Approve Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati and Kannada separately for Elevate. The published languages are English, French, German, Spanish and Arabic.
 - Confirm pilot length, cost, places, support, reply time, permitted data and exit process individually.
@@ -78,3 +78,37 @@ Proposed wording for a later approval, contingent on actual provider behaviour:
 > We count visits to our product sites from this website, use of guides and successful online enquiries. We use these totals to improve the website. Measurement events exclude the contents of enquiry forms and practice responses.
 
 Before activation identify the provider, processing locations, data fields, retention, legal basis and any required consent controls. Recheck the wording and obtain separate approval. The website privacy notice describes the current site only.
+
+## Beta pricing and sign-off · 1 January 2027
+
+The owner's subscription answers set the commercial model below. The later website brief places the plan details behind review switches. Publication and checkout are separate decisions. The public website offers Elevate free entry and paid plans, and a Vitalis free trial followed by paid plans. Do not offer Pulse. Keep price figures, limits, tax claims and trial length out of release content pending sign-off.
+
+| ID | Offer | India per month | Global per month | Allowance |
+| --- | --- | --- | --- | --- |
+| 46 | Elevate Explore | Free | Free | Five lifetime sessions of up to five minutes shared by text and voice. Add one on the monthly signup anniversary. Unused extras expire, the original five remain. |
+| 47 | Elevate Practice | ₹399 | US$9 | One person, eight ten-minute sessions monthly. |
+| 48 | Elevate Coach | ₹699 per seat | US$15 per seat | Five seats minimum (₹3,495 or US$75). Each seat adds 20 sessions and 150 voice minutes to the shared monthly pool. |
+| 49 | Elevate Enterprise | Quote | Quote | Agree access, usage and custom terms. SSO is subject to review. |
+| 50 | Vitalis Watch | ₹299 | US$5 | 10 monitors, checks every 120 seconds. |
+| 51 | Vitalis Respond | ₹999 | US$19 | 50 monitors, checks every 60 seconds. |
+| 52 | Vitalis Enterprise | Quote | Quote | Agree monitor coverage and check intervals. |
+
+Beta subscriptions are monthly. The annual option and advanced team tier were withdrawn. Vitalis Respond supersedes the 100-monitor draft. Record the Vitalis wallet as a product decision, without claiming availability on the site. Email and supported integrations are intended to be included. SMS, WhatsApp and calls share one prepaid currency balance across channels, with deductions by channel and destination. Show history and remaining alert estimates in the product. Purchased credit does not expire. Use manual top-ups and low-balance reminders during beta. Automatic top-up is a later option. Publish no channel rates.
+
+The pricing page compares both products side by side on desktop. Each overview and product page uses the same catalogue. Switches 46–52 control plan details independently, defaulting off. Review shows pending terms, INR and USD and a Coach estimate. Contact links carry the product, request type and eligible plan. Signup, trial, enquiry and pilot application are distinct from payment. Before enabling a paid offer, reconcile the billing code, tax treatment, customer-facing terms, checkout and actual entitlements. No billing code or live charge changed.
+
+Release checks cover switches 1–45 for product details, responsible AI, agents and languages. Pilot entries 53–59 require an approved answer as well as a switch. Without answers, show the two product plan links. English, French, German, Spanish and Arabic are public. The seven additional languages are Elevate beta options under review.
+
+### Clean build evidence
+
+The shared frontend checkout at 46139e225 used pnpm 12.10.0 with 30 dependency directories moved aside, a frozen lockfile and a reusable package cache. Both standalone apps passed their standard production build without a preview plugin. Playwright verified 42 interactive states at 360, 768 and 1440 pixels in light and dark themes with reduced motion. The full-page captures include both footers. The browser tests simulated session options. This is evidence for that local dependency revision, which differed from the earlier remote toolkit pin 28329b869. No unrelated frontend commits were published.
+
+### Mobile welcome pages and release checks · 1 January 2027
+
+Both standalone pages share bien-course-forge-frontend. Development commit b2f94d133 keeps the brand and menu trigger in one row at 320, 360 and 768 px (61 px high). Vitalis also uses the compact layout at 1024 px. The expanded navigation supports keyboard use, Escape, focus return and dismissal on section selection. Elevate footer links now have a navy background.
+
+Both app builds passed again after the header changes. Elevate passed 19 focused tests and Vitalis passed 17. Chromium verified both menus at five widths through 1440 px and 42 interactive states in the full-page light and dark captures. Session settings were simulated. The four shipped files match the tested files byte for byte. The shared checkout also had unrelated local commits that were excluded from this push.
+
+### Corporate site checks
+
+The release and review builds verified 38 canonical pages and 24 scenario links. The release browser pass covered 456 page, width and theme combinations. A separate forced-colour check found missing button borders, then passed on all 38 pages with corrected CSS. The review calculator passed INR and USD pricing, four-seat rejection, fifteen-seat totals and Coach enquiry routing on desktop and mobile. A final CSS pass aligned review labels and filled the last tablet row on Vitalis. Contact testing used simulated responses. Accessibility automation does not certify WCAG conformance. No live transactions, form submissions or deployments were made.

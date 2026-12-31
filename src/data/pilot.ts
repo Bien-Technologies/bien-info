@@ -1,7 +1,11 @@
+import { productApprovals } from './productApprovals';
+
 export const elevateLanguages = ['English', 'French', 'German', 'Spanish', 'Arabic'];
 export const vitalisLanguages = [...elevateLanguages];
 const releases:Record<string,boolean> = {
-  Hindi:false, Bengali:false, Tamil:false, Telugu:false, Marathi:false, Gujarati:false, Kannada:false,
+  Hindi: productApprovals[39], Bengali: productApprovals[40], Tamil: productApprovals[41],
+  Telugu: productApprovals[42], Marathi: productApprovals[43], Gujarati: productApprovals[44],
+  Kannada: productApprovals[45],
 };
 export const pendingLanguages = Object.keys(releases).filter(name => !releases[name]);
 export const betaLanguages = Object.keys(releases).filter(name => releases[name] || process.env.NEXT_PUBLIC_REVIEW_GAPS === 'true');

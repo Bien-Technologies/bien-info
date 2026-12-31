@@ -1,3 +1,4 @@
+import { ProductHighlights, ProductFeatures } from '@/components/ProductFeatures';
 import { screensReady, Walkthrough, VoicePractice } from '@/components/ElevateScreens';
 import { Agents } from '@/components/Agents';
 import { Plans } from '@/components/Plans';
@@ -31,8 +32,10 @@ export default function Solutions() {
         Employees can rehearse a pricing discussion, respond to a complaint or prepare for a performance
         review with Bien Elevate.
       </Intro>
+      <ProductHighlights product="elevate" />
       <Walkthrough />
       <Agents />
+      <ProductFeatures product="elevate" />
       <div className="rose">
         <section className="spot">
           <div>

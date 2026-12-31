@@ -1,6 +1,6 @@
 import { ScreenShot, scoring } from '@/components/ElevateScreens';
 import { Closing, Intro } from '@/components/Editorial';
-import { scripts, pendingLanguages, betaLanguages, listLanguages, review, vitalisLanguages } from '@/data/pilot';
+import { pendingLanguages, betaLanguages, listLanguages, vitalisLanguages } from '@/data/pilot';
 
 const url = '/beta-pilot/';
 const title = 'Enterprise beta pilot for Elevate and Vitalis';
@@ -10,15 +10,15 @@ export const metadata = {
   openGraph: { type: 'website', siteName: 'Bien Technologies', url, title, description, images: ['/og/bien-enterprise.png'] },
 };
 const terms = [
-  {name:'Pilot length', enabled:false, answer:''},
-  {name:'Pilot cost', enabled:false, answer:''},
-  {name:'Number of places', enabled:false, answer:''},
-  {name:'Support', enabled:false, answer:''},
-  {name:'Reply time', enabled:false, answer:''},
-  {name:'What data can we use?', enabled:false, answer:''},
-  {name:'How can we leave the pilot?', enabled:false, answer:''},
+  /* 53 */ {name:'Pilot length', enabled:false, answer:''},
+  /* 54 */ {name:'Pilot cost', enabled:false, answer:''},
+  /* 55 */ {name:'Number of places', enabled:false, answer:''},
+  /* 56 */ {name:'Support', enabled:false, answer:''},
+  /* 57 */ {name:'Reply time', enabled:false, answer:''},
+  /* 58 */ {name:'What data can we use?', enabled:false, answer:''},
+  /* 59 */ {name:'How can we leave the pilot?', enabled:false, answer:''},
 ];
-const visibleTerms = terms.filter(term=>review || (term.enabled && term.answer));
+const visibleTerms = terms.filter(term=>term.enabled && term.answer.trim());
 const apply = '/contact/?type=pilot';
 
 export default function BetaPilot() {
@@ -31,22 +31,20 @@ export default function BetaPilot() {
       <div className="wash">
         <section className="review">
           <h2>Who it’s for and what you can try</h2>
-          <div className="screen-row">
+          <div className="pilot-products">
             <div className="copy">
               <h3>Bien Elevate <small className="beta-label">Beta</small></h3>
               <p>Sales, support and people teams can practise a pricing discussion, a repeat complaint or a feedback conversation with AI. Review the feedback and try another approach.</p>
               <p>{scoring}</p>
               <a href="/solutions/">Explore Elevate use cases →</a>
             </div>
-            <ScreenShot name="feedback" />
-          </div>
-          <div className="screen-row">
-            <h3>Bien Vitalis <small className="beta-label">Beta</small></h3>
             <div className="copy">
+              <h3>Bien Vitalis <small className="beta-label">Beta</small></h3>
               <p>IT and operations teams can check a website or API, follow an alert to the person on call and review how the team responds to an incident.</p>
               <a href="/vitalis/">Explore Vitalis uptime monitoring →</a>
             </div>
           </div>
+          <ScreenShot name="feedback" />
         </section>
       </div>
       <section className="editorial">
@@ -58,15 +56,15 @@ export default function BetaPilot() {
         </div>
       </section>
       <div className="wash">
-        <section className="review" id="pricing">
-          <h2>{terms[1].enabled && terms[1].answer ? 'Plans and pilot costs' : 'Product plans'}</h2>
-          <div className="pair">
+        <section className="review pilot-pricing" id="pricing" aria-label="Product plans">
+          {visibleTerms.length > 0 && <h2>Product plans and pilot terms</h2>}
+          <div className="pilot-links">
             <a href="/solutions/#pricing">Bien Elevate plans →</a>
             <a href="/vitalis/#pricing">Bien Vitalis plans →</a>
           </div>
           {visibleTerms.length > 0 && <dl className="pilot-plans">
-            {visibleTerms.map(({name,enabled,answer}) =>
-              <div key={name}><dt>{name}</dt><dd>{enabled && answer ? answer : <span className="preview-gap">Awaiting confirmation</span>}</dd></div>)}
+            {visibleTerms.map(({name,answer}) =>
+              <div key={name}><dt>{name}</dt><dd>{answer}</dd></div>)}
           </dl>}
         </section>
       </div>
@@ -88,7 +86,7 @@ export default function BetaPilot() {
             <p><a href="/responsible-ai/">Review security and human approval →</a></p>
             <h3>Which languages are available?</h3>
             <p>Both products support {listLanguages(vitalisLanguages)}.</p>
-            {betaLanguages.length > 0 && <ul>{betaLanguages.map(name => <li key={name}>Bien Elevate · <span lang={scripts[name][0]}>{scripts[name][1]}</span> (Beta){pendingLanguages.includes(name) && ' · Awaiting confirmation'}</li>)}</ul>}
+            {betaLanguages.length > 0 && <p>Bien Elevate also supports {listLanguages(betaLanguages)} (Beta). {betaLanguages.some(name => pendingLanguages.includes(name)) && <span className="preview-gap">Awaiting confirmation</span>}</p>}
           </div>
         </section>
       </div>
