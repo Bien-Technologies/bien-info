@@ -1,179 +1,219 @@
 import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
-import { VITALIS_NOT_IN_SCOPE } from '@/data/site';
-import { MagneticButton } from '@/components/MagneticButton';
-import { VitalisExplorer } from '@/components/VitalisExplorer';
-import { CopyEmailAction } from '@/components/CopyEmailAction';
-import { ProductBrandLogo } from '@/components/ProductBrandLogo';
-import { ArrowRightIcon } from '@/components/Icons';
+import { SITE, contactHref } from '@/data/site';
+import { SectionHead, CtaBand, Faq } from '@/components/Blocks';
+import { VitalisDemo } from '@/components/VitalisDemo';
+
+const description =
+  'Monitor websites, APIs and service endpoints, route alerts to on-call teams and coordinate incident communications with Bien Vitalis.';
 
 export const metadata: Metadata = {
-  title: 'Bien Vitalis: Intelligent monitoring and uptime reliability',
-  description:
-    'Website, portal, SSL/TLS, domain and uptime monitoring from multiple locations, with alerting, on-call, incidents, maintenance, status pages and SLOs in one place.',
-  alternates: { canonical: 'https://bientechnologies.com/vitalis/' },
+  title: 'Bien Vitalis: service monitoring and incident management',
+  description,
+  alternates: { canonical: `${SITE.domain}/vitalis/` },
 };
 
-const THREE_STEPS = [
-  {
-    num: '01',
-    title: 'Watch',
-    desc: 'Check websites, portals, multi-step APIs, TCP, DNS, ICMP, SSL/TLS certificates and domain renewals from multiple locations and private probes.',
-  },
-  {
-    num: '02',
-    title: 'Alert',
-    desc: 'Confirm failures by quorum and re-checks, then route grouped alerts through on-call schedules, overrides and escalation policies.',
-  },
-  {
-    num: '03',
-    title: 'Communicate',
-    desc: 'Run incident timelines, maintenance windows, change freezes, postmortems, public or private status pages and SLO reports from one workspace.',
-  },
+const SECTIONS = [
+  ['overview', 'Overview'],
+  ['monitoring', 'Monitoring'],
+  ['alerting', 'Alerting and on-call'],
+  ['incidents', 'Incidents'],
+  ['status', 'Status pages'],
+  ['reporting', 'Reporting and automation'],
+  ['integrations', 'Integrations'],
+  ['faq', 'Questions'],
 ] as const;
+
+const CAPABILITIES = [
+  {
+    id: 'monitoring',
+    title: 'Monitoring and checks',
+    intro: 'Watch services from the outside, including from probes inside your own network.',
+    items: [
+      'HTTP/1.1, keyword, TCP, UDP, DNS and ICMP checks',
+      'WebSocket, gRPC health, SMTP, IMAP, POP3, SFTP and NTP checks',
+      'Multi-step API checks and heartbeat monitoring',
+      'TLS certificate, domain expiry, DNS change and DNSSEC monitoring',
+      'Confirmation re-checks, with quorum across probe locations when more than one is deployed',
+      'A basic server agent for CPU, memory, disk and network',
+    ],
+  },
+  {
+    id: 'alerting',
+    title: 'Alerting and on-call',
+    intro: 'Route a confirmed problem to the person who is responsible for it.',
+    items: [
+      'On-call schedules, overrides and escalation',
+      'Grouping and de-duplication to reduce repeated alerts',
+      'Email, web push, Slack, Microsoft Teams and signed webhooks, once configured',
+      'SMS and voice paging with a supported provider and verified numbers',
+    ],
+  },
+  {
+    id: 'incidents',
+    title: 'Incident management',
+    intro: 'Keep one record of what happened and who did what.',
+    items: [
+      'Severity, timeline and major-incident mode',
+      'Maintenance windows, change freezes and change approvals',
+      'Downtime ledger and postmortems',
+      'AI summaries and update drafts that a person reviews, where an AI provider is configured',
+    ],
+  },
+  {
+    id: 'status',
+    title: 'Status pages and communications',
+    intro: 'Tell customers what is affected and what happens next.',
+    items: [
+      'Public status pages with components and incident updates',
+      'Custom domains and static snapshots for public pages, with a supported delivery setup',
+      'Subscriber notifications once mail delivery is configured',
+    ],
+  },
+  {
+    id: 'reporting',
+    title: 'Reporting and automation',
+    intro: 'Measure reliability and manage configuration as code.',
+    items: [
+      'Service level objectives with burn-rate tracking',
+      'Uptime history and SLA reports in PDF',
+      'Command-line tool and Terraform provider covering part of the configuration',
+      'MCP access for AI assistants: read tools, and changes proposed for a person to approve',
+    ],
+  },
+];
+
+const FAQS = [
+  { q: 'What can Vitalis monitor?', a: 'Websites, APIs and network endpoints, TLS certificates, domains, DNS records, scheduled jobs through heartbeats, and basic server resources.' },
+  { q: 'Does it check HTTP/2 or HTTP/3?', a: 'The HTTP monitor uses HTTP/1.1. HTTP/2 verification of a page belongs to the browser-check runner, which needs separate setup. HTTP/3 checks are not available.' },
+  { q: 'How are false alerts reduced?', a: 'A failed check is re-checked before alerting. With probes in several locations you can also require agreement between them.' },
+  { q: 'Can a status page be private?', a: 'Private pages are not shown to anonymous visitors. Password or single sign-on access to a status page is not available today.' },
+  { q: 'What is outside its scope?', a: 'Vitalis is not an application performance monitoring, distributed tracing, log aggregation, general metrics, real-user monitoring or SNMP network management tool.' },
+];
 
 export default function VitalisPage() {
   return (
     <>
-      <section className="sub-hero" aria-labelledby="vitalis-heading">
-        <div className="container-x sub-hero-grid">
+      <section className="page-hero" aria-labelledby="vitalis-heading">
+        <div className="wrap split is-wide-right is-center">
           <div>
-            <div style={{ marginBottom: '18px' }}>
-              <ProductBrandLogo product="vitalis" variant="light" height={44} eager />
-            </div>
-            <span className="line-eyebrow">Intelligent monitoring · Uninterrupted reliability</span>
-            <h1 id="vitalis-heading" className="display sub-hero-title">
-              Downtime happens. <span className="iris">Know quickly.</span>
+            <img className="product-logo" src="/brand/vitalis-logo.png" alt="Bien Vitalis" width={132} height={52} />
+            <span className="kicker is-vitalis">Digital Service Monitoring &amp; Incident Management</span>
+            <h1 id="vitalis-heading" className="h-page">
+              Visibility into service health. Clarity during incidents.
             </h1>
-            <p className="sub-hero-lede">
-              Website, portal, SSL/TLS, domain and uptime monitoring for teams that need to know first, with alerting, on-call, incidents, maintenance, status pages and SLOs in one place.
+            <p className="lede">
+              Monitor websites, APIs and critical service endpoints, route actionable alerts to on-call
+              teams and coordinate incident communications from one workspace.
             </p>
-            <div className="hero-actions">
-              <MagneticButton href="/contact/?product=vitalis" label="See Bien Vitalis in action" />
-              <Link className="btn-pill-outline" href="/platform/">
-                Inspect shared platform
+            <div className="actions">
+              <Link className="btn btn-primary" href={contactHref({ product: 'vitalis', type: 'demo' })}>
+                Request a demo
               </Link>
+              <a className="btn btn-secondary" href="#overview">
+                Explore product capabilities
+              </a>
             </div>
           </div>
-
-          <div className="sub-hero-art" style={{ background: 'var(--vitalis-dark)', padding: '12px' }}>
-            <img
-              src="/art/vitalis/pulse.webp"
-              alt="Bien Vitalis heartbeat trace monitoring website and portal uptime"
-              width={1920}
-              height={800}
-              style={{ borderRadius: '18px', mixBlendMode: 'normal', maxHeight: '280px', width: '100%', objectFit: 'cover' }}
-              loading="eager"
-            />
-          </div>
+          <VitalisDemo />
         </div>
       </section>
 
-      {/* The problem & three steps */}
-      <section className="section">
-        <div className="container-x">
-          <div className="section-head-center" data-reveal>
-            <span className="center-eyebrow">Is it down, or is it just you</span>
-            <h2 className="display section-title">
-              Watch, alert and <span className="iris">communicate clearly.</span>
-            </h2>
-            <p className="section-lede">
-              A customer reports an outage before your team sees it. A certificate expires unnoticed. Nobody knows who is on call. Bien Vitalis connects every step from detection to status update.
-            </p>
-          </div>
-
-          <div className="cards-3" data-reveal>
-            {THREE_STEPS.map((step) => (
-              <article key={step.num} className="info-card is-tinted">
-                <span className="mono" style={{ fontSize: '12px', color: 'var(--brand-deep)', letterSpacing: '0.1em' }}>
-                  STEP {step.num}
-                </span>
-                <h3>{step.title}</h3>
-                <p>{step.desc}</p>
-              </article>
-            ))}
-          </div>
+      <nav className="section-tight ruled" aria-label="On this page">
+        <div className="wrap link-row" style={{ marginTop: 0 }}>
+          {SECTIONS.map(([id, label]) => (
+            <a key={id} className="link" href={`#${id}`}>
+              {label}
+            </a>
+          ))}
         </div>
-      </section>
+      </nav>
 
-      {/* Interactive 8-screen capability explorer */}
-      <section className="section section-soft" aria-labelledby="vitalis-cap-heading">
-        <div className="container-x">
-          <div className="section-head-center" data-reveal>
-            <span className="center-eyebrow">In product scope today</span>
-            <h2 id="vitalis-cap-heading" className="display section-title">
-              Every capability <span className="iris">under one roof.</span>
-            </h2>
-            <p className="section-lede">
-              Inspect checks, certificates, quorum probes, on-call rotations, incidents, status pages, SLOs and monitoring-as-code automation.
-            </p>
-          </div>
-
-          <VitalisExplorer />
-        </div>
-      </section>
-
-      {/* Honest scope boundaries */}
-      <section className="section" aria-labelledby="vitalis-not-heading">
-        <div className="container-x">
-          <div className="cards-2" data-reveal>
-            <article className="info-card">
-              <span className="mono" style={{ fontSize: '11.5px', color: 'var(--brand-deep)', letterSpacing: '0.08em' }}>
-                HONEST SCOPE BOUNDARIES
-              </span>
-              <h2 id="vitalis-not-heading" className="display" style={{ fontSize: '28px' }}>
-                What Bien Vitalis is not
-              </h2>
-              <p>
-                Saying plainly what a product leaves out saves engineering teams evaluation time. Bien Vitalis is focused strictly on external reliability and incident coordination:
-              </p>
-              <ul className="check-list">
-                {VITALIS_NOT_IN_SCOPE.map((item) => (
-                  <li key={item}>
-                    <span className="mono" style={{ color: 'var(--haze)' }}>
-                      &times;
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-
-            <article className="info-card is-tinted">
-              <span className="mono" style={{ fontSize: '11.5px', color: 'var(--brand-deep)', letterSpacing: '0.08em' }}>
-                AUTOMATION &amp; AI ASSISTANTS
-              </span>
-              <h2 className="display" style={{ fontSize: '28px' }}>
-                OpenAPI, CLI, Terraform and MCP
-              </h2>
-              <p>
-                Keep monitors, escalation policies and status components versioned alongside your infrastructure. Import existing rotations from Opsgenie and Grafana OnCall, display live operations on TV and web wallboards, and connect AI assistants cleanly through the Bien Vitalis MCP server.
-              </p>
-              <div style={{ marginTop: 'auto', paddingTop: '14px' }}>
-                <Link className="inline-link arrow-right" href="/platform/">
-                  Read shared platform details
-                  <ArrowRightIcon size={14} />
-                </Link>
-              </div>
-            </article>
-          </div>
-
-          <div className="contact-card" style={{ marginTop: '44px' }} data-reveal>
+      <section className="section warm" id="overview" aria-labelledby="overview-heading">
+        <div className="wrap">
+          <SectionHead title="One workspace for the whole incident" id="overview-heading">
+            Teams often run separate tools for checks, paging and status updates. Vitalis keeps them
+            together so the facts follow the incident.
+          </SectionHead>
+          <div className="columns">
             <div>
-              <span className="line-eyebrow">Send us a message to start</span>
-              <h2 className="display contact-card-title">
-                See Bien Vitalis <span className="iris">in action.</span>
-              </h2>
-              <p className="contact-card-copy">
-                Tell us which websites, portals, APIs or domains matter most to your team and we will arrange a direct walkthrough.
-              </p>
+              <h3 className="h-item">Detect</h3>
+              <p>Scheduled checks from probes you choose, with re-checks before anyone is alerted.</p>
             </div>
-            <CopyEmailAction subject="Bien Vitalis demo" />
+            <div>
+              <h3 className="h-item">Respond</h3>
+              <p>On-call routing, escalation and a shared incident timeline.</p>
+            </div>
+            <div>
+              <h3 className="h-item">Communicate</h3>
+              <p>Status page updates and a written record for the review afterwards.</p>
+            </div>
           </div>
         </div>
       </section>
+
+      <section className="section" aria-label="Product capabilities">
+        <div className="wrap rows">
+          {CAPABILITIES.map((c) => (
+            <div key={c.id} id={c.id}>
+              <h2 className="h-sub">{c.title}</h2>
+              <div>
+                <p>{c.intro}</p>
+                <ul className="bullets is-vitalis">
+                  {c.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section cool" id="integrations" aria-labelledby="integrations-heading">
+        <div className="wrap">
+          <SectionHead title="Technical integrations" id="integrations-heading">
+            Confirm the integrations you depend on during evaluation. Several need provider or network
+            configuration.
+          </SectionHead>
+          <div className="columns">
+            <div>
+              <h3 className="h-item">APIs and code</h3>
+              <p>REST API described with OpenAPI, command-line tool, Terraform provider and signed webhooks.</p>
+            </div>
+            <div>
+              <h3 className="h-item">Migration</h3>
+              <p>Importers for on-call configuration from Opsgenie and Grafana OnCall.</p>
+            </div>
+            <div>
+              <h3 className="h-item">Access and network</h3>
+              <p>Workspace roles from viewer to administrator, private probes, a published probe address list and protections against server-side request forgery.</p>
+            </div>
+          </div>
+          <div className="link-row">
+            <Link className="link" href={contactHref({ product: 'vitalis', type: 'technical' })}>
+              Request a technical evaluation
+            </Link>
+            <Link className="link" href="/platform/">
+              Review the architecture
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="faq" aria-labelledby="faq-heading">
+        <div className="wrap split is-wide-right">
+          <SectionHead title="Frequently asked questions" id="faq-heading" />
+          <Faq items={FAQS} />
+        </div>
+      </section>
+
+      <CtaBand
+        title="See Vitalis against your own services"
+        text="Tell us which services matter most and how your on-call team works today."
+        primary={['Request a demo', contactHref({ product: 'vitalis', type: 'demo' })]}
+      />
     </>
   );
 }
-

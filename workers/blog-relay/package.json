@@ -1,0 +1,15 @@
+{
+  "name": "bien-blog-relay",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250214.0",
+    "wrangler": "^3.109.0"
+  },
+  "dependencies": {
+    "@sanity/webhook": "^4.0.4"
+  }
+}

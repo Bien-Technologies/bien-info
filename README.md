@@ -1,6 +1,6 @@
 # Bien Technologies website
 
-The marketing website for Bien Technologies and its products: **Bien Skilluna** (workforce learning and verified skills), **BienElevate** (AI voice roleplay) and **Bien Vitalis** (uptime monitoring).
+The marketing website for Bien Technologies and its products: **BienElevate** (AI voice roleplay) and **Bien Vitalis** (uptime monitoring).
 
 Built with [Next.js 15](https://nextjs.org/) (App Router), React 19 and TypeScript, and exported as a fully static site.
 
@@ -48,7 +48,6 @@ nginx-redirects.conf   The same redirects for Nginx
 | Route | Page |
 |---|---|
 | `/` | Home |
-| `/skilluna/` | Bien Skilluna |
 | `/vitalis/` | Bien Vitalis |
 | `/platform/` | Shared platform |
 | `/solutions/` | All industry solutions |
@@ -58,10 +57,14 @@ nginx-redirects.conf   The same redirects for Nginx
 | `/contact/` | Contact |
 | `/privacy/` | Privacy policy (draft) |
 | `/accessibility/` | Accessibility statement (draft) |
+| `/blog/` | Insights & Ideas blog |
+| `/blog/<slug>/` | Blog article (Sanity CMS) |
 
 ## Editing content
 
 Most text lives in `src/data/site.ts` and `src/data/solutions.ts`, so you can update copy without touching components. A new entry in `solutions.ts` gets its own page automatically. If it appears in the home page industry tour, also add an icon for it in `src/components/IndustryMomentScene.tsx`.
+
+**Blog** content is managed in Sanity Studio — see [`docs/BLOG_CMS.md`](docs/BLOG_CMS.md). Starter draft outlines: [`docs/BLOG_STARTER_DRAFTS.md`](docs/BLOG_STARTER_DRAFTS.md).
 
 ## Animations
 
