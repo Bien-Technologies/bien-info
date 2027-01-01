@@ -3,7 +3,19 @@ import { getSolution } from '@/data/solutions';
 import { scenarioPath, industries, teamCases } from '@/data/workshops';
 import { Closing } from '@/components/Editorial';
 import { PracticeChoice } from '@/components/PracticeChoice';
-import { SearchTrail } from '@/components/SearchTrail';
+import { CaseBreadcrumb } from '@/components/SearchTrail';
+
+const reading: Record<string, [string,string]> = {
+  bfsi: ['collections-call-first-thirty-seconds', 'The opening of a collections call'],
+  insurance: ['roleplay-practice-that-feels-real', 'Realistic roleplay practice'],
+  automobile: ['roleplay-practice-that-feels-real', 'Realistic roleplay practice'],
+  education: ['roleplay-practice-that-feels-real', 'Realistic roleplay practice'],
+  aviation: ['new-hire-first-difficult-customer', 'Handling a difficult customer conversation'],
+  'sales-discovery': ['roleplay-practice-that-feels-real', 'Realistic roleplay practice'],
+  'customer-support': ['new-hire-first-difficult-customer', 'Handling a difficult customer conversation'],
+  onboarding: ['new-hire-first-difficult-customer', 'A new hire’s first difficult customer'],
+  'manager-feedback': ['feedback-conversation-managers-postpone', 'The feedback conversation managers postpone'],
+};
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -31,10 +43,11 @@ export async function generateMetadata({params}: Props) {
 
 export default async function Workshop({params}: Props) {
   const {team, industry, parent, content, path} = workshop((await params).slug);
+  const article = reading[team?.slug ?? parent.slug];
   const back = '/solutions/' + parent.slug + '/';
   return (
     <>
-      <SearchTrail parent={[parent.name, back]} path={path} title={content.title} />
+      <CaseBreadcrumb path={path} title={content.title} />
       <div className="rose">
         <section className="workshop-lead">
           <div>
@@ -101,7 +114,8 @@ export default async function Workshop({params}: Props) {
           <a key={item.slug} href={scenarioPath('enterprise-teams', i)}>
             {getSolution('enterprise-teams')!.scenarios[i].title} →
           </a>)}
-        <a href="/solutions/">All industries →</a>
+        <a href="/solutions/">Bien Elevate →</a>
+        {article && <a href={'/blog/' + article[0] + '/'}>{article[1]} →</a>}
       </section>
       <Closing title="See how to create a practice session for your team." href={'/contact/?product=elevate&type=demo&industry=' + parent.slug} />
     </>

@@ -1,0 +1,72 @@
+.mast-nav { position:relative }
+.mast-nav .use-case-menu { position:static }
+.product-menu:has([aria-current]) > button { text-decoration:underline; text-underline-offset:6px }
+#use-case-links:not([hidden]) {
+  position:absolute; top:calc(100% - 8px); right:0; z-index:12;
+  width:min(100%,920px); display:grid; grid-template-columns:1.25fr 1fr 1fr;
+  gap:16px; padding:24px 28px 12px;
+  background:var(--surface); border:1px solid var(--line-2); border-radius:16px;
+  box-shadow:var(--menu-shadow);
+}
+#use-case-links strong { display:block; padding:6px 10px 12px; color:var(--heading); font-size:19px }
+#use-case-links a { display:flex; align-items:center; padding:8px 10px; min-height:44px; border-radius:6px; font-size:17px }
+#use-case-links a:is(:hover,:focus-visible,[aria-current]) { background:var(--blue-soft) }
+#use-case-links>a { grid-column:1/-1; border-top:1px solid var(--line); gap:10px }
+.foot .footer-groups { display:grid; grid-template-columns: .85fr 1.2fr 1.1fr 1fr; align-items:start; gap:24px }
+.footer-groups h2 { font-size:21px; margin-bottom:12px }
+.foot .footer-groups a { display:block; width:fit-content; font-size:16px; line-height:1.4; padding:5px 0 }
+.case-trail { width:var(--grid); margin:24px auto; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:16px }
+.industry-strip,.el-page section.industry-strip { padding-block:32px; border-bottom:1px solid var(--line) }
+.industry-heading,.industry-strip nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px 24px }
+.industry-heading { justify-content:space-between; margin-bottom:20px }
+.industry-heading h2,.el-page .industry-heading h2 { margin:0; font-size:clamp(28px,2.55vw,38px) }
+.industry-strip nav { margin-top:18px }
+.industry-strip a { font-size:17px }
+.industry-tiles,.case-cards { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px }
+.industry-tiles img,.case-cards img { width:100%; height:auto; border-radius:12px; margin-bottom:10px }
+.industry-tiles a { line-height:1.3 }
+.industry-tiles a:hover img { box-shadow:var(--menu-shadow) }
+.case-hub h1 { max-width:24ch }
+.case-hub h1+p { margin:20px 0 44px; max-width:65ch; font-size:21px }
+.case-hub h2 { margin-bottom:24px; font-size:clamp(32px,3vw,42px) }
+.case-hub h3 { font-size:23px; line-height:1.18 }
+.case-hub section { padding-block:clamp(36px,4vw,60px) }
+.case-cards>* { display:flex; flex-direction:column; background:var(--surface); padding:18px; border-radius:16px; border:1px solid var(--line-2) }
+.case-cards p { margin:12px 0 auto; font-size:17px; font-weight:400; color:var(--copy) }
+.case-cards article p { padding-bottom:16px }
+.case-cards article a { padding:6px 0; font-size:16px; text-decoration:underline; text-underline-offset:3px }
+.case-cards>a { border-top:4px solid var(--elevate) }
+.case-cards>a:hover { text-decoration:none; box-shadow:var(--menu-shadow) }
+.case-cards>a:hover h3 { text-decoration:underline }
+.case-cards>a h3::after { content:' →' / ''; color:var(--n) }
+#it-operations .case-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+#it-operations a { border-top-color:var(--vitalis) }
+@media(max-width:1190px) {
+  .case-cards { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .mast-nav #items { gap:15px; font-size:16px }
+}
+@media(min-width:881px) and (max-width:990px) {
+  .mast-nav { width:95vw; gap:10px }
+  .mast-nav .brand { max-width:124px }
+}
+@media(max-width:880px) {
+  .product-menu { width:100% }
+  .product-menu button { width:100%; display:flex; justify-content:space-between; min-height:44px }
+  #use-case-links:not([hidden]) { position:static; grid-template-columns:1fr; box-shadow:none; padding:10px; gap:10px }
+  #use-case-links strong { padding-bottom:4px }
+  .foot .footer-groups,.case-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .industry-tiles { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media(max-width:620px) {
+  .industry-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+  .industry-tiles img { margin-bottom:5px }
+  .el-page .industry-tiles img { max-width:126px }
+  .el-page section.industry-strip { padding-block:22px }
+  .industry-strip nav { gap:8px 16px }
+  .industry-heading { gap:8px; margin-bottom:14px }
+  .case-cards,#it-operations .case-cards { grid-template-columns:1fr }
+  .foot .footer-groups { gap:20px 14px }
+  .footer-groups h2 { font-size:19px; margin-bottom:6px }
+  .el-page section:not(.industry-strip) { padding-block:28px }
+  .foot .footer-groups a { overflow-wrap:anywhere }
+}

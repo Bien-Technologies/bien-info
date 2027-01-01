@@ -1,3 +1,4 @@
+import { IndustryTiles } from '@/components/IndustryTiles';
 import { visibleAgents } from '@/components/Agents';
 import { ApprovalIllustration, Hexagons, Products } from '@/components/Brand';
 const title = 'Bien Technologies | AI products for enterprises';
@@ -64,6 +65,7 @@ export default function Home() {
           <a href="/company/">More about us</a>
         </section>
       </div>
+      <IndustryTiles />
       <section id="who">
         <h2>Priorities for enterprise leaders</h2>
         <dl>

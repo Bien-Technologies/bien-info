@@ -53,7 +53,7 @@ export const SOLUTIONS: Solution[] = [
       feedback:
         'The adviser asked about the repayment date. The next step is to verify the applicable terms against the loan documents.',
     },
-    related: ['insurance', 'enterprise-teams'],
+    related: ['insurance', 'automobile'],
   },
   {
     slug: 'insurance',
@@ -86,7 +86,7 @@ export const SOLUTIONS: Solution[] = [
       feedback:
         'The adviser offered a route to review. Explain the policy condition that applies to each disputed item before discussing next steps.',
     },
-    related: ['bfsi', 'enterprise-teams'],
+    related: ['bfsi', 'aviation'],
   },
   {
     slug: 'automobile',
@@ -119,7 +119,7 @@ export const SOLUTIONS: Solution[] = [
       feedback:
         'The adviser requested both estimates before discussing price. Explain each difference in terms the customer can verify.',
     },
-    related: ['enterprise-teams', 'insurance'],
+    related: ['bfsi', 'insurance'],
   },
   {
     slug: 'education',
@@ -156,7 +156,7 @@ export const SOLUTIONS: Solution[] = [
       feedback:
         'The candidate identified a trade-off and a test. Explain why the forecasting feature takes priority over the filters.',
     },
-    related: ['enterprise-teams', 'aviation'],
+    related: ['automobile', 'aviation'],
   },
   {
     slug: 'aviation',
@@ -196,7 +196,7 @@ export const SOLUTIONS: Solution[] = [
       feedback:
         'The response gives a time and place for the update without promising a seat on another flight.',
     },
-    related: ['enterprise-teams', 'education'],
+    related: ['education', 'insurance'],
   },
   {
     slug: 'enterprise-teams',

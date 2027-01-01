@@ -36,15 +36,18 @@ export function Closing({
   title,
   href,
   label = 'Book a demo',
+  signup = false,
 }: {
   title: string;
   href: string;
   label?: string;
+  signup?: boolean;
 }) {
   return (
     <div className="close">
       <section>
         <h2>{title}</h2>
+        {signup && <a className="btn" href="https://bienelevate.com/#/signup">Start free</a>}
         <a className="btn" href={href}>
           {label}
         </a>

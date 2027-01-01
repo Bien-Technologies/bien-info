@@ -4,8 +4,7 @@
 .el-page figure { margin:0 }
 .el-hero,.audience-panel:not([hidden]) { display:grid; align-items:center; grid-template-columns:minmax(0,40fr) minmax(0,56fr); gap:4% }
 .el-hero h1 { font-size:clamp(39px,4.1vw,62px); margin:16px 0 22px }
-.el-actions,.el-industries { display:flex; flex-wrap:wrap; gap:14px; margin:24px 0 14px; align-items:center }
-.el-industries { column-gap:26px }
+.el-actions { display:flex; flex-wrap:wrap; gap:14px; margin:24px 0 14px; align-items:center }
 .el-page .second,.el-nav a { display:inline-flex; align-items:center; min-height:44px }
 .el-page .el-note { color:var(--ink-2); font-size:16px; margin-top:16px }
 .el-nav { background:var(--bg); border-block:1px solid var(--line-2) }

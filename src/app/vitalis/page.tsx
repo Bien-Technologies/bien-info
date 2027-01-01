@@ -59,6 +59,7 @@ export default function Vitalis() {
         <h2>Practical exercises</h2>
         <nav aria-label="Practical exercises">
           {exercises.map(([id, title]) => <a key={id} id={id} href={'/guides/incident-response-drill/#' + id}>{title}</a>)}
+          <a href="/use-cases/#it-operations">See all use cases</a>
         </nav>
       </section>
       <section id="pricing" className="vitalis-pricing" aria-labelledby="pricing-heading">

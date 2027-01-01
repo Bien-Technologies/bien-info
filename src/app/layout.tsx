@@ -1,3 +1,4 @@
+import { caseGroups } from '@/data/useCases';
 import type { Metadata } from 'next';
 import React from 'react';
 import { SITE } from '@/data/site';
@@ -5,6 +6,7 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import './globals.css';
 import './theme.css';
+import './use-cases.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
@@ -111,7 +113,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main-content">
           Skip to main content
         </a>
-        <SiteHeader />
+        <SiteHeader groups={caseGroups} />
         <main id="main-content">{children}</main>
         <SiteFooter />
       </body>

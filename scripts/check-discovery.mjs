@@ -27,7 +27,21 @@ for (const [, url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const links = [...html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)]
     .map(match => new URL(match[1].replaceAll('&amp;', '&'), url))
     .filter(link => link.origin === new URL(url).origin);
-  pages.set(path, { html, links });
+  const visibleRoutes = [...html.replace(/<header\b[^>]*class="mast".*?<\/header>/s, '')
+    .matchAll(/<a\b[^>]*?\shref="(\/[^"]*)"/g)].map(m => new URL(m[1], url).pathname);
+  pages.set(path, { html, links, visibleRoutes });
+}
+// Check the paths that also work when the mobile navigation is collapsed.
+const home = pages.get('/').visibleRoutes;
+const withinTwo = new Set([...home, ...home.flatMap(route => pages.get(route)?.visibleRoutes ?? [])]);
+for (const [route, {html}] of pages) {
+  if (/^\/(roleplays|guides|solutions)\/[^/]+\/$/.test(route)) {
+    assert(withinTwo.has(route), 'More than two clicks from home: ' + route);
+  }
+  if (/^\/(roleplays|solutions)\/[^/]+\/$/.test(route) && route !== '/solutions/features/') {
+    assert(html.includes('aria-label="Breadcrumb"'), 'Missing visible breadcrumb on ' + route);
+    assert(html.includes('"name":"Use cases","item":"https://www.bientechnologies.com/use-cases/"'), 'Missing Use cases parent on ' + route);
+  }
 }
 const featuresPath = '/solutions/features/';
 assert(pages.has(featuresPath), 'Missing Elevate features in sitemap');
@@ -49,6 +63,7 @@ for (const html of [pricing, elevate]) {
   assert.doesNotMatch(html, /seat calculator|seat-calculator|<input[^>]+type="(?:number|range)"/i);
 }
 
+const incoming = new Set();
 const discovered = new Set(['/']);
 let exercises = 0;
 for (const path of discovered) {
@@ -61,6 +76,7 @@ for (const path of discovered) {
         'Unresolved internal link on ' + path + ' → ' + link.pathname);
       continue;
     }
+    if (link.pathname !== path) incoming.add(link.pathname);
     if (link.hash) {
       assert(target.html.includes('id="' + decodeURIComponent(link.hash.slice(1)) + '"'),
         'Broken section link on ' + path + ' → ' + link.href);
@@ -69,6 +85,7 @@ for (const path of discovered) {
     discovered.add(link.pathname);
   }
 }
+assert.deepEqual(incoming, new Set(pages.keys()), 'Every sitemap page needs a link from another page');
 assert.deepEqual(discovered, new Set(pages.keys()), 'Pages unreachable through HTML links from the homepage');
 console.log('Verified titles, descriptions, sharing URLs, structured data and internal links on ' +
   discovered.size + ' pages, including ' + exercises + ' scenario links.');

@@ -11,6 +11,7 @@ const CORE_ROUTES = [
   '/',
   '/solutions/',
   '/solutions/features/',
+  '/use-cases/',
   '/vitalis/',
   '/responsible-ai/',
   '/company/',

@@ -1,5 +1,5 @@
 import { scenarioPath } from '@/data/workshops';
-import { SearchTrail } from '@/components/SearchTrail';
+import { CaseBreadcrumb } from '@/components/SearchTrail';
 import { Scene } from '@/components/Scene';
 import { notFound } from 'next/navigation';
 import { SOLUTIONS, getSolution } from '@/data/solutions';
@@ -26,10 +26,11 @@ export async function generateMetadata({ params }: Props) {
 export default async function Solution({ params }: Props) {
   const s = getSolution((await params).slug);
   if (!s) notFound();
+  const related = s.related;
   const demo = contactHref({ product: 'elevate', type: 'demo', industry: s.slug });
   return (
     <>
-      <SearchTrail parent={['Elevate use cases', '/solutions/']} title={s.name} path={'/solutions/' + s.slug + '/'} />
+      <CaseBreadcrumb title={s.name} path={'/solutions/' + s.slug + '/'} />
       <Intro
         beta
         label={'Bien Elevate · ' + s.name}
@@ -93,20 +94,21 @@ export default async function Solution({ params }: Props) {
             <p>{s.challenge}</p>
             <h3>Teams and roles</h3>
             <p>{s.audience}</p>
-            <a href="/solutions/">All Elevate use cases →</a>
+            <a href="/use-cases/">All Elevate use cases →</a>
           </div>
         </section>
       </div>
       <section className="link-row">
-        <b>Related examples</b>
+        <a href={s.kind === 'industry' ? '/roleplays/' + s.slug + '/' : scenarioPath(s.slug, 0)}>See a practice example →</a>
         <a href="/guides/ai-sales-roleplay/">Evaluate a practice conversation →</a>
-        {s.related.map((slug) => (
+        <b>Related industries</b>
+        {related.map((slug) => (
           <a href={'/solutions/' + slug + '/'} key={slug}>
             {getSolution(slug)?.name} →
           </a>
         ))}
       </section>
-      <Closing title="Bring a conversation from your industry to the demo." href={demo} />
+      <Closing signup title="Bring a conversation from your industry to the demo." href={demo} />
     </>
   );
 }

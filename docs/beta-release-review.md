@@ -168,3 +168,11 @@ The owner’s instruction to remove the Coach seat calculator supersedes the cal
 - Release scope is bien-info on development. No deployment, billing activation, pilot commitments or live enquiries.
 
 The release build verified 39 canonical pages and 24 scenario links. Local Chrome passed 75 page, width and theme combinations across 360, 390, 768, 1024 and 1440 px, 50 automated accessibility scans, 60 image dialog checks and 84 interaction checks. Elevate measured 4,331 px at 1440 and 7,102 px at 390. Vitalis measured 3,943 px at 1440. Twenty full-page PNGs cover Home, Elevate, Features, Vitalis and Pricing in both themes at 1440 and 390. Physical devices and manual assistive technology testing remain outstanding. Automated results do not establish WCAG conformance.
+
+### Use case discovery
+
+The directory at /use-cases/ connects five industries, five teams and two operations guides. The homepage keeps Products third. Both the homepage and Elevate reuse the existing illustrations and link directly to the five industries. The IT link on Vitalis points to /use-cases/#it-operations. Elevate now has an industry section before pricing. It measured 4,845 px at 1440 and 7,593 px at 390.
+
+All 40 canonical pages have incoming links. Discovery checks cover internal destinations, fragment links, breadcrumbs and the two-click limit from home without relying on the header. Eight articles already linked to a relevant practice, industry or guide. The general workplace AI procurement article retains its responsible AI link.
+
+Local Chrome passed the navigation checks at 360, 390, 768, 1024 and 1440 px in System, Light and Dark, including simulated touch, keyboard, mouse and focus return. Automated accessibility scans covered the open menu and directory. Manual assistive technology and physical device testing remain outstanding. No live form submission or deployment.
