@@ -39,7 +39,7 @@
 .case-cards>a:hover { text-decoration:none; box-shadow:var(--menu-shadow) }
 .case-cards>a:hover h3 { text-decoration:underline }
 .case-cards>a h3::after { content:' →' / ''; color:var(--n) }
-#it-operations .case-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+#it-operations .case-cards { grid-template-columns:repeat(3,minmax(0,1fr)) }
 #it-operations a { border-top-color:var(--vitalis) }
 @media(max-width:1190px) {
   .case-cards { grid-template-columns:repeat(3,minmax(0,1fr)) }
@@ -58,6 +58,7 @@
   .industry-tiles { grid-template-columns:repeat(3,minmax(0,1fr)) }
 }
 @media(max-width:620px) {
+  #it-operations .case-cards { grid-template-columns:1fr }
   .industry-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
   .industry-tiles img { margin-bottom:5px }
   .el-page .industry-tiles img { max-width:126px }

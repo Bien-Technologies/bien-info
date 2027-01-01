@@ -5,13 +5,15 @@ import { useEffect, useState, type ReactNode } from 'react';
 const key = 'bien.currency';
 
 export function CurrencyScope({children, picker = false}: {children: ReactNode; picker?: boolean}) {
-  const [currency, setCurrency] = useState('INR');
+  const [currency, setCurrency] = useState('USD');
   useEffect(() => {
+    const regional = new Intl.Locale(navigator.language).region === 'IN' ? 'INR' : 'USD';
     function restore() {
       try {
-        setCurrency(localStorage.getItem(key) === 'USD' ? 'USD' : 'INR');
+        const saved = localStorage.getItem(key);
+        setCurrency(saved === 'INR' || saved === 'USD' ? saved : regional);
       } catch {
-        // Leave the current selection intact if storage is disabled.
+        setCurrency(regional);
       }
     }
     restore();

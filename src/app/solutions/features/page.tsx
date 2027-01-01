@@ -56,7 +56,7 @@ const groups: Group[] = [
       'Coaching plans',
       'Practice paths, due dates and reminders',
       'Team skills view',
-      'Progress from first to recent practice',
+      'Progress across practice sessions',
       'Work check-ins',
       'Reviewer calibration',
     ],
@@ -65,10 +65,10 @@ const groups: Group[] = [
     title: 'Your content',
     items: [
       'Company documents in scenarios',
-      "Learners' own files and web pages",
+      "Learners’ own files and web pages",
       'Scoring criteria',
       'Scenario approval',
-      ['Recorded call feedback', 'On request'],
+      ['Recorded call transcripts', 'On request'],
       ['Scenarios from call transcripts', 'On request'],
     ],
   },
@@ -80,7 +80,7 @@ const groups: Group[] = [
       'Extra time and longer pauses',
       'Type a line during a call',
       'Correct misheard words',
-      'Sound-only calls for slower connections',
+      'Calls without video for slower connections',
     ],
   },
   {
@@ -117,7 +117,7 @@ export default function Features() {
                   return <li key={text}>{text} {label && <small className="beta-label">{label}</small>}</li>;
                 })}
               </ul>
-              {picture && <div className="directory-shot"><ProductShot name={picture} /></div>}
+              {picture && <div className="directory-shot" data-screen={picture}><ProductShot name={picture} /></div>}
               {languages && <>
                 <h2>Interface languages</h2>
                 <ul className="language-list">
@@ -136,7 +136,7 @@ export default function Features() {
       </div>
       <div className="directory-actions">
         <a className="link" href="/guides/ai-sales-roleplay/">Evaluate AI sales roleplay →</a>
-        <a className="btn" href="https://bienelevate.com/#/signup">Start free ↗</a>
+        <a className="btn" href="https://bienelevate.com/#/signup">Start a free trial ↗</a>
         <a className="second" href="/contact/?product=elevate&type=demo">Book a demo</a>
       </div>
     </section>

@@ -6,9 +6,9 @@ import { IndustryTiles } from '@/components/IndustryTiles';
 import './elevate.css';
 
 const title = 'AI roleplay and coaching for sales and support teams';
-const description = 'Practise conversations with AI, build practice from company documents and coach your team, on the web and on your phone.';
+const description = 'Help sales and support teams practise conversations with AI, build scenarios from company documents and review feedback on the web or by phone.';
 export const metadata = {
-  title, description,
+  title: { absolute: title + ' | Bien' }, description,
   openGraph: { title, description, type: 'website', siteName: 'Bien Technologies', url: '/solutions/', images: ['/elevate/share.png'] },
   alternates: { canonical: '/solutions/' },
 };
@@ -19,7 +19,7 @@ const menu = [
 ];
 function Actions() {
   return <div className="el-actions">
-    <a className="btn" href={signup}>Start free</a>
+    <a className="btn" href={signup}>Start a free trial</a>
     <a className="second" href="/contact/?product=elevate&type=demo">Book a demo</a>
   </div>;
 }
@@ -44,7 +44,7 @@ export default function Solutions() {
       <Audiences>
         <>
           <ul>
-            <li>Review your team's practice sessions and adjust a score with a reason.</li>
+            <li>Review your team’s practice sessions and adjust a score with a reason.</li>
             <li>Recommend the next practice, or assign it with a due date.</li>
             <li>Create practice paths with lessons and conversations.</li>
             <li>Write a coaching plan and see who needs support.</li>
@@ -75,10 +75,10 @@ export default function Solutions() {
       <h2>Build practice from the way your company works</h2>
       <div className="el-cards">
         <article><h3>Company documents</h3><p>Add product guides, policies or sales material for the AI character to use in the conversation.</p></article>
-        <article><h3>Recorded calls <small className="beta-label">On request</small></h3><p>Upload a call recording, get a transcript and coaching feedback, then practise what to improve.</p></article>
+        <article><h3>Recorded calls <small className="beta-label">On request</small></h3><p>Upload a call recording, read the transcript and use it to plan the next practice.</p></article>
         <article><h3>AI drafts</h3><p>Describe a situation and get a scenario your team can review and edit.</p></article>
       </div>
-      <p className="el-note">Recorded calls need permission from everyone on the call. Currently available in India. On request means we set this up with you.</p>
+      <p className="el-note">Everyone on the call must give permission. Availability depends on your location. On request means we set this up with you.</p>
     </section>
     <div className="wash"><section id="practice-on-the-go">
       <h2 id="mobile-practice-title">Practice on the go</h2>
@@ -98,16 +98,16 @@ export default function Solutions() {
     <div className="wash"><section id="feedback">
       <h2>Feedback your team can check and question</h2>
       <ul className="el-reasons">
-        <li>AI checks each score twice.</li><li>Positive ratings need the learner's own words.</li>
+        <li>AI checks each score twice.</li><li>Positive ratings need the learner’s own words.</li>
         <li>Learners can ask for another review.</li><li>Learners can see who opened their data.</li>
       </ul>
       <a className="link" href="/responsible-ai/">How scoring and privacy work</a>
     </section></div>
     <IndustryTiles elevate />
     <section id="pricing">
-      <h2 id="pricing-heading">Start free, then choose a plan for your team</h2>
+      <h2 id="pricing-heading">Start a free trial, then choose a plan for your team</h2>
       <CompactPlans id="elevate" />
-      <div className="el-actions"><a className="btn" href="/pricing/">Compare plans</a><a className="second" href={signup}>Start free</a></div>
+      <div className="el-actions"><a className="btn" href="/pricing/">Compare plans</a><a className="second" href={signup}>Start a free trial</a></div>
       <p>Available in 12 interface languages, seven in beta.</p>
     </section>
     <div className="el-end"><section><h2>Which conversation should your team practise next?</h2><Actions /></section></div>

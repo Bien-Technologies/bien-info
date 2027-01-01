@@ -28,3 +28,24 @@
   .compact-plans > div { display: flex; align-items: baseline; gap: 12px; justify-content: space-between; }
   .compact-plans dd { text-align: end; margin: 0; }
 }
+
+.price-comparison .product-pricing { grid-template-columns:minmax(0, 1fr) }
+.price-comparison .product-pricing .plan-grid { grid-template-columns:1fr }
+.price-comparison .product-pricing .plan:last-child:nth-child(odd) { grid-column:auto }
+.price-comparison .plan ul { margin-bottom:0 }
+.price-comparison .plan li:last-child { margin-bottom:0 }
+@media(min-width:640px) {
+  .price-comparison .product-pricing .elevate .plan-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .price-comparison .plan {
+    display:grid;
+    grid-template-rows:subgrid;
+    grid-row:span 5;
+    row-gap:0;
+  }
+}
+@media(min-width:768px) {
+  .price-comparison .product-pricing .vitalis .plan-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media(min-width:1024px) {
+  .price-comparison .product-pricing .elevate .plan-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+}

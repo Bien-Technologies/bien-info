@@ -1,17 +1,28 @@
 import { SearchTrail } from '@/components/SearchTrail';
 
 const fieldNotes: Record<string, [string, string, string, string]> = {
-  'collections-call-first-thirty-seconds': ['Review the first question', 'Give two colleagues the same fictional statement. Ask one to query the fee amount and the other to query why it was applied. Note the exact question that helped the adviser distinguish the two. Repeat the exercise without the statement and check whether the adviser asks for the missing information.', '/solutions/bfsi/', 'Banking and collections training'],
+  'collections-call-first-thirty-seconds': ['Review the opening question', 'Give two colleagues the same fictional statement. Ask one to query the fee amount and the other to query why it was applied. Note the exact question that helped the adviser distinguish the two. Repeat the exercise without the statement and check whether the adviser asks for the missing information.', '/solutions/bfsi/', 'Banking and collections training'],
   'feedback-conversation-managers-postpone': ['Separate the record from the interpretation', 'Draw a line down the middle of a page. Write the agreed deadline and the actual handover date on one side. Put assumptions about the delay on the other. Ask the employee which fact is missing before you discuss how to handle the next deadline.', '/solutions/enterprise-teams/', 'Enterprise team coaching scenarios'],
-  'new-hire-first-difficult-customer': ['Practise the handover', 'Ask a colleague to take over the case using only the new hire’s notes. Can they identify what the customer tried, which part still fails and who promised the next update? If they need to ask the customer to repeat the story, revise the notes and run the handover again.', '/roleplays/onboarding/', 'New hire approval exercise'],
-  'roleplay-practice-that-feels-real': ['Change one fact between attempts', 'Keep the same claim and adjust only the document record. In one version, the missing document was never sent. In the other, the claimant has a receipt for it. Ask a reviewer to identify the moment the adviser changes the next step in response to that evidence.', '/solutions/insurance/', 'Insurance claims training'],
-  'customers-found-the-outage-first': ['Trace one customer task', 'Write down the last successful step before the failure and the first step the user could not complete. Match each step to a check. If the homepage responds but the next action fails, test the response content for that action in a controlled environment before changing alert thresholds.', '/guides/incident-response-drill/#monitoring', 'Checkout failure exercise'],
-  'status-page-customers-can-trust': ['Check the message before publishing', 'Ask a colleague outside the response team to read the update. Can they identify the affected task, a verified workaround if one exists and the time of the next update? Remove speculation about the cause and distinguish the next briefing from an estimate of recovery.', '/vitalis/#status', 'Vitalis service updates'],
-  'on-call-alerts-people-actually-answer': ['Audit the shift boundary', 'Run one test alert before the handover and another just after it. Record the intended responder, who actually received each message and who acknowledged it. If the destination changes late, investigate the schedule before shortening the escalation interval.', '/guides/incident-response-drill/#incidents', 'On-call handover exercise'],
-  'ssl-certificate-expired-on-a-sunday': ['Check the deployment, not just the renewal', 'List each public hostname and the owner of its certificate. After renewal, check the certificate served to a visitor at every hostname. Record its expiry date alongside the expected date. A difference gives the team a specific endpoint to investigate.', '/vitalis/#monitoring', 'Website and endpoint checks'],
-  'questions-before-buying-workplace-ai': ['Ask for a reviewable example', 'Choose a fictional case and ask who can see the input, what the provider processes and where the decision is recorded. Repeat the discussion with a different reviewer role. Record any answers that depend on deployment settings for follow-up before the pilot.', '/beta-pilot/', 'Explore the beta pilot'],
+  'new-hire-first-difficult-customer': ['Practise the handover', 'Ask a colleague to take over the case using the new hire’s notes alone. Can they identify what the customer tried, which part still fails and who promised the next update? If they need to ask the customer to repeat the story, revise the notes and run the handover again.', '/roleplays/onboarding/', 'New hire approval exercise'],
+  'roleplay-practice-that-feels-real': ['Change one fact between attempts', 'Keep the same claim and change the document record alone. In one version, the missing document was never sent. In the other, the claimant has a receipt for it. Ask a reviewer to identify the moment the adviser changes the next step in response to that evidence.', '/solutions/insurance/', 'Insurance claims training'],
+  'customers-found-the-outage-first': ['Trace one customer task', 'Write down the last successful step before the failure and the next step the user could not complete. Match each step to a check. If the homepage responds but the next action fails, test the response content for that action in a controlled environment before changing alert thresholds.', '/use-cases/it-operations/', 'IT and operations'],
+  'status-page-customers-can-trust': ['Check the message before publishing', 'Ask a colleague outside the response team to read the update. Can they identify the affected task, a verified workaround if one exists and the time of the next update? Remove speculation about the cause and distinguish the next briefing from an estimate of recovery.', '/use-cases/it-operations/', 'IT and operations'],
+  'on-call-alerts-people-actually-answer': ['Audit the shift boundary', 'Run one test alert before the handover and another just after it. Record the intended responder, who actually received each message and who acknowledged it. If the destination changes late, investigate the schedule before shortening the escalation interval.', '/use-cases/it-operations/', 'IT and operations'],
+  'ssl-certificate-expired-on-a-sunday': ['Check the deployment, not just the renewal', 'List each public hostname and the owner of its certificate. After renewal, check the certificate served to a visitor at every hostname. Record its expiry date alongside the expected date. A difference gives the team a specific endpoint to investigate.', '/use-cases/it-operations/', 'IT and operations'],
+  'questions-before-buying-workplace-ai': ['Ask for a reviewable example', 'Choose a fictional case and ask who can see the input, what the provider processes and where the decision is recorded. Repeat the discussion with a different reviewer role. Record any answers that depend on deployment settings for follow-up before the pilot.', '/solutions/enterprise-teams/', 'Enterprise team coaching'],
 };
 
+const descriptions: Record<string,string> = {
+  'collections-call-first-thirty-seconds': 'Help banking teams practise a disputed fee conversation. Compare replies, check the facts and explain when a customer can expect an update.',
+  'feedback-conversation-managers-postpone': 'Help managers discuss a missed deadline. Compare two ways to open the conversation, explore what happened and agree on a follow-up date.',
+  'new-hire-first-difficult-customer': 'A practice plan for new support colleagues. Rehearse a repeat complaint, check what the customer tried and agree who will follow up.',
+  'roleplay-practice-that-feels-real': 'Learn how to build AI practice around a real decision. Use an insurance claim to compare responses and decide what the team should practise.',
+  'customers-found-the-outage-first': 'Help operations teams find monitoring gaps. Trace a missed failure from the customer report to a check, alert rule or handover.',
+  'on-call-alerts-people-actually-answer': 'Help on-call teams test alert routing, check shift handovers and decide when an unanswered alert should reach the next responder.',
+  'status-page-customers-can-trust': 'Help incident teams write a clear customer update. Describe the affected service, explain what still works and set the next update time.',
+  'ssl-certificate-expired-on-a-sunday': 'Help operations teams track certificate expiry, assign renewal responsibilities and check the alert route before a certificate expires.',
+  'questions-before-buying-workplace-ai': 'Questions for teams evaluating workplace AI. Check who can see the data, how people review decisions and what to ask before a pilot.',
+};
 const exercises: Record<string, [string, string]> = {
   'collections-call-first-thirty-seconds': ['/roleplays/bfsi/#collections-call', 'Practise a collections call'],
   'feedback-conversation-managers-postpone': ['/roleplays/manager-feedback/', 'Try the disputed review exercise'],
@@ -73,13 +84,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const title = post.seoTitle || post.title;
   const summary = post.seoDescription || post.excerpt;
-  const description = summary.length < 120 ? 'Bien Technologies guide. ' + summary : summary;
+  const description = descriptions[slug] ?? summary;
   const cover = urlForImage(post.cover) ?? post.cover?.asset?.url;
   const shareImage = cover || new URL(articleCover(post.slug).replace(/\.svg$/, '.png'), SITE.domain).href;
   const canonical = `${SITE.domain}/blog/${post.slug}/`;
 
   return {
-    title,
+    title: {absolute: (slug === 'ssl-certificate-expired-on-a-sunday' ? 'Verify TLS renewal across public endpoints'
+      : slug === 'on-call-alerts-people-actually-answer' ? 'Route on-call alerts to the right person' : title) + ' | Bien'},
     description,
     alternates: { canonical },
     robots: post.noIndex ? { index: false, follow: false } : undefined,

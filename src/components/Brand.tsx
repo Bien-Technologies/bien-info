@@ -28,7 +28,7 @@ export function ApprovalIllustration() {
         </div>
         <div className="after approval-state">
           <strong>Next step approved</strong>
-          <span>You checked the agent's suggestion and approved it.</span>
+          <span>You checked the agent’s suggestion and approved it.</span>
           <div className="approval-person"><span>AK</span>Approved by you</div>
         </div>
       </div>

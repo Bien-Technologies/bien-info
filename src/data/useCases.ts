@@ -9,7 +9,12 @@ export const teams = [
   { name: 'People managers', href: '/roleplays/manager-feedback/', text: 'Practise feedback and performance conversations.' },
   { name: 'Enterprise teams', href: '/solutions/enterprise-teams/', text: 'Coach teams with shared goals and criteria.' },
 ];
+export const outage = {
+  name: 'IT and operations', href: '/use-cases/it-operations/',
+  text: 'Your customers should not be the first to report an outage.',
+};
 export const operations = [
+  outage,
   { name: 'Website monitoring', href: '/guides/website-uptime-monitoring/', text: 'Plan the checks your important services need.' },
   { name: 'Incident response', href: '/guides/incident-response-drill/', text: 'Run a practice drill before a real incident.' },
 ];

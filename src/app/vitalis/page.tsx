@@ -48,7 +48,7 @@ export default function Vitalis() {
               A checkout page can load even when orders fail. Test the API calls behind the page and check the response at each step.
             </p>
 
-            <a href="/blog/customers-found-the-outage-first/">Read the monitoring guide →</a>
+            <a href="/blog/customers-found-the-outage-first/">How to find gaps in your website monitoring →</a>
           </div>
         </section>
       </div>
@@ -59,6 +59,7 @@ export default function Vitalis() {
         <h2>Practical exercises</h2>
         <nav aria-label="Practical exercises">
           {exercises.map(([id, title]) => <a key={id} id={id} href={'/guides/incident-response-drill/#' + id}>{title}</a>)}
+          <a href="/use-cases/it-operations/">IT and operations</a>
           <a href="/use-cases/#it-operations">See all use cases</a>
         </nav>
       </section>

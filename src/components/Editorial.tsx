@@ -47,7 +47,7 @@ export function Closing({
     <div className="close">
       <section>
         <h2>{title}</h2>
-        {signup && <a className="btn" href="https://bienelevate.com/#/signup">Start free</a>}
+        {signup && <a className="btn" href="https://bienelevate.com/#/signup">Start a free trial</a>}
         <a className="btn" href={href}>
           {label}
         </a>

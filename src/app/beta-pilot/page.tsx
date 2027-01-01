@@ -6,7 +6,7 @@ const url = '/beta-pilot/';
 const title = 'Enterprise beta pilot for Elevate and Vitalis';
 const description = 'Apply to try Bien Elevate for workplace conversations or Bien Vitalis for uptime monitoring. Review subscription pricing, languages and how to apply.';
 export const metadata = {
-  title, description, alternates: { canonical: url },
+  title: {absolute: title + ' | Bien'}, description, alternates: { canonical: url },
   openGraph: { type: 'website', siteName: 'Bien Technologies', url, title, description, images: ['/og/bien-enterprise.png'] },
 };
 const terms = [

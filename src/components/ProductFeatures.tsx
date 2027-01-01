@@ -1,3 +1,4 @@
+import { FeatureGroups } from './FeatureGroups';
 import { review } from '@/data/pilot';
 import { productApprovals, type ProductApproval } from '@/data/productApprovals';
 import './product-features.css';
@@ -115,12 +116,12 @@ export function ProductFeatures({product}: {product: Product}) {
   return <section className="product-features">
     <h2>What you can do with Bien {product === 'elevate' ? 'Elevate' : 'Vitalis'}</h2>
     <p>Available features depend on your plan, workspace settings and role.</p>
-    <div className="feature-groups expandable-groups">{items.map(({title,lines}, index) =>
+    <FeatureGroups expandDesktop={product === 'vitalis'}>{items.map(({title,lines}, index) =>
       <details key={title} open={index === 0}>
         <summary>{title}</summary>
         <ul>{lines.map(line => <li key={line.text}>{line.text} <Labels {...line} /></li>)}</ul>
         {lines.some(line => line.id === 23) && <p><small>Report templates support your process and are not legal advice.</small></p>}
-      </details>)}</div>
+      </details>)}</FeatureGroups>
     {product === 'vitalis' && visible({id: 'integrations'}) &&
       <p>Works with Slack, Microsoft Teams, Google Chat, Discord, PagerDuty, ServiceNow, Jira Service Management, Datadog, Splunk and webhooks.</p>}
   </section>;

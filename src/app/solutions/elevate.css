@@ -26,7 +26,7 @@
 .el-cards article:nth-child(2) { background:var(--plum) }
 .el-cards article:nth-child(3) { background:var(--green) }
 .el-devices { margin-top:28px; grid-template-columns:1fr 1.18fr .8fr }
-.el-devices>div { display:grid; grid-template-rows:clamp(210px,24vw,340px) auto; gap:18px }
+.el-devices>div { display:grid; grid-template-rows:clamp(246px,calc(24vw + 36px),376px) auto; gap:18px }
 .el-pair { display:flex; gap:12px; justify-content:center }
 .el-pair>div { max-width:min(45%,11vw,156px) }
 .el-devices .product-shot { align-self:center }

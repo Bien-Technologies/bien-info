@@ -5,16 +5,16 @@ const title = 'On-call incident response drill for an API outage';
 const description = 'Run a tabletop exercise with an API failure, a missed alert and a shift handover. Practise writing a status update and checking recovery.';
 const path = '/guides/incident-response-drill/';
 const images = ['/editorial/customers-found-the-outage-first.png'];
-export const metadata = { title, description, alternates: {canonical: path},
+export const metadata = { title: {absolute: title + ' | Bien'}, description, alternates: {canonical: path},
   openGraph: {title, description, url: path, images}, twitter: {card: 'summary_large_image', images} };
 
 const moments = [
   ['monitoring', '09:00', 'A failed checkout', 'The home page loads. A test order reaches the payment step, but the checkout API returns an error message with a successful HTTP status.', 'Ask the responder which signal would catch the problem. Check the expected response content as well as the status code.'],
-  ['alerting', '09:02', 'The first alert goes unanswered', 'The primary responder has just finished a shift. The alert went to the old rota. The incoming responder has seen nothing.', 'Name the backup and the point at which they should be contacted. Record who actually acknowledges the alert.'],
+  ['alerting', '09:02', 'The opening alert goes unanswered', 'The primary responder has just finished a shift. The alert went to the old rota. The incoming responder has seen nothing.', 'Name the backup and the point at which they should be contacted. Record who actually acknowledges the alert.'],
   ['integrations', '09:05', 'The team channel is unavailable', 'The backup receives an email, but the usual team channel is inaccessible. Two colleagues begin investigating separately.', 'Agree on a working channel and one incident owner. Have both colleagues confirm the current owner and next check.'],
   ['incidents', '09:08', 'The handover', 'The incident owner needs to brief a colleague. Checkout fails for the test account. Browsing still works. The cause remains unknown.', 'Read back the affected task, current evidence and next action. Leave unverified explanations out of the handover.'],
   ['status', '09:10', 'Customers need an update', 'Example update: “Some customers cannot complete checkout. We’re investigating and will post another update by 09:25.”', 'Ask a colleague to read the message as a customer. Can they tell what is affected and when they will hear more?'],
-  ['reporting', '09:18', 'The endpoint recovers', 'The response content looks normal again. The first test order still fails. A second test order succeeds at 09:21.', 'Verify the original customer task before announcing recovery. Record the difference between the first healthy response and the verified order.'],
+  ['reporting', '09:18', 'The endpoint recovers', 'The response content looks normal again. The initial test order still fails. A second test order succeeds at 09:21.', 'Verify the original customer task before announcing recovery. Record the difference between the initial healthy response and the verified order.'],
 ];
 export default function Drill() {
   return <>

@@ -52,7 +52,7 @@ export default function Home() {
           <div>
             <h2>About Bien Technologies</h2>
             <p>
-              We're an enterprise AI product company. Each of our products is built for one important
+              We’re an enterprise AI product company. Each of our products is built for one important
               area of business, and all of them share the same standards for security and ease of use.
             </p>
           </div>
@@ -72,24 +72,22 @@ export default function Home() {
           <div>
             <dt>Business leaders</dt>
             <dd>
-              <h3>Where can we improve the customer experience?</h3>
-              <p>
-                Our products help you decide where to invest in team training and where to improve service reliability.</p>
+              <h3><a href="/use-cases/">Are customers getting the same clear answer from every team?</a></h3>
+              <p>Help people practise important conversations using your own policies and standards.</p>
             </dd>
           </div>
           <div>
             <dt>People leaders</dt>
             <dd>
-              <h3>Where do teams need more practice?</h3>
-              <p>
-                With Bien Elevate, managers can review team practice sessions and recommend what each person should practise next.</p>
+              <h3><a href="/solutions/#managers">Do you know who needs coaching before a customer tells you?</a></h3>
+              <p>See practice results, find the skill to work on and recommend what comes next.</p>
             </dd>
           </div>
           <div>
             <dt>Technology leaders</dt>
             <dd>
-              <h3>How do we keep services running well?</h3>
-              <p>Bien Vitalis helps you route alerts to the person on call and check who has acknowledged an incident.</p>
+              <h3><a href="/use-cases/it-operations/">Would you know about an outage before your customers?</a></h3>
+              <p>Find failures, alert the right person and keep everyone informed.</p>
             </dd>
           </div>
         </dl>
@@ -98,8 +96,7 @@ export default function Home() {
         <section className="editorial">
           <h2>How people review the work</h2>
           <div className="copy">
-            <p>In Bien Elevate, teams can review feedback after a practice conversation. In Bien Vitalis, the person on call can acknowledge an alert and follow the response through to recovery.</p>
-            <p>When an action needs approval, a person decides whether to proceed.</p>
+            <p>AI can suggest, draft and score. Your people can check the reason, change the result and decide what happens next.</p>
             <a href="/responsible-ai/">Security and human review →</a>
           </div>
         </section>
@@ -108,7 +105,7 @@ export default function Home() {
         <section>
           <div>
             <h2>Join our beta pilot.</h2>
-            <p>We're inviting a small group of organisations to use Bien Elevate and Bien Vitalis early and help shape what comes next.</p>
+            <p>We’re inviting a small group of organisations to use Bien Elevate and Bien Vitalis early and help shape what comes next.</p>
           </div>
           <a className="btn" href="/contact/?type=pilot">
             Apply for the pilot

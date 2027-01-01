@@ -15,13 +15,13 @@ export function RoleplayScorecard() {
     <section className="editorial" id="scorecard">
       <div>
         <h2>Sales roleplay scorecard</h2>
-        <p>Tick only what you heard. Have a second reviewer score the same two attempts independently,
+        <p>Tick the points you heard. Have a second reviewer score the same two attempts independently,
           then discuss the exact words behind any disagreement.</p>
       </div>
       <div className="worksheet">
         {[0, 1].map(attempt => (
           <fieldset key={attempt}>
-            <legend>{attempt ? 'Second attempt · annual cost' : 'First attempt · payment timing'}</legend>
+            <legend>{attempt ? 'Attempt two · annual cost' : 'Attempt one · payment timing'}</legend>
             {criteria.map((criterion, i) => {
               const key = 3 * attempt + i;
               return (
@@ -34,7 +34,7 @@ export function RoleplayScorecard() {
             })}
           </fieldset>
         ))}
-        <output>First attempt {count(0)}/3 · Second attempt {count(1)}/3</output>
+        <output>Attempt one {count(0)}/3 · Attempt two {count(1)}/3</output>
         <button type="button" onClick={() => setMarks(Array(6).fill(false))}>Clear scorecard</button>
         <p>This worksheet stays in this tab and clears on reload.</p>
       </div>

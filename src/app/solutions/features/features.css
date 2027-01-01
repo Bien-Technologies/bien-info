@@ -49,3 +49,11 @@
   .directory-items, .directory-illustrated { grid-template-columns: minmax(0, 1fr); }
   .directory-actions .link { width: 100%; }
 }
+
+.directory-shot .zoom-image picture { width:min(100%, 166px); margin-inline:auto }
+.directory-shot[data-screen="phone-progress"] .zoom-image picture { width:min(100%, 192px) }
+.directory-shot[data-screen="phone-progress"] .zoom-image img {
+  aspect-ratio:960 / 1790;
+  object-fit:cover;
+  object-position:top;
+}

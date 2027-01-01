@@ -1,0 +1,60 @@
+.practice-case section {
+  padding-block: clamp(24px, 1.8vw, 30px);
+  max-width: none;
+  width: var(--grid);
+}
+.practice-case h1 { font-size: clamp(36px, 4.1vw, 62px); max-width: 32ch; margin: 14px 0 18px }
+.practice-case h2 { font-size: clamp(28px, 2.4vw, 36px); margin-bottom: 16px }
+.practice-case h3 { font-size: 22px; margin-bottom: 8px }
+.practice-case p + h3 { margin-top: 20px }
+.practice-case p + p { margin-top: 12px }
+.practice-case .case-opening p { max-width: 68ch; font-size: clamp(18px, 1.5vw, 22px) }
+.case-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center }
+.case-opening .case-actions { margin-top: 20px }
+.case-actions .second { display: inline-flex; min-height: 44px; align-items: center }
+.practice-case .close h2 { margin: 0 }
+.practice-case .close .case-actions .second { color: #fff; border-color: #fff }
+.practice-case .close .case-actions .second:hover { background: #fff; color: #081f61 }
+.practice-case .close .case-actions a:focus-visible { outline-color: #fff }
+.practice-case ul { padding-left: 1.2em; margin: 0 }
+.practice-case li + li { margin-top: 10px }
+.practice-case .case-risks {
+  list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  gap: 18px; padding: 0;
+}
+.practice-case .case-risks li { border-left: 3px solid var(--elevate); padding-left: 14px; margin: 0 }
+.case-two,.bank-sources { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5%; align-items: center }
+.case-phone { grid-template-columns: minmax(0, 1.3fr) 1fr }
+.case-phone .product-shot { width: min(100%,142px); margin-inline: auto }
+.practice-case .case-start { border-bottom: 1px solid var(--line) }
+.practice-case .case-start h2 { margin: 0 }
+.practice-case .case-example,.practice-case .bank-questions { align-items: start }
+.practice-case .case-dialogue p { margin: 0 0 14px }
+.practice-case .link-row { font-size: 17px; gap: 12px 26px }
+.practice-case dt { font-weight: 700; color: var(--heading) }
+.practice-case dl > div + div { margin-top: 10px }
+.bank-sources { margin-top: 18px; align-items: start }
+.bank-sources p { padding: 18px; border-radius: 12px; background: var(--surface) }
+.practice-case .bank-sources p + p { margin-top: 0 }
+.bank-questions details { border-bottom: 1px solid var(--line) }
+.bank-questions summary { font-size: 19px; padding: 10px 0; min-height: 46px; cursor: pointer; color: var(--n) }
+.bank-questions details p { padding-bottom: 16px }
+.case-rounds > div,.bank-topics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px }
+.case-rounds a,.bank-topics a { border: 1px solid var(--line-2); border-radius: 14px; padding: 16px; background: var(--surface) }
+.case-rounds a:hover,.bank-topics a:hover { text-decoration: none; box-shadow: var(--menu-shadow) }
+.case-rounds a:hover h3,.bank-topics a:hover h3 { text-decoration: underline }
+.case-rounds h3,.bank-topics h3 { font-size: 20px; color: var(--n) }
+.case-rounds p,.bank-topics p { font-size: 17px; color: var(--copy); font-weight: 400 }
+.bank-topics p:last-child { border-top: 1px solid var(--line); padding-top: 10px }
+@media (max-width: 1040px) {
+  .case-rounds > div,.bank-topics,.practice-case .case-risks { grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-flow: row }
+}
+@media (max-width: 800px) {
+  .case-two,.bank-sources { grid-template-columns: minmax(0,1fr); gap: 18px }
+  .practice-case .close section { flex-direction: column; align-items: start; gap: 20px }
+}
+@media (max-width: 580px) {
+  .case-rounds > div,.bank-topics,.practice-case .case-risks { grid-template-columns: minmax(0,1fr) }
+  .case-actions { gap: 12px }
+  .case-actions a { justify-content: center; text-align: center; flex: auto }
+}

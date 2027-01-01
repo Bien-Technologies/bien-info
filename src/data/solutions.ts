@@ -22,7 +22,7 @@ export const SOLUTIONS: Solution[] = [
     headline: 'Banking and financial services training with AI roleplay',
     summary:
       'Help lending teams explain how charges apply, respond to disputes and recognise when a case needs further review.',
-    metaTitle: 'Banking roleplay for lending and collections teams',
+    metaTitle: 'AI roleplay training for banking teams',
     challengeTitle: 'Separate upfront fees from early repayment costs',
     challenge:
       'A borrower comparing offers may focus on the processing fee. Ask advisers to explain which costs apply at the start of the loan and which depend on when the borrower repays it.',
@@ -42,6 +42,10 @@ export const SOLUTIONS: Solution[] = [
         title: 'Disclosure',
         detail: 'An adviser states the material terms of a product without rushing past them.',
       },
+      { title: 'Wealth and investments', detail: 'A customer assumes an investment cannot lose value.' },
+      { title: 'Fraud and scams', detail: 'A caller is under pressure to move money.' },
+      { title: 'Customers who need extra support', detail: 'A customer struggling after a job loss asks for help.' },
+      { title: 'Complaints', detail: 'A customer has explained the same problem to several people.' },
     ],
     prompt: 'What would you check before explaining a prepayment condition to a borrower?',
     demo: {
@@ -109,7 +113,7 @@ export const SOLUTIONS: Solution[] = [
         detail: 'A buyer asks for a discount the adviser is not authorised to give.',
       },
     ],
-    prompt: 'How would you respond if the customer only had a verbal quote?',
+    prompt: 'How would you respond if the customer had a verbal quote but nothing in writing?',
     demo: {
       scenario: 'Service estimate discussion',
       counterpart: 'Vehicle owner',
@@ -125,18 +129,18 @@ export const SOLUTIONS: Solution[] = [
     slug: 'education',
     name: 'Education',
     kind: 'industry',
-    headline: 'AI roleplay for placement interviews in education',
+    headline: 'AI roleplay for graduate job interviews in education',
     summary:
-      'Help students prepare for campus placements with AI interview roleplay. Practise explaining project decisions and adapting when an interviewer changes the brief.',
-    metaTitle: 'AI mock interviews for campus placements',
+      'Help students prepare for job interviews with AI interview roleplay. Practise explaining project decisions and adapting when an interviewer changes the brief.',
+    metaTitle: 'AI mock interviews for job interviews',
     challengeTitle: 'Assess the reasoning behind a project decision',
     challenge:
       'A prepared project summary can obscure how a student made a decision. Change one constraint and ask what the student would keep, defer or measure.',
     audience:
-      'Placement cells, final-year students, faculty, academic coordinators and admissions counsellors.',
+      'Careers teams, final-year students, faculty, academic coordinators and admissions counsellors.',
     scenarios: [
       {
-        title: 'Placement interview',
+        title: 'Graduate job interview',
         detail: 'An interviewer asks the candidate to distinguish their contribution from the team’s work.',
       },
       { title: 'Academic presentation', detail: 'A reviewer challenges the method or the conclusion.' },
@@ -148,11 +152,11 @@ export const SOLUTIONS: Solution[] = [
     ],
     prompt: 'Which result would show that the change was worth making?',
     demo: {
-      scenario: 'Placement interview follow-up',
-      counterpart: 'Hiring panellist',
-      line: 'What would you change first if your team had half the time for this project?',
+      scenario: 'Graduate job interview follow-up',
+      counterpart: 'Interviewer',
+      line: 'What would you change if your team had half the time for this project?',
       reply:
-        'I would keep the core forecasting workflow, defer the dashboard filters and test with a few users in the first week.',
+        'I would keep the core forecasting workflow, defer the dashboard filters and test with a few users during the opening week.',
       feedback:
         'The candidate identified a trade-off and a test. Explain why the forecasting feature takes priority over the filters.',
     },
@@ -189,7 +193,7 @@ export const SOLUTIONS: Solution[] = [
     prompt: 'What would you tell the passenger if no alternative had been confirmed by the agreed time?',
     demo: {
       scenario: 'Missed connection at the gate',
-      counterpart: 'Delayed passenger',
+      counterpart: 'Passenger',
       line: 'Nobody has told us anything and I am about to miss my connection. What are you doing right now?',
       reply:
         'I understand you’re concerned about the connection. I’m checking the flight status and available alternatives now. I’ll update you here in ten minutes.',

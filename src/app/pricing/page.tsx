@@ -3,9 +3,9 @@ import { CurrencyScope } from '@/components/CurrencyScope';
 import { Closing } from '@/components/Editorial';
 
 const title = 'Pricing and plans for Bien Elevate and Bien Vitalis';
-const description = 'Start free with Bien Elevate or try Bien Vitalis with a free trial. Compare paid plans for AI roleplay and uptime monitoring and ask about pricing.';
+const description = 'Compare monthly plans for teams practising customer conversations with Bien Elevate or monitoring websites and services with Bien Vitalis.';
 export const metadata = {
-  title, description, alternates: {canonical: '/pricing/'},
+  title: { absolute: title + ' | Bien' }, description, alternates: {canonical: '/pricing/'},
   openGraph: {title, description, url: '/pricing/', images: ['/og/bien-enterprise.png']},
 };
 
@@ -20,7 +20,7 @@ export default function Pricing() {
     <section className="price-comparison" aria-label="Monthly plans">
       <CurrencyScope picker>
         <p>Taxes are added where they apply.</p>
-        <p>Features marked <strong>Selected plans</strong> vary by plan. <a href="/contact/?type=information">Ask us which plan fits your team.</a></p>
+        <p>Features marked <strong>Selected plans</strong> vary by plan. <a href="/contact/?type=information&topic=plan">Ask us which plan fits your team.</a></p>
         <div className="product-pricing">
           <div className="rose"><Plans id="elevate" /></div>
           <div className="mint"><Plans id="vitalis" /></div>

@@ -6,6 +6,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { SITE } from '@/data/site';
 import { getSolution } from '@/data/solutions';
+import { teams } from '@/data/useCases';
 
 // Web3Forms access keys are public by design: they only allow sending to the inbox they were created for.
 const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim();
@@ -75,12 +76,13 @@ function validate(data: FormData) {
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-export function ContactForm({plans}: {plans: Record<string,string[]>}) {
+export function ContactForm({plans, children}: {plans: Record<string,string[]>; children: React.ReactNode}) {
   const [draft, setDraft] = useState('');
   const [status, setStatus] = useState<Status>('idle');
   const [type, setType] = useState<TypeId>('general');
   const [product, setProduct] = useState('help');
   const [plan, setPlan] = useState('');
+  const [planQuestion, setPlanQuestion] = useState(false);
   const [industry, setIndustry] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const doneRef = useRef<HTMLDivElement>(null);
@@ -96,14 +98,27 @@ export function ContactForm({plans}: {plans: Record<string,string[]>}) {
     if (Object.hasOwn(TYPES, t)) setType(t as TypeId);
     else if (p) setType('demo');
     if ((t === 'demo' || t === 'pilot') && (!Object.hasOwn(PRODUCT_CHOICES, p) || p === 'help')) setProduct('suite');
-    setIndustry(getSolution(q.get('industry') ?? '')?.name ?? '');
-  }, []);
+    const slug = q.get('industry') ?? '';
+    const team = teams.find(item => item.href === '/roleplays/' + slug + '/');
+    const useCase = slug === 'it-operations' ? 'IT and operations' : getSolution(slug)?.name ?? team?.name ?? '';
+    setIndustry(useCase);
+    if (useCase && !Object.hasOwn(PRODUCT_CHOICES, p)) {
+      setProduct(slug === 'it-operations' ? 'vitalis' : 'elevate');
+      if (!Object.hasOwn(TYPES, t)) setType('demo');
+    }
+    setPlanQuestion(q.get('topic') === 'plan');
+  }, [plans]);
 
   useEffect(() => {
     if (status === 'sent') doneRef.current?.focus();
   }, [status]);
 
   const current = TYPES[type];
+  const selectedUseCase = industry && current.product &&
+    (product === 'suite' || product === (industry === 'IT and operations' ? 'vitalis' : 'elevate')) ? industry : '';
+  const heading = type === 'demo' ? 'Book a demo' : type === 'pilot' ? 'Apply for the pilot'
+    : type === 'information' && (plan || planQuestion) ? 'Ask about a plan'
+    : type === 'general' ? 'Apply for the pilot or book a demo' : current.label;
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -126,7 +141,7 @@ export function ContactForm({plans}: {plans: Record<string,string[]>}) {
     data.set('enquiry_type', current.label);
     if (type === 'information' && plan) data.set('plan', plan);
     if (productName) data.set('product', productName);
-    if (industry && current.product && (product === 'elevate' || product === 'suite')) data.set('solution', industry);
+    if (selectedUseCase) data.set('solution', selectedUseCase);
     const mail = enquiryDraft(type, data);
     setDraft(mail);
     if (!ACCESS_KEY) {
@@ -180,8 +195,8 @@ export function ContactForm({plans}: {plans: Record<string,string[]>}) {
     );
   }
 
-  if (status === 'sent') {
-    return (
+  const interest = selectedUseCase || (plan ? PRODUCT_CHOICES[product] + ' · ' + plan : current.product ? PRODUCT_CHOICES[product] : current.label);
+  const formContent = status === 'sent' ? (
       <div className="form" ref={doneRef} tabIndex={-1} role="status">
         <h2 className="h-sub">{type === 'pilot' ? 'Beta pilot application submitted.' : 'Enquiry submitted.'}</h2>
         <p className="muted">Thank you. Our team will use the email address you provided to follow up.</p>
@@ -189,17 +204,14 @@ export function ContactForm({plans}: {plans: Record<string,string[]>}) {
           Send another enquiry
         </button>
       </div>
-    );
-  }
-
-  return (
+  ) : (
     <form className="form" onSubmit={handleSubmit} aria-busy={status === 'sending'}
       onChange={() => { setDraft(''); if (status === 'error') setStatus('idle'); }} noValidate aria-labelledby="form-heading">
       <div>
         <h2 id="form-heading" className="h-sub">
           What would you like to discuss?
         </h2>
-        <p className="muted">Select an enquiry type so we can direct your request to the appropriate team.</p>
+        <p className="muted" aria-live="polite">Your interest: {interest}</p>
       </div>
 
       <div className="form-row">
@@ -211,6 +223,7 @@ export function ContactForm({plans}: {plans: Record<string,string[]>}) {
             name="topic"
             onChange={(e) => {
               setType(e.target.value as TypeId);
+              setPlanQuestion(false);
               setPlan('');
               setErrors({});
               if (['demo', 'pilot'].includes(e.target.value) && product === 'help') setProduct('suite');
@@ -242,7 +255,6 @@ export function ContactForm({plans}: {plans: Record<string,string[]>}) {
                   </option>
                 ))}
             </select>
-            {plan && <p>Selected plan · {plan}</p>}
           </div>
         )}
       </div>
@@ -315,7 +327,7 @@ export function ContactForm({plans}: {plans: Record<string,string[]>}) {
           : !ACCESS_KEY
             ? 'Open email draft'
             : type === 'pilot' ? 'Apply for the pilot' : type === 'demo'
-              ? 'Request a demo'
+              ? 'Book a demo'
               : 'Submit enquiry'}
       </button>
 
@@ -338,7 +350,7 @@ export function ContactForm({plans}: {plans: Record<string,string[]>}) {
       <div role="alert">
         {status === 'error' && (
           <div className="form-status is-bad">
-            <strong>We couldn&apos;t confirm submission. Your details are still here.</strong>
+            <strong>We couldn’t confirm submission. Your details are still here.</strong>
             <p>
               Please try again or contact our team by email at{' '}
               <a className="link" href={draft}>
@@ -351,4 +363,22 @@ export function ContactForm({plans}: {plans: Record<string,string[]>}) {
       </div>
     </form>
   );
+
+  return <>
+    <section className="page-hero" aria-labelledby="contact-heading">
+      <div className="wrap">
+        <span className="kicker">Contact Bien Technologies</span>
+        <h1 id="contact-heading" className="h-page">{heading}</h1>
+        <p className="lede">{type === 'demo'
+          ? 'In 20 minutes, we’ll work through one situation your team faces.'
+          : 'Choose Bien Elevate, Bien Vitalis or both. You can also request a technical review or send a general enquiry.'}</p>
+      </div>
+    </section>
+    <section className="section">
+      <div className="wrap contact-grid">
+        {formContent}
+        {children}
+      </div>
+    </section>
+  </>;
 }

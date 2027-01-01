@@ -3,7 +3,7 @@ import { SearchTrail } from '@/components/SearchTrail';
 import { Closing, Intro, List } from '@/components/Editorial';
 
 export const metadata = {
-  title: 'Uptime alert delay calculator and monitoring guide',
+  title: { absolute: 'Uptime alert delay calculator and monitoring guide | Bien' },
   description: 'Estimate website monitoring alert delays from your check interval and delivery time. Test API response checks, escalation and recovery.',
   openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/guides/website-uptime-monitoring/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/guides/website-uptime-monitoring/' },
@@ -12,7 +12,7 @@ export const metadata = {
 export default function UptimeGuide() {
   return (
     <>
-      <SearchTrail parent={['Bien Vitalis', '/vitalis/']} title={metadata.title} path={metadata.alternates.canonical} />
+      <SearchTrail parent={['Bien Vitalis', '/vitalis/']} title={metadata.title.absolute.replace(' | Bien', '')} path={metadata.alternates.canonical} />
       <Intro action={<a className="btn" href="#calculator">Calculate alert delay</a>} beta label="Bien Vitalis · Buyer’s guide" title="How to test a website uptime monitor">
         Test what happens when your website responds but
         customers can’t sign in. Follow the alert from a failed check to the person who confirms recovery.
@@ -51,7 +51,7 @@ export default function UptimeGuide() {
         <ul className="buyer-questions">
           <li>Can you see why an alert was not sent?</li>
           <li>Who is contacted if nobody responds?</li>
-          <li>Can you import your current monitors?</li>
+          <li>Can you see which services are affected?</li>
         </ul>
       </section>
       <Closing title="See Bien Vitalis in a monitoring demo." href="/contact/?product=vitalis&type=demo" />

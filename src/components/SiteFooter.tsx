@@ -23,6 +23,7 @@ export function SiteFooter() {
           <h2>Resources</h2>
           <a href="/blog/">Blog</a>
           <a href="/guides/ai-sales-roleplay/">AI sales roleplay guide</a>
+          <a href="/use-cases/it-operations/">IT and operations</a>
           <a href="/guides/website-uptime-monitoring/">Website monitoring guide</a>
           <a href="/guides/incident-response-drill/">Incident response drill</a>
         </div>

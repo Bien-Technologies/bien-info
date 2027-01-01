@@ -3,7 +3,7 @@ import { SearchTrail } from '@/components/SearchTrail';
 import { Closing, Intro, List } from '@/components/Editorial';
 
 export const metadata = {
-  title: 'AI sales roleplay scorecard and evaluation guide',
+  title: { absolute: 'AI sales roleplay scorecard and evaluation guide | Bien' },
   description: 'Use a free sales roleplay scorecard to assess two pricing conversations. Evaluate objection handling, discovery questions and AI coaching feedback.',
   openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/guides/ai-sales-roleplay/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/guides/ai-sales-roleplay/' },
@@ -12,7 +12,7 @@ export const metadata = {
 export default function SalesRoleplayGuide() {
   return (
     <>
-      <SearchTrail parent={['Elevate use cases', '/solutions/']} title={metadata.title} path={metadata.alternates.canonical} />
+      <SearchTrail parent={['Elevate use cases', '/solutions/']} title={metadata.title.absolute.replace(' | Bien', '')} path={metadata.alternates.canonical} />
       <Intro action={<a className="btn" href="#scorecard">Use the scorecard</a>} beta label="Bien Elevate · Buyer’s guide" title="How to evaluate AI sales roleplay software">
         Bring a difficult pricing conversation to the demo. Can a rep use the feedback to handle the same objection differently on a second attempt?
       </Intro>
