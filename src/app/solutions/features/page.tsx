@@ -68,8 +68,6 @@ const groups: Group[] = [
       "Learners’ own files and web pages",
       'Scoring criteria',
       'Scenario approval',
-      ['Recorded call transcripts', 'On request'],
-      ['Scenarios from call transcripts', 'On request'],
     ],
   },
   {

@@ -33,7 +33,7 @@ export default function Solutions() {
         <p>Your team practises with AI, gets clear feedback and tries again. Managers can see what to coach next.</p>
         <Actions />
         <a className="link" href="/contact/?type=pilot&product=elevate">Apply for the pilot</a>
-        <p className="el-note">Voice practice is recorded with your agreement. You can practise by text instead.</p>
+        <p className="el-note">Voice practice is recorded with your agreement and is available where call recording is cleared for your country. You can practise by text instead.</p>
       </div>
       <ProductShot name="web-voice-practice" phone="phone-text-practice" priority />
     </section>
@@ -76,11 +76,9 @@ export default function Solutions() {
       <h2>Build practice from the way your company works</h2>
       <div className="el-cards">
         <article><h3>Company documents</h3><p>Add product guides, policies or sales material for the AI character to use in the conversation.</p></article>
-        <article><h3>Recorded calls <small className="beta-label">On request</small></h3><p>Upload a call recording, read the transcript and use it to plan the next practice.</p></article>
         <article><h3>AI drafts</h3><p>Describe a situation and get a scenario your team can review and edit.</p></article>
       </div>
-      <p className="el-note">Everyone on the call must give permission. Availability depends on your location. On request means we set this up with you.</p>
-    </section>
+          </section>
     <div className="wash"><section id="practice-on-the-go">
       <h2 id="mobile-practice-title">Practice on the go</h2>
       <p>Prepare before a meeting, review feedback between calls and keep learning away from your desk.</p>

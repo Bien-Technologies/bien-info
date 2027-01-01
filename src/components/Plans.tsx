@@ -34,11 +34,11 @@ const catalogue: Record<Product, Plan[]> = {
   ],
   vitalis: [
     {enabled:true, name:'Free', audience:'Keep an eye on your most important services.', rate:'Free',
-      features:['3 monitors', 'Checks every 5 minutes', 'Email alerts', 'For one person']},
+      features:['3 monitors', 'Checks every 5 minutes', 'Email alerts', '7 days of check history', 'For one person']},
     /* 50 */ {enabled:true, name:'Watch', audience:'Monitor key services and receive alerts.', rate:[499,5.99],
-      features:['10 monitors', 'Checks every 2 minutes']},
+      features:['10 monitors', 'Checks every 2 minutes', '1 status page', '30 days of check history']},
     /* 51 */ {enabled:true, name:'Respond', audience:'Cover more services with faster checks.', rate:[1999,22.99],
-      features:['50 monitors', 'Checks every minute']},
+      features:['50 monitors', 'Checks every minute', '3 status pages', 'On-call schedules', '90 days of check history']},
     /* 52 */ {enabled:true, name:'Enterprise', audience:'Agree limits, browser checks and report drafts.', rate:'Custom',
       features:['Agree on the number of monitors', 'Choose check intervals with our team']},
   ],
@@ -119,6 +119,7 @@ export function Plans({id}: {id:Product}) {
         <h3>Which {elevate ? 'Elevate' : 'Vitalis'} plan fits?</h3>
         <ul>{advice[id].map(([need, plan]) => <li key={plan}>{need}: <strong>{plan}</strong></li>)}</ul>
       </div>
+      {elevate && <p className="plan-note">Voice practice is available where call recording is cleared for your country; text practice is available too.</p>}
       {elevate && <p className="plan-note">Need more practice? Add 100 voice minutes for <Money rates={topUp}/>. Ask us to add them.</p>}
     </> : <div className="plan-actions">
       <a className="btn" href={start}>Start free ↗</a>

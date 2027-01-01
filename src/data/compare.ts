@@ -12,7 +12,7 @@ const bien = {
   elevate: {
     what: 'AI roleplay and coaching: your team practises conversations, gets feedback and tries again',
     free: elevateTrial,
-    price: 'Coach from ₹1,299 or $14.99 per seat each month, five seats minimum',
+    price: 'Practice \u20b9699 or $7.99 a month for one person. Coach from ₹1,299 or $14.99 per seat each month, five seats minimum',
   },
   vitalis: {
     what: 'Uptime monitoring, on-call alerts, incident response and status pages',
@@ -33,7 +33,7 @@ export const comparisons: Comparison[] = [
       ['Free plan', 'Starter: 5 lifetime sessions', bien.elevate.free],
       ['Paid plans', 'Pro $8 and Advanced $20 a month, billed annually. Business and Enterprise on request', bien.elevate.price + '. Pay monthly'],
     ],
-    theirs: ['You want an individual plan billed yearly at a low monthly rate', 'You need the meeting, CRM and chat integrations Yoodli lists, such as Zoom, Teams, Salesforce and HubSpot'],
+    theirs: ['You need the meeting, CRM and chat integrations Yoodli lists, such as Zoom, Teams, Salesforce and HubSpot'],
     ours: ['Managers need to review practice, adjust a score with a reason and assign what comes next', 'You want practice paths and coaching plans built from your own material', 'You prefer monthly billing in rupees or US dollars'],
     sources: [['Yoodli home page', 'https://yoodli.ai'], ['Yoodli pricing', 'https://yoodli.ai/pricing']],
   },
@@ -78,7 +78,7 @@ export const comparisons: Comparison[] = [
       ['Free plan', '10 monitors and heartbeats, 3 minute checks, one status page', bien.vitalis.free],
       ['Paid plans', 'Responder licence $29 a month billed annually; 50 extra monitors $21 a month billed annually', bien.vitalis.price],
     ],
-    theirs: ['You want more free monitors and faster free checks', 'You want logs, metrics and traces from the same supplier', 'You need phone call alerts'],
+    theirs: ['You want more free monitors and faster free checks', 'You want logs, metrics and traces from the same supplier'],
     ours: ['You want one monthly price for a plan instead of a licence for each responder', 'You want to see where an alert went and why it was held back'],
     sources: [['Better Stack uptime', 'https://betterstack.com/uptime'], ['Better Stack pricing', 'https://betterstack.com/pricing']],
   },
