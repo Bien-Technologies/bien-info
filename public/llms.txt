@@ -1,0 +1,20 @@
+# Bien Technologies
+
+> AI software for enterprise teams, based in Noida, India. Two products, both in beta: Bien Elevate (AI roleplay and coaching) and Bien Vitalis (uptime monitoring and incident response). Both are free forever to start, with no credit card required.
+
+## Products
+- [Bien Elevate](https://www.bientechnologies.com/solutions/): people practise important conversations with AI, get feedback and try again; managers see what to coach next
+- [Elevate features](https://www.bientechnologies.com/solutions/features/): what is available, by plan and role
+- [Bien Vitalis](https://www.bientechnologies.com/vitalis/): checks websites and APIs, alerts the person on call and keeps customers informed
+- [Plans and prices](https://www.bientechnologies.com/pricing/): current monthly prices in INR and USD
+
+## Trust
+- [Security and responsible AI](https://www.bientechnologies.com/responsible-ai/)
+- [Privacy notice](https://www.bientechnologies.com/privacy/)
+- [Accessibility statement](https://www.bientechnologies.com/accessibility/)
+
+## More
+- [Use cases](https://www.bientechnologies.com/use-cases/)
+- [Comparisons with other tools](https://www.bientechnologies.com/compare/)
+- [Blog](https://www.bientechnologies.com/blog/)
+- [Contact](https://www.bientechnologies.com/contact/): sales@bientechnologies.com

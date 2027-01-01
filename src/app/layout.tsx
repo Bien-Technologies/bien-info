@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   },
   description:
     'Explore Bien Elevate for AI roleplay and coaching, and Bien Vitalis for uptime monitoring, on-call alerts and incident management.',
+  keywords: ['AI roleplay', 'AI sales coaching', 'conversation practice software', 'uptime monitoring', 'on-call alerting',
+    'incident management', 'status page', 'Bien Elevate', 'Bien Vitalis'],
   // Titles and descriptions for sharing come from each page's own metadata
   openGraph: {
     type: 'website',

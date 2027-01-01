@@ -76,6 +76,7 @@ export default function Security() {
           <h3>Bien Elevate</h3><AgentReview />
           <p>{scoring}</p><RecordingNotice />
           <p>Both products are in beta. Check important AI feedback before acting on it.</p>
+          <p>In Elevate practice you are talking to AI: the character&apos;s words and voice are AI-generated, not a real person. AI feedback can be wrong, so a person should make decisions about people.</p>
         </div>
       </section>
       <ProductDetail id={36} />

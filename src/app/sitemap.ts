@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { industries, teamCases } from '@/data/workshops';
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/data/site';
+import { comparisons } from '@/data/compare';
 import { SOLUTIONS } from '@/data/solutions';
 import { getPublishedPosts } from '@/lib/sanity/posts';
 
@@ -26,6 +27,8 @@ const CORE_ROUTES = [
   '/guides/incident-response-drill/',
   ...[...teamCases.map(t => t.slug), ...Object.keys(industries)].map(slug => '/roleplays/' + slug + '/'),
   '/blog/',
+  '/compare/',
+  ...comparisons.map(c => '/compare/' + c.slug + '/'),
 ] as const;
 
 const productImages: Record<string, string[]> = {

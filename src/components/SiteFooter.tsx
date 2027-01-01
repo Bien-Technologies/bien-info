@@ -26,6 +26,7 @@ export function SiteFooter() {
           <a href="/use-cases/it-operations/">IT and operations</a>
           <a href="/guides/website-uptime-monitoring/">Website monitoring guide</a>
           <a href="/guides/incident-response-drill/">Incident response drill</a>
+          <a href="/compare/">Compare tools</a>
         </div>
         <div>
           <h2>Company</h2>
