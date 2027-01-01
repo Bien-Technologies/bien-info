@@ -28,6 +28,8 @@ const CORE_ROUTES = [
   ...[...teamCases.map(t => t.slug), ...Object.keys(industries)].map(slug => '/roleplays/' + slug + '/'),
   '/blog/',
   '/compare/',
+  '/compare/ai-roleplay-tools/',
+  '/compare/uptime-monitoring-tools/',
   ...comparisons.map(c => '/compare/' + c.slug + '/'),
 ] as const;
 
