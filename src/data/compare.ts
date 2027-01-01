@@ -79,7 +79,7 @@ export const comparisons: Comparison[] = [
       ['Paid plans', 'Responder licence $29 a month billed annually; 50 extra monitors $21 a month billed annually', bien.vitalis.price],
     ],
     theirs: ['You want more free monitors and faster free checks', 'You want logs, metrics and traces from the same supplier'],
-    ours: ['You want one monthly price for a plan instead of a licence for each responder', 'You want to see where an alert went and why it was held back'],
+    ours: ['You want monitoring and on-call response in one monthly plan', 'You want to see where an alert went and why it was held back'],
     sources: [['Better Stack uptime', 'https://betterstack.com/uptime'], ['Better Stack pricing', 'https://betterstack.com/pricing']],
   },
 ];

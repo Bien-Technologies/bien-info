@@ -71,7 +71,8 @@ export default function Vitalis() {
         <h2 id="pricing-heading">Bien Vitalis plans</h2>
         <p>{vitalisFree}</p>
         <CompactPlans id="vitalis" />
-        <a className="btn" href="/pricing/#vitalis">Compare plans</a>
+        <a className="btn" href={vitalisSignUpUrl('vitalis-pricing')}>Start free ↗</a>
+        <a className="second" href="/pricing/#vitalis">Compare plans</a>
         <p>Available in {listLanguages(vitalisLanguages)}.</p>
       </section>
       <div id="faq" className="wash">

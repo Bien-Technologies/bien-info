@@ -67,7 +67,7 @@ for (const path of ['/pricing/', '/solutions/', '/vitalis/', '/beta-pilot/']) {
 }
 assert.equal(pricing.match(/<article class="plan">/g)?.length, 9);
 for (const [,href] of pricing.matchAll(/<article class="plan">.*?<a [^>]*href="([^"]+)"/gs)) {
-  const params = new URLSearchParams(href.split('?')[1].replaceAll('&amp;', '&'));
+  const params = new URLSearchParams(href.split('?').at(-1).replaceAll('&amp;', '&'));
   for (const key of ['plan', 'product', 'billingCountry']) assert(params.get(key), 'Missing ' + key + ' on ' + href);
 }
 for (const html of [pricing, elevate]) {

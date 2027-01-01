@@ -133,7 +133,7 @@ export function ContactForm({plans, children}: {plans: Record<string,string[]>; 
     (product === 'suite' || product === (industry === 'IT and operations' ? 'vitalis' : 'elevate')) ? industry : '';
   const heading = type === 'demo' ? 'Book a demo' : type === 'pilot' ? 'Apply for the pilot'
     : type === 'information' && (plan || planQuestion) ? 'Ask about a plan'
-    : type === 'general' ? 'Apply for the pilot or book a demo' : current.label;
+    : type === 'general' ? 'Talk to us' : current.label;
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();

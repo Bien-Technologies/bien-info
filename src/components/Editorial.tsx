@@ -1,3 +1,4 @@
+import { elevateUrl } from '@/data/site';
 import type { ReactNode } from 'react';
 import { Hexagons } from './Brand';
 
@@ -41,13 +42,13 @@ export function Closing({
   title: string;
   href: string;
   label?: string;
-  signup?: boolean;
+  signup?: boolean | string;
 }) {
   return (
     <div className="close">
       <section>
         <h2>{title}</h2>
-        {signup && <a className="btn" href="https://bienelevate.com/#/signup">Start free</a>}
+        {signup && <a className="btn" href={typeof signup === 'string' ? signup : elevateUrl('try', 'closing')}>Start free</a>}
         <a className="btn" href={href}>
           {label}
         </a>

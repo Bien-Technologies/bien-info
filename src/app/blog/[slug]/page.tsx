@@ -212,6 +212,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
                 Explore Bien Elevate use cases
               </Link>
             )}
+            <Link href="/pricing/" className="link">Start free</Link>
           </div>
         </div>
 

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { bankConversations, bankLeaders, bankQuestions, problems } from '@/data/problems';
-import { contactHref, OG } from '@/data/site';
+import { contactHref, OG, elevateUrl } from '@/data/site';
 import { ProductShot } from './ProductShot';
 import './practice-case.css';
 
@@ -33,7 +33,7 @@ function CaseActions({slug, pilot = false}: {slug: string; pilot?: boolean}) {
   const link = (type:string) => contactHref({product:'elevate',type,industry:slug});
   return <div className="case-actions">
     <a className="btn" href={link('demo')}>Book a demo</a>
-    <a className="second" href="https://bienelevate.com/#/signup">Start free</a>
+    <a className="second" href={elevateUrl('try', 'roleplay')}>Start free</a>
     {pilot && <a className="link" href={link('pilot')}>Apply for the pilot</a>}
   </div>;
 }

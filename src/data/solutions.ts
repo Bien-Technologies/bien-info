@@ -209,7 +209,7 @@ export const SOLUTIONS: Solution[] = [
     headline: 'AI roleplay for enterprise sales and customer service training',
     summary:
       'Use AI roleplay in onboarding and sales coaching to practise budget discussions, review responses with a manager and test a different approach.',
-    metaTitle: 'Sales objection handling and team coaching',
+    metaTitle: 'AI roleplay training for sales and service teams',
     challengeTitle: 'What to listen for during a sales review',
     challenge:
       'Ask the sales representative to identify the budget constraint in the buyer’s own words. Review whether the response addressed that constraint before discussing a discount.',

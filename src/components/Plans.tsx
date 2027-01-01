@@ -1,4 +1,4 @@
-import { vitalisSignUpUrl } from '@/data/site';
+import { vitalisSignUpUrl, elevateUrl } from '@/data/site';
 import { trialDays, freeForever } from '@/data/trials';
 import { review } from '@/data/pilot';
 import { CurrencyScope, PlanLink } from './CurrencyScope';
@@ -48,7 +48,7 @@ const catalogue: Record<Product, Plan[]> = {
 const advice: Record<Product, [string, string][]> = {
   elevate: [['Trying it for yourself', 'Explore'], ['Practising regularly on your own', 'Practice'], ['Coaching a team', 'Coach'],
     [`${plusMinimum} or more people who practise often`, 'Coach Plus'], ['Single sign-on or agreed limits', 'Enterprise']],
-  vitalis: [['Up to 3 services', 'Free'], ['Up to 10 monitors', 'Watch'], ['Up to 50 monitors and faster checks', 'Respond'],
+  vitalis: [['Up to 3 monitors', 'Free'], ['Up to 10 monitors', 'Watch'], ['Up to 50 monitors and faster checks', 'Respond'],
     ['Browser checks or agreed limits', 'Enterprise']],
 };
 
@@ -82,7 +82,7 @@ export function Plans({id}: {id:Product}) {
   const plans = visiblePlans(id);
   const elevate = id === 'elevate';
   const product = elevate ? 'Bien Elevate' : 'Bien Vitalis';
-  const start = elevate ? 'https://bienelevate.com/#/signup' : vitalisSignUpUrl('plans');
+  const start = elevate ? elevateUrl('try', 'plans') : vitalisSignUpUrl('plans');
   const info = '/contact/?type=information&product=' + id;
   return <section className={'plans ' + id} id={id} aria-labelledby={id+'-heading'}>
     <div className="plan-top">
@@ -120,7 +120,7 @@ export function Plans({id}: {id:Product}) {
         <h3>Which {elevate ? 'Elevate' : 'Vitalis'} plan fits?</h3>
         <ul>{advice[id].map(([need, plan]) => <li key={plan}>{need}: <strong>{plan}</strong></li>)}</ul>
       </div>
-      {elevate && <p className="plan-note">Voice practice is available where call recording is cleared for your country; text practice is available too.</p>}
+      {elevate && <p className="plan-note">Every voice practice is recorded with your agreement. Voice is available where call recording is cleared for your country; you can practise by text instead.</p>}
       {elevate && <p className="plan-note">Need more practice? Add 100 voice minutes for <Money rates={topUp}/>. Ask us to add them.</p>}
     </> : <div className="plan-actions">
       <a className="btn" href={start}>Start free ↗</a>

@@ -86,8 +86,9 @@ export function SiteHeader({groups}: {groups: {title: string; links: Destination
           </>)}
           <a href="/pricing/" aria-current={current('/pricing/')}>Pricing</a>
           <a href="/blog/" aria-current={current('/blog/')}>Blog</a>
-          <a className="btn" href="/beta-pilot/" aria-current={current('/beta-pilot/')}>
-            Join the beta pilot
+          <a href="/beta-pilot/" aria-current={current('/beta-pilot/')}>Beta pilot</a>
+          <a className="btn" href="/pricing/">
+            Start free
           </a>
         </div>
       </nav>

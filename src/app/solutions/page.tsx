@@ -1,4 +1,4 @@
-import { OG } from '@/data/site';
+import { OG, elevateUrl } from '@/data/site';
 import { ProductSeo } from '@/components/ProductSeo';
 import { trialSummary } from '@/data/trials';
 import { Audiences } from '@/components/Audiences';
@@ -15,7 +15,7 @@ export const metadata = {
   openGraph: { ...OG, title, description, type: 'website', siteName: 'Bien Technologies', url: '/solutions/', images: ['/elevate/share.png'] },
   alternates: { canonical: '/solutions/' },
 };
-const signup = 'https://bienelevate.com/#/signup';
+const signup = elevateUrl('try', 'solutions');
 const menu = [
   ['#managers','Managers'], ['#your-content','Your content'], ['#practice-on-the-go','On the go'],
   ['#ai-agents','AI agents'], ['#pricing','Plans'], ['/solutions/features/','All features'],

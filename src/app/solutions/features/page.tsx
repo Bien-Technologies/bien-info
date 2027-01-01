@@ -1,4 +1,4 @@
-import { OG } from '@/data/site';
+import { OG, elevateUrl } from '@/data/site';
 import { ProductShot } from '@/components/ProductShot';
 import { SearchTrail } from '@/components/SearchTrail';
 import { betaLanguages, elevateLanguages, scripts } from '@/data/pilot';
@@ -15,7 +15,7 @@ export const metadata = {
   openGraph: { ...OG, type: 'website', siteName: 'Bien Technologies', title, description, url: path, images: ['/elevate/share.png'] },
 };
 
-type Feature = string | [string, 'Enterprise' | 'On request'];
+type Feature = string | [string, 'Enterprise' | 'On request' | 'Upcoming'];
 type Group = {
   title: string;
   items: Feature[];
@@ -34,7 +34,7 @@ const groups: Group[] = [
       'Conversations with several AI characters',
       'Hints during guided practice',
       'Saved scenarios',
-      ['Video practice', 'Enterprise'],
+      ['Video practice', 'Upcoming'],
     ],
   },
   {
@@ -135,7 +135,7 @@ export default function Features() {
       </div>
       <div className="directory-actions">
         <a className="link" href="/guides/ai-sales-roleplay/">Evaluate AI sales roleplay →</a>
-        <a className="btn" href="https://bienelevate.com/#/signup">Start free ↗</a>
+        <a className="btn" href={elevateUrl('try', 'features')}>Start free ↗</a>
         <a className="second" href="/contact/?product=elevate&type=demo">Book a demo</a>
       </div>
     </section>

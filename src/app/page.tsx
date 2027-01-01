@@ -30,7 +30,10 @@ export default function Home() {
               run dependable services and make better decisions.
             </p>
             <div className="actions">
-              <a className="btn" href="#products">
+              <a className="btn" href="/pricing/">
+                Start free
+              </a>
+              <a className="second" href="#products">
                 Explore our products
               </a>
               <a className="second" href="/beta-pilot/">

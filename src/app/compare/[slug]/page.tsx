@@ -1,6 +1,6 @@
 import { Closing, Intro } from '@/components/Editorial';
 import { checked, comparisons } from '@/data/compare';
-import { SITE, OG } from '@/data/site';
+import { SITE, OG, elevateUrl, vitalisSignUpUrl } from '@/data/site';
 import { notFound } from 'next/navigation';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -64,6 +64,7 @@ export default async function ComparisonPage({ params }: Props) {
         <a href="/compare/">All comparisons →</a>
       </div>
     </section>
-    <Closing title="See it with your own team" href="/contact/?type=demo" />
+    <Closing title="See it with your own team" href={'/contact/?product=' + page.product + '&type=demo'}
+      signup={page.product === 'elevate' ? elevateUrl('try', 'compare') : vitalisSignUpUrl('compare')} />
   </>;
 }
