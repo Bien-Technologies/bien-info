@@ -1,3 +1,4 @@
+import { OG } from '@/data/site';
 import { DelayCalculator } from '@/components/GuideTools';
 import { SearchTrail } from '@/components/SearchTrail';
 import { Closing, Intro, List } from '@/components/Editorial';
@@ -5,7 +6,7 @@ import { Closing, Intro, List } from '@/components/Editorial';
 export const metadata = {
   title: { absolute: 'Uptime alert delay calculator and monitoring guide | Bien' },
   description: 'Estimate website monitoring alert delays from your check interval and delivery time. Test API response checks, escalation and recovery.',
-  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/guides/website-uptime-monitoring/', images: ['/og/bien-og-1200x630.png'] },
+  openGraph: { ...OG, type: 'website', siteName: 'Bien Technologies', url: '/guides/website-uptime-monitoring/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/guides/website-uptime-monitoring/' },
 };
 

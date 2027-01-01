@@ -1,3 +1,4 @@
+import { OG } from '@/data/site';
 import { Closing } from '@/components/Editorial';
 import { SearchTrail } from '@/components/SearchTrail';
 
@@ -6,7 +7,7 @@ const description = 'Run a tabletop exercise with an API failure, a missed alert
 const path = '/guides/incident-response-drill/';
 const images = ['/editorial/customers-found-the-outage-first.png'];
 export const metadata = { title: {absolute: title + ' | Bien'}, description, alternates: {canonical: path},
-  openGraph: {title, description, url: path, images}, twitter: {card: 'summary_large_image', images} };
+  openGraph: {...OG, title, description, url: path, images}, twitter: {card: 'summary_large_image', images} };
 
 const moments = [
   ['monitoring', '09:00', 'A failed checkout', 'The home page loads. A test order reaches the payment step, but the checkout API returns an error message with a successful HTTP status.', 'Ask the responder which signal would catch the problem. Check the expected response content as well as the status code.'],

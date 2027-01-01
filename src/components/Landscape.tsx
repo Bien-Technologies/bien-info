@@ -1,3 +1,4 @@
+import { OG } from '@/data/site';
 import { Closing, Intro } from '@/components/Editorial';
 import { checked } from '@/data/compare';
 import { landscapes, type Tool } from '@/data/landscape';
@@ -9,7 +10,7 @@ export function landscapeMetadata(id: Id) {
   const url = '/compare/' + id + '/';
   return {
     title: { absolute: title }, description, keywords, alternates: { canonical: url },
-    openGraph: { title, description, url, images: ['/og/bien-enterprise.png'] },
+    openGraph: { ...OG, title, description, url, images: ['/og/bien-enterprise.png'] },
   };
 }
 

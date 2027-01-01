@@ -6,13 +6,13 @@ import { BlogIndexClient } from '@/components/blog/BlogIndexClient';
 import { getPublishedPosts, pickFeaturedPost } from '@/lib/sanity/posts';
 import { buildSearchIndex } from '@/lib/sanity/searchIndex';
 import type { BlogSearchIndex } from '@/lib/sanity/types';
-import { SITE } from '@/data/site';
+import { SITE, OG } from '@/data/site';
 
 export const metadata: Metadata = {
   title: { absolute: 'AI roleplay and uptime monitoring insights | Bien' },
   description:
     'Guides for learning, IT and procurement leaders on conversation training, service reliability and enterprise AI evaluation.',
-  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/blog/', images: ['/og/bien-og-1200x630.png'] },
+  openGraph: { ...OG, type: 'website', siteName: 'Bien Technologies', url: '/blog/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: `${SITE.domain}/blog/` },
 };
 

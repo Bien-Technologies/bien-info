@@ -1,3 +1,4 @@
+import { OG } from '@/data/site';
 import { problems } from '@/data/problems';
 import { SearchTrail } from '@/components/SearchTrail';
 import { Closing } from '@/components/Editorial';
@@ -9,7 +10,7 @@ const title = 'AI roleplay and monitoring use cases';
 const description = 'Explore AI practice for sales, support, banking, insurance, automotive, education and aviation teams, and guides for IT operations.';
 export const metadata = {
   title, description, alternates: { canonical: '/use-cases/' },
-  openGraph: { title, description, type: 'website', siteName: 'Bien Technologies', url: '/use-cases/', images: ['/og/bien-enterprise.png'] },
+  openGraph: { ...OG, title, description, type: 'website', siteName: 'Bien Technologies', url: '/use-cases/', images: ['/og/bien-enterprise.png'] },
 };
 
 export default function UseCases() {

@@ -1,3 +1,4 @@
+import { OG } from '@/data/site';
 import { Closing, Intro } from '@/components/Editorial';
 import { comparisons } from '@/data/compare';
 
@@ -5,7 +6,7 @@ const title = 'Compare AI roleplay and monitoring tools | Bien';
 const description = 'Side by side comparisons of Bien Elevate and Bien Vitalis with Yoodli, Second Nature, UptimeRobot and Better Stack, from official sources.';
 export const metadata = {
   title: { absolute: title }, description, alternates: { canonical: '/compare/' },
-  openGraph: { title, description, url: '/compare/', images: ['/og/bien-enterprise.png'] },
+  openGraph: { ...OG, title, description, url: '/compare/', images: ['/og/bien-enterprise.png'] },
 };
 
 export default function Compare() {

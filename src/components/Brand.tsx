@@ -54,7 +54,7 @@ export function Products() {
       <div className="audiences">
         <a className="panel" href="/solutions/">
           <div className="product-lockup">
-            <span className="brand-pair" role="img" aria-label="Bien Elevate"><img src="/brand/elevate-mark.webp" alt="" /><img src="/brand/elevate-dark.webp" alt="" /></span>
+            <span className="brand-pair" role="img" aria-label="Bien Elevate"><img src="/brand/elevate-mark.webp" alt="" width={700} height={318} loading="lazy" /><img src="/brand/elevate-dark.webp" alt="" width={720} height={328} loading="lazy" /></span>
             <small className="beta-label">Beta</small>
           </div>
           <ul>
@@ -67,7 +67,7 @@ export function Products() {
         </a>
         <a className="panel" href="/vitalis/">
           <div className="product-lockup">
-            <span className="brand-pair" role="img" aria-label="Bien Vitalis"><img src="/brand/vitalis-mark.webp" alt="" /><img src="/brand/vitalis-dark.webp" alt="" /></span>
+            <span className="brand-pair" role="img" aria-label="Bien Vitalis"><img src="/brand/vitalis-mark.webp" alt="" width={620} height={244} loading="lazy" /><img src="/brand/vitalis-dark.webp" alt="" width={600} height={236} loading="lazy" /></span>
             <small className="beta-label">Beta</small>
           </div>
           <ul>

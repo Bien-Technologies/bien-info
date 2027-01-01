@@ -1,4 +1,4 @@
-import { SITE } from '@/data/site';
+import { SITE, OG } from '@/data/site';
 import { IndustryTiles } from '@/components/IndustryTiles';
 import { visibleAgents } from '@/components/Agents';
 import { ApprovalIllustration, Hexagons, Products } from '@/components/Brand';
@@ -7,7 +7,7 @@ const description = 'Bien Elevate for AI roleplay and Bien Vitalis for uptime mo
 const images = ['/og/bien-enterprise.png'];
 export const metadata = {
   title: { absolute: title }, description,
-  openGraph: { type: 'website', siteName: 'Bien Technologies', title, description, url: '/', images },
+  openGraph: { ...OG, type: 'website', siteName: 'Bien Technologies', title, description, url: '/', images },
   twitter: { card: 'summary_large_image', title, description, images },
   alternates: { canonical: '/' },
 };

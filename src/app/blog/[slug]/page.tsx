@@ -48,7 +48,7 @@ import { urlForImage } from '@/lib/sanity/images';
 import { estimateReadingMinutes, portableTextToPlainText } from '@/lib/sanity/plainText';
 import { getPublishedPostBySlug, getPublishedPosts, relatedPosts } from '@/lib/sanity/posts';
 import { buildSearchIndex } from '@/lib/sanity/searchIndex';
-import { SITE } from '@/data/site';
+import { SITE, OG } from '@/data/site';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
@@ -96,6 +96,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     alternates: { canonical },
     robots: post.noIndex ? { index: false, follow: false } : undefined,
     openGraph: {
+      ...OG,
       title,
       description,
       url: canonical,
@@ -136,6 +137,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     headline: post.title,
     description: post.excerpt,
     datePublished: post.publishedAt,
+    dateModified: post._updatedAt ?? post.publishedAt,
     image: shareImage,
     author: post.author?.name && post.author.name !== 'Bien Technologies Team'
       ? { '@type': 'Person', name: post.author.name }

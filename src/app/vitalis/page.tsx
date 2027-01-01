@@ -1,5 +1,5 @@
 import { ProductSeo } from '@/components/ProductSeo';
-import { vitalisSignUpUrl } from '@/data/site';
+import { vitalisSignUpUrl, OG } from '@/data/site';
 import { vitalisFree } from '@/data/trials';
 import { ProductHighlights, ProductFeatures, ProductDetail } from '@/components/ProductFeatures';
 import { CompactPlans } from '@/components/Plans';
@@ -9,7 +9,7 @@ export const metadata = {
   title: { absolute: 'Uptime monitoring and incident response | Bien Technologies' },
   description:
     'Start free with Bien Vitalis. Monitor websites, APIs and servers, trace alerts and coordinate incident response with your on-call team.',
-  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/vitalis/', images: ['/og/bien-og-1200x630.png'] },
+  openGraph: { ...OG, type: 'website', siteName: 'Bien Technologies', url: '/vitalis/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/vitalis/' },
 };
 const exercises = [

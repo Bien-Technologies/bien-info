@@ -88,6 +88,11 @@ export function ContactForm({plans, children}: {plans: Record<string,string[]>; 
   const [industry, setIndustry] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const doneRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const sentBefore = useRef(false);
+  // Until the page's script is running, the form cannot be sent: a plain browser submit would put the details in the address.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
   // Read ?product=, ?type= and ?industry= from the link that brought the visitor here
   useEffect(() => {
@@ -114,7 +119,13 @@ export function ContactForm({plans, children}: {plans: Record<string,string[]>; 
   }, [plans, select]);
 
   useEffect(() => {
-    if (status === 'sent') doneRef.current?.focus();
+    if (status === 'sent') {
+      sentBefore.current = true;
+      doneRef.current?.focus();
+    } else if (status === 'idle' && sentBefore.current) {
+      sentBefore.current = false;
+      headingRef.current?.focus();
+    }
   }, [status]);
 
   const current = TYPES[type];
@@ -131,9 +142,10 @@ export function ContactForm({plans, children}: {plans: Record<string,string[]>; 
     const data = new FormData(form);
     const found = validate(data);
     setErrors(found);
-    const first = Object.keys(found)[0];
-    if (first) {
-      form.querySelector<HTMLElement>('[name="' + first + '"]')?.focus();
+    const names = Object.keys(found);
+    if (names.length) {
+      // the first field in page order, whatever order the checks ran in
+      form.querySelector<HTMLElement>(names.map(name => '[name="' + name + '"]').join(','))?.focus();
       return;
     }
 
@@ -212,10 +224,11 @@ export function ContactForm({plans, children}: {plans: Record<string,string[]>; 
         </button>
       </div>
   ) : (
-    <form className="form" onSubmit={handleSubmit} aria-busy={status === 'sending'}
+    <form className="form" method="post" onSubmit={handleSubmit} aria-busy={status === 'sending'}
       onChange={() => { setDraft(''); if (status === 'error') setStatus('idle'); }} noValidate aria-labelledby="form-heading">
+      <noscript><p>To send an enquiry without JavaScript, email <a href={'mailto:' + SITE.email}>{SITE.email}</a>.</p></noscript>
       <div>
-        <h2 id="form-heading" className="h-sub">
+        <h2 id="form-heading" className="h-sub" ref={headingRef} tabIndex={-1}>
           What would you like to discuss?
         </h2>
         <p className="muted" aria-live="polite">Your interest: {interest}</p>
@@ -344,7 +357,7 @@ export function ContactForm({plans, children}: {plans: Record<string,string[]>; 
       {/* Honeypot: hidden from people; Web3Forms drops the message if a bot ticks it */}
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" hidden />
 
-      <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
+      <button type="submit" className="btn btn-primary" disabled={!ready || status === 'sending'}>
         {status === 'sending'
           ? 'Sending…'
           : !ACCESS_KEY

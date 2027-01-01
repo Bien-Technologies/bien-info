@@ -1,12 +1,12 @@
 import { directDraft } from '@/lib/enquiryDraft';
 import type { Metadata } from 'next';
 import React from 'react';
-import { SITE } from '@/data/site';
+import { SITE, OG } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'Website privacy notice',
   description: 'How Bien Technologies handles website visits, theme preferences, contact forms and beta pilot enquiries, and how to contact us about your privacy.',
-  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/privacy/', images: ['/og/bien-og-1200x630.png'] },
+  openGraph: { ...OG, type: 'website', siteName: 'Bien Technologies', url: '/privacy/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: `${SITE.domain}/privacy/` },
 };
 

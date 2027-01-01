@@ -108,7 +108,7 @@ export function BlogIndexClient({
             ) : null}
           </div>
 
-          <h2 aria-live="polite" id="blog-latest-heading" className="h-section" style={{ marginBottom: 28 }}>
+          <h2 id="blog-latest-heading" className="h-section" style={{ marginBottom: 28 }}>
             {query || category ? 'Matching articles' : 'Latest articles'}
           </h2>
 

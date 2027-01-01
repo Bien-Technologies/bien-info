@@ -1,9 +1,10 @@
+import { OG } from '@/data/site';
 import { Intro } from '@/components/Editorial';
 import { Products } from '@/components/Brand';
 export const metadata = {
   title: 'Our company and mission',
   description: 'Learn about Bien Technologies, our mission and the principles behind our AI roleplay and uptime monitoring products, Bien Elevate and Bien Vitalis.',
-  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/company/', images: ['/og/bien-og-1200x630.png'] },
+  openGraph: { ...OG, type: 'website', siteName: 'Bien Technologies', url: '/company/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/company/' },
 };
 export default function Company() {

@@ -1,7 +1,7 @@
-import { SITE } from '@/data/site';
+import { SITE, OG } from '@/data/site';
 export const metadata = {
   title: 'Platform architecture',
-  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/responsible-ai/', images: ['/og/bien-og-1200x630.png'] },
+  openGraph: { ...OG, type: 'website', siteName: 'Bien Technologies', url: '/responsible-ai/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/responsible-ai/' },
   robots: { index: false },
 };

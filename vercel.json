@@ -4,10 +4,26 @@
   "outputDirectory": "out",
   "trailingSlash": true,
   "redirects": [
-    { "source": "/platform", "destination": "/responsible-ai/", "statusCode": 301 },
-    { "source": "/platform/", "destination": "/responsible-ai/", "statusCode": 301 },
-    { "source": "/skilluna", "destination": "/", "permanent": true },
-    { "source": "/skilluna/:path*", "destination": "/", "permanent": true },
+    {
+      "source": "/platform",
+      "destination": "/responsible-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/platform/",
+      "destination": "/responsible-ai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/skilluna",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/skilluna/:path*",
+      "destination": "/",
+      "permanent": true
+    },
     {
       "source": "/elevate",
       "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
@@ -82,6 +98,17 @@
       "source": "/demo/",
       "destination": "/contact/?type=demo",
       "statusCode": 302
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(fonts|brand|elevate|editorial|art|og)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     }
   ]
 }

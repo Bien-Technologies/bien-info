@@ -1,7 +1,7 @@
 import { caseGroups } from '@/data/useCases';
 import type { Metadata } from 'next';
 import React from 'react';
-import { SITE } from '@/data/site';
+import { SITE, OG } from '@/data/site';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import './globals.css';
@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     'incident management', 'status page', 'Bien Elevate', 'Bien Vitalis'],
   // Titles and descriptions for sharing come from each page's own metadata
   openGraph: {
+    ...OG,
     type: 'website',
     siteName: SITE.name,
     locale: 'en_GB',
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: { card: 'summary_large_image', images: ['/og/bien-og-1200x630.png'] },
+  twitter: { card: 'summary_large_image' },
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },

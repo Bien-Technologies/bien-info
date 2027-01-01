@@ -132,7 +132,7 @@ export const SOLUTIONS: Solution[] = [
     headline: 'AI roleplay for graduate job interviews in education',
     summary:
       'Help students prepare for job interviews with AI interview roleplay. Practise explaining project decisions and adapting when an interviewer changes the brief.',
-    metaTitle: 'AI mock interviews for job interviews',
+    metaTitle: 'AI mock interview practice for students',
     challengeTitle: 'Assess the reasoning behind a project decision',
     challenge:
       'A prepared project summary can obscure how a student made a decision. Change one constraint and ask what the student would keep, defer or measure.',

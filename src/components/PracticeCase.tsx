@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { bankConversations, bankLeaders, bankQuestions, problems } from '@/data/problems';
-import { contactHref } from '@/data/site';
+import { contactHref, OG } from '@/data/site';
 import { ProductShot } from './ProductShot';
 import './practice-case.css';
 
@@ -24,7 +24,7 @@ export function caseMetadata(slug: string, title: string, description: string, p
   const full = title + ' | Bien';
   return {
     title: {absolute: full}, description, alternates: {canonical: path},
-    openGraph: {type: 'website' as const, title: full, description, url: path, images},
+    openGraph: {...OG, type: 'website' as const, title: full, description, url: path, images},
     twitter: {card: 'summary_large_image' as const, title: full, description, images},
   };
 }

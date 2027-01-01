@@ -1,6 +1,6 @@
 import { Closing, Intro } from '@/components/Editorial';
 import { checked, comparisons } from '@/data/compare';
-import { SITE } from '@/data/site';
+import { SITE, OG } from '@/data/site';
 import { notFound } from 'next/navigation';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props) {
   const url = '/compare/' + slug + '/';
   return {
     title: { absolute: title }, description, keywords, alternates: { canonical: url },
-    openGraph: { title, description, url, images: ['/og/bien-enterprise.png'] },
+    openGraph: { ...OG, title, description, url, images: ['/og/bien-enterprise.png'] },
   };
 }
 

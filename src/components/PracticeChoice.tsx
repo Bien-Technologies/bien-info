@@ -13,7 +13,8 @@ export function PracticeChoice({ options, feedback }: { options: string[]; feedb
             onClick={() => select(i)}>{option}</button>
         ))}
         <div aria-live="polite">{selected !== undefined && <p>{feedback[selected]}</p>}</div>
-        <noscript>{feedback.map((note, i) => <p key={note}>{options[i]}: {note}</p>)}</noscript>
+        <details><summary>Read the feedback for every answer</summary>
+          {feedback.map((note, i) => <p key={note}>{options[i]}: {note}</p>)}</details>
       </div>
     </section>
   );

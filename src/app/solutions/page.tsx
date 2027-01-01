@@ -1,3 +1,4 @@
+import { OG } from '@/data/site';
 import { ProductSeo } from '@/components/ProductSeo';
 import { trialSummary } from '@/data/trials';
 import { Audiences } from '@/components/Audiences';
@@ -11,7 +12,7 @@ const title = 'AI roleplay and coaching for sales and support teams';
 const description = 'Start free with Bien Elevate: 5 practice sessions and 30 voice minutes in your first 30 days, then one voice and one text session each month.';
 export const metadata = {
   title: { absolute: title + ' | Bien' }, description,
-  openGraph: { title, description, type: 'website', siteName: 'Bien Technologies', url: '/solutions/', images: ['/elevate/share.png'] },
+  openGraph: { ...OG, title, description, type: 'website', siteName: 'Bien Technologies', url: '/solutions/', images: ['/elevate/share.png'] },
   alternates: { canonical: '/solutions/' },
 };
 const signup = 'https://bienelevate.com/#/signup';

@@ -26,3 +26,6 @@ export function contactHref(params: { product?: string; type?: string; industry?
   const qs = new URLSearchParams(params as Record<string, string>).toString();
   return qs ? `/contact/?${qs}` : '/contact/';
 }
+
+/** Sharing defaults. Next replaces, not merges, openGraph, so each page spreads these. */
+export const OG = { type: 'website', siteName: 'Bien Technologies', locale: 'en_GB' } as const;

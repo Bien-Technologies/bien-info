@@ -1,3 +1,4 @@
+import { OG } from '@/data/site';
 import { RoleplayScorecard } from '@/components/GuideTools';
 import { SearchTrail } from '@/components/SearchTrail';
 import { Closing, Intro, List } from '@/components/Editorial';
@@ -5,7 +6,7 @@ import { Closing, Intro, List } from '@/components/Editorial';
 export const metadata = {
   title: { absolute: 'AI sales roleplay scorecard and evaluation guide | Bien' },
   description: 'Use a free sales roleplay scorecard to assess two pricing conversations. Evaluate objection handling, discovery questions and AI coaching feedback.',
-  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/guides/ai-sales-roleplay/', images: ['/og/bien-og-1200x630.png'] },
+  openGraph: { ...OG, type: 'website', siteName: 'Bien Technologies', url: '/guides/ai-sales-roleplay/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/guides/ai-sales-roleplay/' },
 };
 

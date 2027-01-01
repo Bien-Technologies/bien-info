@@ -3,14 +3,14 @@ import { directDraft } from '@/lib/enquiryDraft';
 import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
-import { SITE, elevateUrl } from '@/data/site';
+import { SITE, elevateUrl, OG } from '@/data/site';
 import { ContactForm } from '@/components/ContactForm';
 
 export const metadata: Metadata = {
   title: { absolute: 'Apply for the beta pilot or book a demo | Bien' },
   description:
     'Apply for the Bien Elevate or Bien Vitalis beta pilot, book a 20-minute product demonstration, request a technical review or contact Bien Technologies.',
-  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/contact/', images: ['/og/bien-og-1200x630.png'] },
+  openGraph: { ...OG, type: 'website', siteName: 'Bien Technologies', url: '/contact/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: `${SITE.domain}/contact/` },
 };
 

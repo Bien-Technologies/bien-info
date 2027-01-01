@@ -1,3 +1,4 @@
+import { OG } from '@/data/site';
 import { afterTrial } from '@/data/trials';
 import { Plans, coachMinutes, coachMinimum } from '@/components/Plans';
 import { CurrencyScope } from '@/components/CurrencyScope';
@@ -7,7 +8,7 @@ const title = 'Bien Elevate and Bien Vitalis pricing';
 const description = 'Compare monthly plans for AI roleplay and monitoring. Both products are free forever to start, with no credit card required.';
 export const metadata = {
   title: { absolute: title + ' | Bien' }, description, alternates: {canonical: '/pricing/'},
-  openGraph: {title, description, url: '/pricing/', images: ['/og/bien-enterprise.png']},
+  openGraph: {...OG, title, description, url: '/pricing/', images: ['/og/bien-enterprise.png']},
 };
 
 export default function Pricing() {

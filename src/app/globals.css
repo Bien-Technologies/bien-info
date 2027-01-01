@@ -147,7 +147,7 @@ button:hover {
   text-underline-offset: 5px;
 }
 :focus-visible {
-  outline: 3px solid #ea7625;
+  outline: 3px solid var(--focus);
   outline-offset: 5px;
 }
 .skip {

@@ -1,14 +1,14 @@
-import { vitalisSignUpUrl } from '@/data/site';
+import { vitalisSignUpUrl, OG } from '@/data/site';
 import { CaseBreadcrumb } from '@/components/SearchTrail';
 import { Intro } from '@/components/Editorial';
 import { outage } from '@/data/useCases';
 
 const title = 'Website outage and incident response | Bien';
 const description = 'Find service failures, alert the right person and keep customers informed. See how IT and operations teams use Bien Vitalis.';
-const images = ['/art/vitalis/on_call.webp'];
+const images = [{url: '/og/bien-vitalis-on-call.png', width: 1200, height: 630, alt: 'Bien Vitalis on-call alerting'}];
 export const metadata = {
   title: {absolute:title}, description, alternates: {canonical:outage.href},
-  openGraph: {title, description, url:outage.href, images},
+  openGraph: {...OG, title, description, url:outage.href, images},
   twitter: {card: 'summary_large_image',title,description,images},
 };
 
@@ -24,7 +24,7 @@ export default function Operations() {
     <CaseBreadcrumb path={outage.href} title={outage.name} />
     <Intro beta label="Bien Vitalis" title={outage.text} action={<Actions />}
       visual={<figure className="on-call-art">
-        <img className="rotation-art" src={images[0]} alt="An alert passes to the next responder in the on-call rotation." width={1920} height={800} />
+        <img className="rotation-art" src="/art/vitalis/on_call.webp" alt="An alert passes to the next responder in the on-call rotation." width={1920} height={800} />
         <img className="rotation-brand" src="/brand/vitalis-dark.webp" alt="Bien Vitalis" width={240} />
       </figure>}>
       The home page loads, but payments fail. The alert goes to someone who has finished their shift. Customers wait for an update.

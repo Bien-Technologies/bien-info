@@ -1,3 +1,4 @@
+import { OG } from '@/data/site';
 import { ProductShot } from '@/components/ProductShot';
 import { SearchTrail } from '@/components/SearchTrail';
 import { betaLanguages, elevateLanguages, scripts } from '@/data/pilot';
@@ -11,7 +12,7 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { type: 'website', siteName: 'Bien Technologies', title, description, url: path, images: ['/elevate/share.png'] },
+  openGraph: { ...OG, type: 'website', siteName: 'Bien Technologies', title, description, url: path, images: ['/elevate/share.png'] },
 };
 
 type Feature = string | [string, 'Enterprise' | 'On request'];

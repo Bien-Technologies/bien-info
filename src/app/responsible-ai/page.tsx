@@ -1,3 +1,4 @@
+import { OG } from '@/data/site';
 import { ProductDetail } from '@/components/ProductFeatures';
 import { RecordingNotice, scoring } from '@/components/ElevateScreens';
 import { AgentReview } from '@/components/Agents';
@@ -6,7 +7,7 @@ export const metadata = {
   title: 'Security and responsible AI',
   description:
     'Review workspace access, data separation, AI providers, decision records and human approval in Bien Elevate and Bien Vitalis before a technical review.',
-  openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/responsible-ai/', images: ['/og/bien-og-1200x630.png'] },
+  openGraph: { ...OG, type: 'website', siteName: 'Bien Technologies', url: '/responsible-ai/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/responsible-ai/' },
 };
 const topics = [
@@ -110,6 +111,7 @@ export default function Security() {
               the technical review.
             </p>
             <ul>{topics.map(([heading, , , limit]) => <li key={heading}>{limit}</li>)}</ul>
+            <p><a href="/blog/questions-before-buying-workplace-ai/">Questions to ask before buying workplace AI</a></p>
             <p>
               For enquiries submitted on this website, read the <a href="/privacy/">website privacy notice</a>
               .
