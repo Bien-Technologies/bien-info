@@ -19,7 +19,7 @@
       "permanent": true
     },
     {
-      "source": "/skilluna/:path*",
+      "source": "/skilluna/:path(.*)",
       "destination": "/",
       "permanent": true
     },
