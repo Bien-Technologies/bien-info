@@ -35,12 +35,14 @@ export function SiteFooter() {
           <a href="/contact/">Contact</a>
         </div>
       </nav>
-      <a href="#top">Bien Technologies ↑</a>
-      <span>{SITE.city}</span>
-      <a href={directDraft()}>{SITE.email}</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/accessibility/">Accessibility</a>
-      <Theme />
+      <div className="footer-bar">
+        <div><a href="#top">Bien Technologies ↑</a>
+          <span>{SITE.city}</span></div>
+        <div><a href={directDraft()}>{SITE.email}</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/accessibility/">Accessibility</a></div>
+        <Theme />
+      </div>
     </footer>
   );
 }
