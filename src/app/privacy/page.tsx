@@ -35,7 +35,7 @@ export default function PrivacyPage() {
             We host our fonts on this website. We use Sanity to manage editorial content. When an article
             includes images hosted by Sanity, your browser requests them from Sanity’s image service.
           </p>
-          <p>Your browser stores your theme choice on this device so the site can use it on your next visit. We also store your choice of currency in your browser. You can select System in the footer to follow your device settings.</p>
+          <p>Your browser stores your theme choice on this device so the site can use it on your next visit. We also store your chosen billing country in your browser. You can select System in the footer to follow your device settings.</p>
           <h2>Contact and pilot enquiries</h2>
           <p>
             We use your name, email address, message and enquiry details to respond to you. You may also

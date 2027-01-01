@@ -43,7 +43,12 @@ function BankTopics() {
     <h2>Which conversation worries you most?</h2>
     <div className="bank-topics">
       {bankConversations.map(([id,topic,line,skill]) =>
-        <a key={id} href={'/roleplays/bfsi/#' + id}>
+        id === 'rate-comparison' ? <div key={id} className="lending">
+          <h3>{topic}</h3><p>“{line}”</p><p>{skill}</p>
+          <a className="link" href="/roleplays/bfsi/#rate-comparison">Rate comparison</a>{' · '}
+          <a className="link" href="/roleplays/bfsi/#fee-explanation">Fee explanation</a>{' · '}
+          <a className="link" href="/roleplays/bfsi/#disclosure">Disclosure</a>
+        </div> : <a key={id} href={'/roleplays/bfsi/#' + id}>
           <h3>{topic} →</h3>
           <p>“{line}”</p><p>{skill}</p>
         </a>)}
@@ -74,7 +79,7 @@ function BankContext() {
       <h2>Why it matters</h2>
       <p>Complaints are a daily reality for financial services firms.</p>
       <div className="bank-sources">
-        <p>India: 13,34,244 complaints received under the RBI Ombudsman scheme in 2024-25. <a className="link" href="https://www.rbi.org.in/hindi1/Upload/Publications/PDFs/ARRBIOS202425HN94C83761CD46495A88A0959728A9F7D1.PDF#page=13">RBI annual report (Hindi PDF)</a></p>
+        <p>India: 13,34,244 complaints received under the RBI Ombudsman scheme in 2024-25. <a className="link" href="https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23441">RBI annual report</a></p>
         <p>UK: 1.74 million complaints received by financial services firms in the second half of 2025. <a className="link" href="https://www.fca.org.uk/data/complaints-data/aggregate-complaints-data-2025-h2">FCA complaints data</a></p>
       </div>
     </section></div>
@@ -108,7 +113,7 @@ export function PracticeCase({slug,topic,example,children}: {
     slug === 'education' ? 'See which skills students need to practise before the interview.'
       : 'See who needs coaching and recommend what to practise next.',
   ];
-  return <div className="practice-case">
+  return <div className={banking ? 'practice-case banking' : 'practice-case'}>
     <section className="case-opening">
       <span className="kicker">{topic}</span>
       <h1>{headline}</h1>

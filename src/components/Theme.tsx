@@ -1,4 +1,5 @@
 'use client';
+import { SegmentedChoice } from './SegmentedChoice';
 import { useEffect, useState } from 'react';
 
 export function Theme() {
@@ -17,11 +18,6 @@ export function Theme() {
       else localStorage.setItem('bien-theme', value);
     } catch { /* The selection still applies when storage is blocked. */ }
   }
-  return <label className="theme-choice">Theme
-    <select value={theme} onChange={e => choose(e.target.value)}>
-      <option value="system">System</option>
-      <option value="light">Light</option>
-      <option value="dark">Dark</option>
-    </select>
-  </label>;
+  return <SegmentedChoice label="Theme" name="theme" options={['System','Light','Dark']}
+    value={theme[0].toUpperCase() + theme.slice(1)} onSelect={option => choose(option.toLowerCase())}/>;
 }

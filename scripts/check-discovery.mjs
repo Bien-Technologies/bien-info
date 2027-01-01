@@ -18,6 +18,7 @@ for (const [, url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
   descriptions.add(description);
   assert.equal(html.match(/<h1[ >]/g)?.length, 1, 'Expected one main heading on ' + path);
   assert(html.includes('property="og:url" content="' + url + '"'), 'Incorrect sharing URL on ' + path);
+  assert.equal(html.match(/name="theme"/g)?.length, 3, 'Expected System, Light and Dark on ' + path);
   const structured = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
     .map(match => JSON.parse(match[1]));
   if (/^\/(guides|roleplays|solutions|blog)\/[^/]+\/$/.test(path)) {
@@ -58,7 +59,17 @@ for (const id of ['managers', 'your-content', 'practice-on-the-go', 'mobile-prac
   assert(elevate.includes('id="' + id + '"'), 'Missing Elevate link target #' + id);
 }
 const pricing = pages.get('/pricing/').html;
-assert.equal(pricing.match(/name="currency"/g)?.length, 2, 'Expected one pair of currency options');
+for (const path of ['/pricing/', '/solutions/', '/vitalis/', '/beta-pilot/']) {
+  const {html} = pages.get(path);
+  assert.equal(html.match(/name="billingCountry"/g)?.length, 2, 'Expected billing countries on ' + path);
+  assert(html.includes('Contact us for INR prices.'), 'Missing no-script pricing guidance on ' + path);
+  if (path !== '/vitalis/') assert(html.includes('Coach Plus'), 'Missing Coach Plus on ' + path);
+}
+assert.equal(pricing.match(/<article class="plan">/g)?.length, 8);
+for (const [,href] of pricing.matchAll(/<article class="plan">.*?<a [^>]*href="([^"]+)"/gs)) {
+  const params = new URLSearchParams(href.split('?')[1].replaceAll('&amp;', '&'));
+  for (const key of ['plan', 'product', 'billingCountry']) assert(params.get(key), 'Missing ' + key + ' on ' + href);
+}
 for (const html of [pricing, elevate]) {
   assert.doesNotMatch(html, /seat calculator|seat-calculator|<input[^>]+type="(?:number|range)"/i);
 }

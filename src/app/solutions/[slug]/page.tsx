@@ -44,17 +44,17 @@ export default async function Solution({ params }: Props) {
         <p>{s.prompt}</p>
       </div>
     </>}>
-      <section className="case-rounds">
+      {s.slug !== 'bfsi' && <section className="case-rounds">
         <h2>Related training scenarios</h2>
         <div>{s.scenarios.map(({title,detail}, i) => (
           <a key={title} href={scenarioPath(s.slug, i)}>
             <h3>{title} →</h3><p>{detail}</p>
           </a>
         ))}</div>
-      </section>
+      </section>}
       <div className="wash">
-        <section className="case-two">
-          <div><h2>{s.challengeTitle}</h2><p>{s.challenge}</p></div>
+        <section className={s.slug === 'bfsi' ? undefined : 'case-two'}>
+          {s.slug !== 'bfsi' && <div><h2>{s.challengeTitle}</h2><p>{s.challenge}</p></div>}
           <div><h3>Teams and roles</h3><p>{s.audience}</p>
             <a className="link" href="/use-cases/">All use cases →</a></div>
         </section>

@@ -6,7 +6,7 @@ import { IndustryTiles } from '@/components/IndustryTiles';
 import './elevate.css';
 
 const title = 'AI roleplay and coaching for sales and support teams';
-const description = 'Help sales and support teams practise conversations with AI, build scenarios from company documents and review feedback on the web or by phone.';
+const description = 'Help sales and support teams practise conversations with AI, build scenarios, review feedback and compare monthly coaching plans.';
 export const metadata = {
   title: { absolute: title + ' | Bien' }, description,
   openGraph: { title, description, type: 'website', siteName: 'Bien Technologies', url: '/solutions/', images: ['/elevate/share.png'] },

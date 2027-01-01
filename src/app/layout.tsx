@@ -90,6 +90,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1220" />
         <script dangerouslySetInnerHTML={{ __html: `
           (function () {
+            var zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            var country = zone === 'Asia/Kolkata' || zone === 'Asia/Calcutta' ? 'India' : 'Outside India';
+            try {
+              localStorage.removeItem('bien.currency');
+              var saved = localStorage.getItem('bien.billingCountry');
+              if (saved === 'India' || saved === 'Outside India') country = saved;
+            } catch {}
+            document.documentElement.dataset.billingCountry = country;
             var choice = 'system';
             try { choice = localStorage.getItem('bien-theme') || 'system'; } catch {}
             if (choice === 'light' || choice === 'dark') {

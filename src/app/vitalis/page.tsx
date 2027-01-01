@@ -5,7 +5,7 @@ import { Intro, Closing, More } from '@/components/Editorial';
 export const metadata = {
   title: { absolute: 'Uptime monitoring and incident response | Bien Technologies' },
   description:
-    'Monitor websites, APIs and servers with Bien Vitalis. Trace alert routing, coordinate the on-call response and publish incident updates for customers.',
+    'Monitor websites, APIs and servers with Bien Vitalis. Compare monthly plans, trace alerts and coordinate incident response with your on-call team.',
   openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/vitalis/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/vitalis/' },
 };
@@ -54,6 +54,7 @@ export default function Vitalis() {
       </div>
       <ProductHighlights product="vitalis" />
       <ProductFeatures product="vitalis" />
+      <div className="editorial"><p>Features marked <strong>Selected plans</strong> vary by plan. <a className="link" href="/contact/?type=information&amp;topic=plan&amp;product=vitalis">Ask us which plan fits your team.</a></p></div>
       <ProductDetail id={35} />
       <section className="practical-exercises">
         <h2>Practical exercises</h2>

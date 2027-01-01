@@ -6,6 +6,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { SITE } from '@/data/site';
 import { getSolution } from '@/data/solutions';
+import { useBillingCountry } from './CurrencyScope';
 import { teams } from '@/data/useCases';
 
 // Web3Forms access keys are public by design: they only allow sending to the inbox they were created for.
@@ -81,6 +82,7 @@ export function ContactForm({plans, children}: {plans: Record<string,string[]>; 
   const [status, setStatus] = useState<Status>('idle');
   const [type, setType] = useState<TypeId>('general');
   const [product, setProduct] = useState('help');
+  const {country, select} = useBillingCountry();
   const [plan, setPlan] = useState('');
   const [planQuestion, setPlanQuestion] = useState(false);
   const [industry, setIndustry] = useState('');
@@ -92,6 +94,8 @@ export function ContactForm({plans, children}: {plans: Record<string,string[]>; 
     const q = new URLSearchParams(window.location.search);
     const p = q.get('product') ?? '';
     const t = q.get('type') ?? '';
+    const billing = q.get('billingCountry');
+    if (t === 'information' && billing && billing !== document.documentElement.dataset.billingCountry) select(billing);
     const selection = q.get('plan') ?? '';
     if (t === 'information' && (p === 'elevate' || p === 'vitalis') && plans[p].includes(selection)) setPlan(selection);
     if (Object.hasOwn(PRODUCT_CHOICES, p)) setProduct(p);
@@ -107,7 +111,7 @@ export function ContactForm({plans, children}: {plans: Record<string,string[]>; 
       if (!Object.hasOwn(TYPES, t)) setType('demo');
     }
     setPlanQuestion(q.get('topic') === 'plan');
-  }, [plans]);
+  }, [plans, select]);
 
   useEffect(() => {
     if (status === 'sent') doneRef.current?.focus();
@@ -139,7 +143,10 @@ export function ContactForm({plans, children}: {plans: Record<string,string[]>; 
     data.delete('topic');
     data.delete('interest');
     data.set('enquiry_type', current.label);
-    if (type === 'information' && plan) data.set('plan', plan);
+    if (type === 'information' && plan) {
+      data.set('plan', plan);
+      data.set('billingCountry', country);
+    }
     if (productName) data.set('product', productName);
     if (selectedUseCase) data.set('solution', selectedUseCase);
     const mail = enquiryDraft(type, data);
@@ -195,7 +202,7 @@ export function ContactForm({plans, children}: {plans: Record<string,string[]>; 
     );
   }
 
-  const interest = selectedUseCase || (plan ? PRODUCT_CHOICES[product] + ' · ' + plan : current.product ? PRODUCT_CHOICES[product] : current.label);
+  const interest = selectedUseCase || (current.product ? PRODUCT_CHOICES[product] : current.label);
   const formContent = status === 'sent' ? (
       <div className="form" ref={doneRef} tabIndex={-1} role="status">
         <h2 className="h-sub">{type === 'pilot' ? 'Beta pilot application submitted.' : 'Enquiry submitted.'}</h2>
@@ -212,8 +219,24 @@ export function ContactForm({plans, children}: {plans: Record<string,string[]>; 
           What would you like to discuss?
         </h2>
         <p className="muted" aria-live="polite">Your interest: {interest}</p>
+        {type === 'information' && plan && <p aria-live="polite">Your plan: {plan} · Billing country: {country}</p>}
       </div>
 
+      {type === 'information' && plans[product] && <div className="form-row">
+        <div className="field">
+          <label htmlFor="cf-plan">Your plan</label>
+          <select id="cf-plan" value={plan} onChange={e => setPlan(e.target.value)}>
+            <option value="">Choose a plan</option>
+            {plans[product].map(name => <option key={name}>{name}</option>)}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="cf-country">Billing country</label>
+          <select id="cf-country" value={country} onChange={e => select(e.target.value)}>
+            <option>India</option><option>Outside India</option>
+          </select>
+        </div>
+      </div>}
       <div className="form-row">
         <div className="field">
           <label htmlFor="cf-type">Enquiry type</label>

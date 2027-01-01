@@ -1,10 +1,12 @@
+import { CurrencyScope } from '@/components/CurrencyScope';
+import { PlanSummary } from '@/components/Plans';
 import { ScreenShot, scoring } from '@/components/ElevateScreens';
 import { Closing, Intro } from '@/components/Editorial';
 import { pendingLanguages, betaLanguages, listLanguages, vitalisLanguages } from '@/data/pilot';
 
 const url = '/beta-pilot/';
 const title = 'Enterprise beta pilot for Elevate and Vitalis';
-const description = 'Apply to try Bien Elevate for workplace conversations or Bien Vitalis for uptime monitoring. Review subscription pricing, languages and how to apply.';
+const description = 'Apply to try Bien Elevate for workplace conversations or Bien Vitalis for uptime monitoring. Compare monthly plans, languages and how to apply.';
 export const metadata = {
   title: {absolute: title + ' | Bien'}, description, alternates: { canonical: url },
   openGraph: { type: 'website', siteName: 'Bien Technologies', url, title, description, images: ['/og/bien-enterprise.png'] },
@@ -58,6 +60,10 @@ export default function BetaPilot() {
       <div className="wash">
         <section className="review pilot-pricing" id="pricing" aria-label="Product plans">
           {visibleTerms.length > 0 && <h2>Product plans and pilot terms</h2>}
+          <CurrencyScope>
+            <h3>Bien Elevate</h3><PlanSummary id="elevate"/>
+            <h3>Bien Vitalis</h3><PlanSummary id="vitalis"/>
+          </CurrencyScope>
           <div className="pilot-links">
             <a href="/solutions/#pricing">Bien Elevate plans →</a>
             <a href="/vitalis/#pricing">Bien Vitalis plans →</a>

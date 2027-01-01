@@ -31,6 +31,7 @@ export function enquiryDraft(topic: Topic, data: FormData) {
   return mailto(subject, [
     'Hello Bien Technologies team,', '', openings[topic],
     ...(product ? [`Product: ${product}`] : []),
+    ...(value('billingCountry') ? ['Billing country: ' + value('billingCountry')] : []),
     ...(value('plan') ? ['Plan: ' + value('plan')] : []),
     ...(industry ? [`Use case: ${industry}`] : []),
     ...(value('team_size') ? [`Team size: ${value('team_size')}`] : []),

@@ -1,48 +1,59 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { SegmentedChoice } from './SegmentedChoice';
+import { createContext, useContext, useCallback, useEffect, useState, type ReactNode } from 'react';
 
-const key = 'bien.currency';
+const CountryContext = createContext('Outside India');
+const key = 'bien.billingCountry';
+const countries = ['India', 'Outside India'];
 
-export function CurrencyScope({children, picker = false}: {children: ReactNode; picker?: boolean}) {
-  const [currency, setCurrency] = useState('USD');
+export function useBillingCountry() {
+  const [country, setCountry] = useState('Outside India');
   useEffect(() => {
-    const regional = new Intl.Locale(navigator.language).region === 'IN' ? 'INR' : 'USD';
     function restore() {
-      try {
-        const saved = localStorage.getItem(key);
-        setCurrency(saved === 'INR' || saved === 'USD' ? saved : regional);
-      } catch {
-        setCurrency(regional);
-      }
+      const root = document.documentElement;
+      let choice = root.dataset.billingCountry;
+      try { choice = localStorage.getItem(key) || choice; } catch {}
+      root.dataset.billingCountry = choice === 'India' ? 'India' : 'Outside India';
+      setCountry(root.dataset.billingCountry);
     }
     restore();
     window.addEventListener('pageshow', restore);
     window.addEventListener('storage', restore);
+    window.addEventListener('billing-change', restore);
     return () => {
       window.removeEventListener('pageshow', restore);
       window.removeEventListener('storage', restore);
+      window.removeEventListener('billing-change', restore);
     };
   }, []);
 
-  function select(code: string) {
-    setCurrency(code);
-    try {
-      localStorage.setItem(key, code);
-    } catch {
-      // The currency can still be changed on this page.
-    }
-  }
+  const select = useCallback((choice: string) => {
+    if (!countries.includes(choice)) return;
+    document.documentElement.dataset.billingCountry = choice;
+    setCountry(choice);
+    try { localStorage.setItem(key, choice); } catch {}
+    window.dispatchEvent(new Event('billing-change'));
+  }, []);
+  return {country, select};
+}
 
-  return <div className="currency-scope" data-currency={currency}>
-    {picker && <fieldset className="currencies">
-      <legend>Monthly billing</legend>
-      {['INR', 'USD'].map(code =>
-        <label key={code}>
-          <input type="radio" name="currency" value={code} checked={currency === code} onChange={() => select(code)} />
-          {code === 'INR' ? '₹ INR' : '$ USD'}
-        </label>)}
-    </fieldset>}
-    {children}
+export function PlanLink({href, product, plan, trial, children}: {
+  href:string; product:string; plan:string; trial:boolean; children:ReactNode;
+}) {
+  const country = useContext(CountryContext);
+  const query = new URLSearchParams({product, plan, billingCountry:country});
+  const target = trial ? href + '?' + query : href + '&plan=' + encodeURIComponent(plan) + '&billingCountry=' + encodeURIComponent(country);
+  return <a className={trial ? 'btn' : 'second'} href={target}>{children}</a>;
+}
+
+export function CurrencyScope({children}: {children: ReactNode}) {
+  const {country,select} = useBillingCountry();
+  return <div className="currency-scope">
+    <SegmentedChoice name="billingCountry" label="Billing country" options={countries}
+      value={country} onSelect={select}/>
+    <noscript>Billed in India? <a className="link" href="/contact/?type=information&amp;topic=plan">Contact us for INR prices.</a></noscript>
+    <p className="plan-note">We confirm your billing country before you pay. Taxes are added where they apply.</p>
+    <CountryContext.Provider value={country}>{children}</CountryContext.Provider>
   </div>;
 }
