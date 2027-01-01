@@ -33,7 +33,7 @@ function CaseActions({slug, pilot = false}: {slug: string; pilot?: boolean}) {
   const link = (type:string) => contactHref({product:'elevate',type,industry:slug});
   return <div className="case-actions">
     <a className="btn" href={link('demo')}>Book a demo</a>
-    <a className="second" href="https://bienelevate.com/#/signup">Start a free trial</a>
+    <a className="second" href="https://bienelevate.com/#/signup">Start free</a>
     {pilot && <a className="link" href={link('pilot')}>Apply for the pilot</a>}
   </div>;
 }
@@ -79,7 +79,7 @@ function BankContext() {
       <h2>Why it matters</h2>
       <p>Complaints are a daily reality for financial services firms.</p>
       <div className="bank-sources">
-        <p>India: 13,34,244 complaints received under the RBI Ombudsman scheme in 2024-25. <a className="link" href="https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23441">RBI annual report</a></p>
+        <p>India: 1.33 million complaints received under the RBI Ombudsman scheme in 2024-25. <a className="link" href="https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23441">RBI annual report</a></p>
         <p>UK: 1.74 million complaints received by financial services firms in the second half of 2025. <a className="link" href="https://www.fca.org.uk/data/complaints-data/aggregate-complaints-data-2025-h2">FCA complaints data</a></p>
       </div>
     </section></div>

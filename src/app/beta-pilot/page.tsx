@@ -1,4 +1,4 @@
-import { trialSummary, vitalisTrial } from '@/data/trials';
+import { trialSummary, vitalisFree } from '@/data/trials';
 import { CurrencyScope } from '@/components/CurrencyScope';
 import { PlanSummary } from '@/components/Plans';
 import { ScreenShot, scoring } from '@/components/ElevateScreens';
@@ -63,7 +63,7 @@ export default function BetaPilot() {
           {visibleTerms.length > 0 && <h2>Product plans and pilot terms</h2>}
           <CurrencyScope>
             <h3>Bien Elevate</h3><p>{trialSummary}</p><PlanSummary id="elevate"/>
-            <h3>Bien Vitalis</h3><p>{vitalisTrial}</p><PlanSummary id="vitalis"/>
+            <h3>Bien Vitalis</h3><p>{vitalisFree}</p><PlanSummary id="vitalis"/>
           </CurrencyScope>
           <div className="pilot-links">
             <a href="/solutions/#pricing">Bien Elevate plans →</a>

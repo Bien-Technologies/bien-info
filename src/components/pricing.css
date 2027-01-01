@@ -8,8 +8,10 @@ html:not([data-billing-country]) .currency-scope .segmented { display:none }
 html[data-billing-country="India"] .currency-scope .inr { display:inline }
 .currency-scope .segmented { margin:16px 0 8px;flex-wrap:wrap }
 .currency-scope .plan-note { font-size:16px;line-height:1.4 }
-.plan-guide { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px }
-.plan-guide p {margin:0}
+.plan-guide { margin-top:28px }
+.plan-guide h3 { font-size:20px;margin:0 0 10px }
+.plan-guide ul { margin:0;padding-left:20px;line-height:1.7 }
+.plan-questions { padding-bottom:clamp(64px,6vw,96px) }
 .plan-questions summary {cursor:pointer;font-weight:650;padding:16px 0}
 .plan-questions details {border-bottom:1px solid var(--line-2)}
 .plan-questions details p {margin:0 0 16px}
@@ -54,7 +56,10 @@ html[data-billing-country="India"] .currency-scope .inr { display:inline }
   }
 }
 @media(min-width:768px) {
-  .price-comparison .product-pricing .vitalis .plan-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .price-comparison .product-pricing .vitalis .plan-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(min-width:1024px) {
+  .price-comparison .product-pricing .vitalis .plan-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
 }
 @media(min-width:1024px) {
   .price-comparison .product-pricing .elevate .plan-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
@@ -73,3 +78,4 @@ html[data-billing-country="India"] .currency-scope .inr { display:inline }
   .price-comparison .product-pricing .elevate .plan:nth-child(4) {grid-column:2/span 2}
   .price-comparison .product-pricing .elevate .plan:last-child:nth-child(odd) {grid-column:4/span 2}
 }
+.plan-key { width:var(--grid); margin:0 auto; padding-bottom:24px }

@@ -1,4 +1,4 @@
-import { vitalisTrial } from '@/data/trials';
+import { vitalisFree } from '@/data/trials';
 import { ProductHighlights, ProductFeatures, ProductDetail } from '@/components/ProductFeatures';
 import { CompactPlans } from '@/components/Plans';
 import { listLanguages, vitalisLanguages } from '@/data/pilot';
@@ -6,7 +6,7 @@ import { Intro, Closing, More } from '@/components/Editorial';
 export const metadata = {
   title: { absolute: 'Uptime monitoring and incident response | Bien Technologies' },
   description:
-    'Try Bien Vitalis free for 30 days. Monitor websites, APIs and servers, trace alerts and coordinate incident response with your on-call team.',
+    'Start free with Bien Vitalis. Monitor websites, APIs and servers, trace alerts and coordinate incident response with your on-call team.',
   openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/vitalis/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/vitalis/' },
 };
@@ -33,7 +33,7 @@ export default function Vitalis() {
         }
         action={
           <div className="product-next">
-            <a className="btn" href="https://www.bienvitalis.com/sign-up">Start a free trial ↗</a>
+            <a className="btn" href="https://www.bienvitalis.com/sign-up">Start free ↗</a>
             <div><a href="/contact/?type=pilot&product=vitalis">Apply for the pilot</a>
               <a href="/contact/?product=vitalis&type=demo">Book a demo</a></div>
           </div>
@@ -55,7 +55,7 @@ export default function Vitalis() {
       </div>
       <ProductHighlights product="vitalis" />
       <ProductFeatures product="vitalis" />
-      <div className="editorial"><p>Features marked <strong>Selected plans</strong> vary by plan. <a className="link" href="/contact/?type=information&amp;topic=plan&amp;product=vitalis">Ask us which plan fits your team.</a></p></div>
+      <div className="plan-key"><p>Features marked <strong>Selected plans</strong> vary by plan. <a className="link" href="/contact/?type=information&amp;topic=plan&amp;product=vitalis">Ask us which plan fits your team.</a></p></div>
       <ProductDetail id={35} />
       <section className="practical-exercises">
         <h2>Practical exercises</h2>
@@ -67,7 +67,7 @@ export default function Vitalis() {
       </section>
       <section id="pricing" className="vitalis-pricing" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">Bien Vitalis plans</h2>
-        <p>{vitalisTrial}</p>
+        <p>{vitalisFree}</p>
         <CompactPlans id="vitalis" />
         <a className="btn" href="/pricing/#vitalis">Compare plans</a>
         <p>Available in {listLanguages(vitalisLanguages)}.</p>

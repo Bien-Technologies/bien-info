@@ -1,4 +1,4 @@
-import { trialDays, elevateTrial, vitalisTrial, callLimit, freeAccount } from '@/data/trials';
+import { trialDays, freeForever } from '@/data/trials';
 import { review } from '@/data/pilot';
 import { CurrencyScope, PlanLink } from './CurrencyScope';
 import './pricing.css';
@@ -7,7 +7,7 @@ type Product = 'elevate' | 'vitalis';
 type Plan = {
   name: string;
   audience: string;
-  rate: [number, number] | 'Free trial' | 'Custom';
+  rate: [number, number] | 'Free' | 'Custom';
   features: string[];
   seats?: number;
   enabled: boolean;
@@ -17,12 +17,12 @@ type Plan = {
 export const coachMinutes = 70;
 export const plusMinimum = 15;
 export const coachMinimum = 5;
-const trialTerms = `${trialDays} days`;
 const topUp: [number, number] = [1999, 22.99];
 const catalogue: Record<Product, Plan[]> = {
   elevate: [
-    /* 46 */ {enabled:true, name:'Explore', audience:'Try a conversation and get feedback.', rate:'Free trial',
-      features:[callLimit, freeAccount, 'Practise by voice or text', 'Review your feedback and try again']},
+    /* 46 */ {enabled:true, name:'Explore', audience:'Try a conversation and get feedback.', rate:'Free',
+      features:[`First ${trialDays} days: 5 practice sessions and 30 voice minutes`, 'Share them with a team of up to five people',
+        'Then, for one person: one voice and one text session each month, up to 5 minutes each', 'Review your feedback and try again']},
     /* 47 */ {enabled:true, name:'Practice', audience:'Practise regularly and follow your progress.', rate:[699,7.99],
       features:['For one person', '40 voice minutes each month']},
     /* 48 */ {enabled:true, name:'Coach', audience:'Review sessions, assign practice and coach your team.', rate:[1299,14.99], seats:coachMinimum,
@@ -33,6 +33,8 @@ const catalogue: Record<Product, Plan[]> = {
       features:['Voice minutes agreed with your team', 'Limits and access set up with you']},
   ],
   vitalis: [
+    {enabled:true, name:'Free', audience:'Keep an eye on your most important services.', rate:'Free',
+      features:['3 monitors', 'Checks every 5 minutes', 'Email alerts', 'For one person']},
     /* 50 */ {enabled:true, name:'Watch', audience:'Monitor key services and receive alerts.', rate:[499,5.99],
       features:['10 monitors', 'Checks every 2 minutes']},
     /* 51 */ {enabled:true, name:'Respond', audience:'Cover more services with faster checks.', rate:[1999,22.99],
@@ -40,6 +42,13 @@ const catalogue: Record<Product, Plan[]> = {
     /* 52 */ {enabled:true, name:'Enterprise', audience:'Agree limits, browser checks and report drafts.', rate:'Custom',
       features:['Agree on the number of monitors', 'Choose check intervals with our team']},
   ],
+};
+
+const advice: Record<Product, [string, string][]> = {
+  elevate: [['Trying it for yourself', 'Explore'], ['Practising regularly on your own', 'Practice'], ['Coaching a team', 'Coach'],
+    [`${plusMinimum} or more people who practise often`, 'Coach Plus'], ['Single sign-on or agreed limits', 'Enterprise']],
+  vitalis: [['Up to 3 services', 'Free'], ['Up to 10 monitors', 'Watch'], ['Up to 50 monitors and faster checks', 'Respond'],
+    ['Browser checks or agreed limits', 'Enterprise']],
 };
 
 export function visiblePlans(id: Product) {
@@ -58,7 +67,7 @@ export function PlanSummary({id}: {id:Product}) {
           <dt>{name}</dt>
           <dd>{Array.isArray(rate)
             ? <><Money rates={rate} />{seats ? ` / seat / month, ${seats} seats minimum` : ' / month'}</>
-            : rate === 'Free trial' ? rate + ' · ' + trialTerms : 'Custom · By agreement'}</dd>
+            : rate === 'Free' ? (id === 'vitalis' ? 'Free forever · 3 monitors' : 'Free forever') : 'Custom · By agreement'}</dd>
         </div>)}
     </dl>
   );
@@ -79,25 +88,24 @@ export function Plans({id}: {id:Product}) {
       <div>
         <h2 id={id+'-heading'}>{product} <small className="beta-label">Beta</small></h2>
         <p>{elevate ? 'Create AI roleplays around your team’s goals and coach people using feedback from their practice sessions.' : 'For IT and operations teams responsible for websites, APIs and incident response.'}</p>
-        <p>{elevate ? elevateTrial : vitalisTrial + ' Choose a paid plan by monitor count and check frequency.'}</p>
+        <p>{freeForever} {elevate ? 'Start with extra practice in your first 30 days, then keep practising every month.' : 'Choose a paid plan when you need more monitors or faster checks.'}</p>
       </div>
     </div>
     {plans.length > 0 ? <>
       <div className="plan-grid">
         {plans.map(plan => {
           const {name, rate, audience, features, seats} = plan;
-          const trial = !elevate && rate !== 'Custom';
-          const self = rate === 'Free trial' || trial;
+          const self = rate === 'Free';
           return <article className="plan" key={name}>
             <div><h3>{name}</h3>{name === 'Coach' && <small className="beta-label">For growing teams</small>}</div>
             {!plan.enabled && <small className="preview-gap">Awaiting confirmation</small>}
             <p>{audience}</p>
             <div className="price">
               <strong>{Array.isArray(rate) ? <Money rates={rate}/> : rate}</strong>
-              <span>{Array.isArray(rate) ? seats ? 'per seat / month' : 'per month' : rate === 'Free trial' ? trialTerms : 'By agreement'}</span>
+              <span>{Array.isArray(rate) ? seats ? 'per seat / month' : 'per month' : rate === 'Free' ? 'No credit card required' : 'By agreement'}</span>
             </div>
             <PlanLink trial={self} href={self ? start : info} product={id} plan={name}>
-              {self ? 'Start a free trial ↗' : 'Ask about a plan'}
+              {self ? 'Start free ↗' : 'Ask about a plan'}
             </PlanLink>
             <ul>
               {name === 'Coach Plus' && <li>{features[0]}</li>}
@@ -107,9 +115,13 @@ export function Plans({id}: {id:Product}) {
           </article>;
         })}
       </div>
+      <div className="plan-guide">
+        <h3>Which {elevate ? 'Elevate' : 'Vitalis'} plan fits?</h3>
+        <ul>{advice[id].map(([need, plan]) => <li key={plan}>{need}: <strong>{plan}</strong></li>)}</ul>
+      </div>
       {elevate && <p className="plan-note">Need more practice? Add 100 voice minutes for <Money rates={topUp}/>. Ask us to add them.</p>}
     </> : <div className="plan-actions">
-      <a className="btn" href={start}>Start a free trial ↗</a>
+      <a className="btn" href={start}>Start free ↗</a>
       <a href={info}>Ask about pricing →</a>
     </div>}
   </section>;

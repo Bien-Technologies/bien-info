@@ -1,4 +1,4 @@
-import { trialSummary, vitalisTrial } from '@/data/trials';
+import { trialSummary, vitalisFree } from '@/data/trials';
 import { caseGroups } from '@/data/useCases';
 import type { Metadata } from 'next';
 import React from 'react';
@@ -76,7 +76,7 @@ const JSON_LD = {
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Web',
       url: `https://www.bienvitalis.com/`,
-      description: 'Uptime monitoring, on-call alerts, incident management and public status updates. ' + vitalisTrial,
+      description: 'Uptime monitoring, on-call alerts, incident management and public status updates. ' + vitalisFree,
       publisher: { '@id': `${SITE.domain}/#organization` },
     },
   ],

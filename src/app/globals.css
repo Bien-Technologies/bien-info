@@ -361,6 +361,11 @@ h1 em {
 .panel li + li {
   margin-top: 8px;
 }
+.panel > p {
+  font-weight: 400;
+  color: var(--copy);
+  margin-bottom: 20px;
+}
 .panel > span {
   margin-top: auto;
 }

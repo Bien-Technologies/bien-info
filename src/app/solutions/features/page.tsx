@@ -136,7 +136,7 @@ export default function Features() {
       </div>
       <div className="directory-actions">
         <a className="link" href="/guides/ai-sales-roleplay/">Evaluate AI sales roleplay →</a>
-        <a className="btn" href="https://bienelevate.com/#/signup">Start a free trial ↗</a>
+        <a className="btn" href="https://bienelevate.com/#/signup">Start free ↗</a>
         <a className="second" href="/contact/?product=elevate&type=demo">Book a demo</a>
       </div>
     </section>

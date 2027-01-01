@@ -11,7 +11,7 @@ export const SITE = {
 
 export type ElevateDest = 'home' | 'try';
 
-/** Verified destinations on bienelevate.com. "try" is the sign-up page, which offers a free trial. */
+/** Verified destinations on bienelevate.com. "try" is the sign-up page, which offers a free plan. */
 export function elevateUrl(dest: ElevateDest, slot: string): string {
   const qs = `utm_source=bientechnologies.com&utm_medium=referral&utm_content=${encodeURIComponent(slot)}`;
   return `https://bienelevate.com/?${qs}${dest === 'try' ? '#/signup' : ''}`;

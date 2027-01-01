@@ -67,7 +67,7 @@ const groups: Record<Product, Record<string, Line[]>> = {
     Respond: [
       {text: 'Record who acknowledged an incident and follow its timeline.'},
       {id: 31, text: 'Write post-incident reviews with follow-up actions.'},
-      {id: 32, text: 'Publish a status page for your customers.'},
+      {id: 32, text: 'Publish a status page for your customers.', selected: true},
       {id: 'incidentRoles', text: 'Assign incident roles'},
       {id: 'aiInvestigation', text: 'Investigate with AI', selected: true},
       {id: 'privateStatus', text: 'Private status pages and custom domains', selected: true},

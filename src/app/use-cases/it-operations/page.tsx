@@ -13,7 +13,7 @@ export const metadata = {
 
 function Actions() {
   return <div className="actions">
-    <a className="btn" href="https://www.bienvitalis.com/sign-up">Start a free trial</a>
+    <a className="btn" href="https://www.bienvitalis.com/sign-up">Start free</a>
     <a className="second" href="/contact/?product=vitalis&type=demo&industry=it-operations">Book a demo</a>
   </div>;
 }
