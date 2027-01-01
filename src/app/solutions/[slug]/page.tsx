@@ -17,9 +17,9 @@ export async function generateMetadata({ params }: Props) {
   const images = ['/editorial/' + s.slug + '.png'];
   return {
     title: s.metaTitle,
-    openGraph: { type: 'website', title: s.metaTitle, description: s.summary, url, images },
-    twitter: { card: 'summary_large_image', title: s.metaTitle, description: s.summary, images },
-    description: s.summary,
+    openGraph: { type: 'website', title: s.metaTitle, description: s.summary.length < 120 ? 'Bien Elevate roleplay training. ' + s.summary : s.summary.replace('campus placements with AI interview roleplay', 'placements with AI roleplay'), url, images },
+    twitter: { card: 'summary_large_image', title: s.metaTitle, description: s.summary.length < 120 ? 'Bien Elevate roleplay training. ' + s.summary : s.summary.replace('campus placements with AI interview roleplay', 'placements with AI roleplay'), images },
+    description: s.summary.length < 120 ? 'Bien Elevate roleplay training. ' + s.summary : s.summary.replace('campus placements with AI interview roleplay', 'placements with AI roleplay'),
     alternates: { canonical: url },
   };
 }
@@ -29,19 +29,20 @@ export default async function Solution({ params }: Props) {
   const demo = contactHref({ product: 'elevate', type: 'demo', industry: s.slug });
   return (
     <>
-      <SearchTrail parent={['Solutions', '/solutions/']} title={s.name} path={'/solutions/' + s.slug + '/'} />
+      <SearchTrail parent={['Elevate use cases', '/solutions/']} title={s.name} path={'/solutions/' + s.slug + '/'} />
       <Intro
         beta
         label={'Bien Elevate · ' + s.name}
         title={s.headline}
         action={
           <>
-            <a className="btn" href={demo}>
-              Book a demo
+            <a className="btn" href={'/contact/?type=pilot&product=elevate&industry=' + s.slug}>
+              Apply for the pilot
             </a>
-            <a className="second" href="https://bienelevate.com/">
-              Visit Bien Elevate
+            <a className="second" href="https://bienelevate.com/#/signup">
+              Start free
             </a>
+          <a href={demo}>Book a demo</a>
           </>
         }
         visual={
@@ -98,6 +99,7 @@ export default async function Solution({ params }: Props) {
       </div>
       <section className="link-row">
         <b>Related examples</b>
+        <a href="/guides/ai-sales-roleplay/">Evaluate a practice conversation →</a>
         {s.related.map((slug) => (
           <a href={'/solutions/' + slug + '/'} key={slug}>
             {getSolution(slug)?.name} →

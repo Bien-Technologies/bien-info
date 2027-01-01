@@ -2,7 +2,7 @@ import { Intro } from '@/components/Editorial';
 import { Products } from '@/components/Brand';
 export const metadata = {
   title: 'Our company and mission',
-  description: 'Our mission, our vision and the principles behind Bien Elevate and Bien Vitalis.',
+  description: 'Learn about Bien Technologies, our mission and the principles behind our AI roleplay and uptime monitoring products, Bien Elevate and Bien Vitalis.',
   openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/company/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/company/' },
 };
@@ -19,7 +19,7 @@ export default function Company() {
         }
       >
         Bien Technologies builds enterprise AI software for workforce development and digital service
-        reliability. Bien Elevate supports conversation practice and coaching. Bien Vitalis monitors service
+        reliability. Both products are in beta. Bien Elevate supports conversation practice and coaching. Bien Vitalis monitors service
         availability and helps on-call teams manage incidents.
       </Intro>
       <div className="ink">

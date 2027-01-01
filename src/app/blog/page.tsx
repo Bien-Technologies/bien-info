@@ -45,6 +45,12 @@ export default async function BlogPage() {
         </div>
       </section>
 
+      <section className="link-row guide-links" aria-label="Practical guides and tools">
+        <b>Practical guides and tools</b>
+        <a href="/guides/ai-sales-roleplay/">Sales roleplay scorecard →</a>
+        <a href="/guides/website-uptime-monitoring/">Uptime alert delay calculator →</a>
+        <a href="/guides/incident-response-drill/">Incident response drill →</a>
+      </section>
       <BlogIndexClient featuredSlug={featured?.slug ?? null} initialIndex={index} />
     </>
   );

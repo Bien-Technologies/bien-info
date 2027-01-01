@@ -24,7 +24,7 @@ export async function generateMetadata({params}: Props) {
   const { content, parent, path } = workshop((await params).slug);
   const images = ['/editorial/' + parent.slug + '.png'];
   const title = content.title;
-  const description = content.brief;
+  const description = content.brief.replace('Your goal is to uncover', 'Find out').replace('the relevant term', 'the term').replace('a fictional departure board', 'a sample departure board');
   return { title, description, alternates: {canonical: path},
     openGraph: {title, description, url: path, images}, twitter: {card: 'summary_large_image', title, description, images} };
 }
@@ -38,7 +38,7 @@ export default async function Workshop({params}: Props) {
       <div className="rose">
         <section className="workshop-lead">
           <div>
-            <a className="link" href={back}>← {parent.name}</a>
+            <a className="link" href={back}>← {parent.name}</a> <small className="beta-label">Elevate Beta</small>
             <h1>{content.title}</h1>
             <p>{content.brief}</p>
           </div>

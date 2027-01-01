@@ -220,7 +220,7 @@
       "\"The team has been notified\" means nobody has been. Each alert should go to one named person first. If they do not acknowledge it within a set time, it should move to the next person automatically, and then to someone with authority to decide.": "Route the alert to a named responder. Agree on a time limit for acknowledgement and who takes over if there is no response.",
       "Once a month, read through the alerts that fired. Remove the ones nobody acted on. Add the one that should have existed for the last problem a customer reported. A smaller set of alerts that people believe is worth more than a large set they tolerate.": "Review a recent sample of alerts. Before removing a rule, ask why nobody acted and whether the alert covered a rare but serious risk. Test changes with the on-call team.",
       "Bien Vitalis brings monitoring, on-call alerting and incidents into one place, so the alert reaches a person and does not end in a crowded channel.": "In Bien Vitalis, an escalation attempt and an acknowledgement are separate records. Check both when reviewing a missed alert.",
-      "The alert fired. Why did nobody answer?": "Why on-call alerts go unacknowledged",
+      "The alert fired. Why did nobody answer?": "How to make sure on-call alerts reach the right person",
       "After an incident the first question is often \"did we get an alert?\" The uncomfortable answer is frequently yes. It arrived, along with many others, in a channel people had learned to scroll past.": "An incident review may show that the monitoring system sent an alert several minutes before anyone responded. Check where the notification went, who was on call and when the first acknowledgement arrived.",
       "Noise teaches people to ignore you": "Separate urgent incidents from routine warnings",
       "Every alert that needs no action is a small lesson that alerts can wait. A brief slow response that fixed itself, a warning about disk space on a test server, the same message repeated every minute. After a few weeks the important one looks exactly like the rest.": "Repeated notifications about a test environment can obscure a production failure in the same channel. Group recent alerts by customer impact and record the action each one required.",
@@ -544,7 +544,7 @@
       "Four moments worth practising": "Four variations for the exercise",
       "The flat refusal: \"I am not paying.\"": "Refusal · “I’m not paying that.”",
       "The blame: \"Your branch never told me.\"": "Disclosure dispute · “The branch never mentioned that charge.”",
-      "The hardship: \"I lost my job last month.\"": "Financial hardship · “I lost my job last month.”",
+      "The hardship: \"I lost my job last month.\"": "",
       "The escalation: \"Get me your manager, now.\"": "Escalation request · “I want to speak to your manager.”",
       "Rehearse it before it is real": "Review the response with a trainer"
     }
@@ -625,7 +625,7 @@
       "Practise where a mistake costs nothing": "Rehearse the follow-up",
       "With Bien Elevate a manager can run the conversation before the real one. The AI plays the other person, and the debrief points at where the message got vague, where the tone turned and what could be said instead. It is private practice, so a clumsy first attempt stays a first attempt.": "With Bien Elevate, a manager can rehearse a difficult conversation and review the feedback. Leave out real names and sensitive details. Check who can access the practice record before starting.",
       "Rehearse it on Bien Elevate": "",
-      "The feedback conversation your managers keep moving to next week": "How managers can address repeated missed deadlines",
+      "The feedback conversation your managers keep moving to next week": "How managers can discuss deadlines constructively",
       "Most managers know what needs to be said. What they lack is a safe place to say it badly the first time.": "A practical example of how to describe a performance issue, understand what caused it and agree on a follow-up date.",
       "The one-on-one is in the calendar. The problem is clear: deadlines have slipped three times and the rest of the team has noticed. Then the meeting starts, the manager asks how the weekend was, mentions \"small delays\" near the end and both people leave relieved.": "Three reports have arrived after the agreed deadline. In a one-to-one meeting, the manager mentions “a few small delays” without describing the consequences for the finance team.",
       "Nothing has changed. Next month the conversation is harder.": "The employee leaves the meeting without knowing which deadline matters or what needs to change.",
@@ -833,7 +833,7 @@
       "Your engineers stay in control: they acknowledge, run the timeline and decide what customers are told.": "Compare the first failure, the first notification and the acknowledgement. If an alert reached the wrong person, review the on-call assignment before changing the check.",
       "Vitalis is not an application performance monitoring tool, a log platform or real-user monitoring. It watches whether your services are reachable and healthy from outside, and helps your team respond.": "Vitalis focuses on uptime monitoring and incident response. Application tracing, log analysis and real-user monitoring fall outside this scope.",
       "Explore Bien Vitalis": "",
-      "When your customer reports the outage before your team does": "When customers report an outage before the monitoring team",
+      "When your customer reports the outage before your team does": "How to find gaps in your website monitoring",
       "Expired certificates and quiet failures rarely announce themselves. The goal is to know first, wake the right person and tell customers the truth.": "Trace a missed failure from the customer’s first report to the endpoint, alert rule or handover that needs attention.",
       "The fix may take minutes. Explaining why a customer told you takes much longer.": "In this example, the team needs to review which parts of the sign-in process its checks cover.",
       "Failures that stay quiet": "Identify gaps in coverage",
@@ -937,7 +937,7 @@
       "Ask about single sign-on and explicit roles. A learner, a manager and an administrator should not have the same view.": "Compare the same record from the perspective of a learner, a manager and an administrator. Ask how role changes affect access and which actions appear in the review history.",
       "5. What does the product not do?": "5. What is included in the proposed deployment?",
       "A vendor that can state its limits clearly is easier to evaluate than one that says yes to everything.": "Separate features available during the pilot from optional integrations and planned capabilities. Confirm any dependencies on external providers before committing to a rollout.",
-      "Our own answer": "Applying the checklist to BIEN products"
+      "Our own answer": "Applying the checklist to Bien products"
     }
   }
 ]

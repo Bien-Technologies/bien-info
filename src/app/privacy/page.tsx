@@ -5,7 +5,7 @@ import { SITE } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'Website privacy notice',
-  description: 'What bientechnologies.com collects, how contact form enquiries are processed and how to reach us about privacy.',
+  description: 'How Bien Technologies handles website visits, theme preferences, contact forms and beta pilot enquiries, and how to contact us about your privacy.',
   openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/privacy/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: `${SITE.domain}/privacy/` },
 };
@@ -27,21 +27,24 @@ export default function PrivacyPage() {
         <div className="wrap wrap-narrow blog-prose" style={{ marginTop: 0 }}>
           <h2>What this website collects</h2>
           <p>
-            The website does not set advertising or analytics trackers of its own. Like most websites,
-            our hosting provider processes technical request data, such as your IP address and browser
-            type, to deliver pages and protect the service.
+            Vercel hosts our website. It processes technical request data, such as your IP address, browser
+            information and requested pages, to deliver and protect the site. We do not run advertising or
+            analytics trackers on this website.
           </p>
           <p>
-            Fonts are loaded from Google Fonts and blog content and images are served by Sanity, so
-            your browser makes requests to those providers when you view pages that use them.
+            We host our fonts on this website. We use Sanity to manage editorial content. When an article
+            includes images hosted by Sanity, your browser requests them from Sanity’s image service.
           </p>
-
-          <h2>Contact form</h2>
+          <p>Your browser stores your theme choice on this device so the site can use it on your next visit. You can select System in the footer to follow your device settings.</p>
+          <h2>Contact and pilot enquiries</h2>
           <p>
-            If you send an enquiry, we receive your name, work email, company name, optional phone
-            number, enquiry type, product of interest and message. Web3Forms, a third-party form
-            service, delivers these details to our inbox. We use them to respond to your enquiry and to
-            continue the conversation you asked for.
+            We use your name, email address, message and enquiry details to respond to you. You may also
+            provide your organisation and phone number. Pilot applications include the product, team size,
+            use case and, for Elevate, preferred languages.
+          </p>
+          <p>
+            When you submit the form online, Web3Forms delivers your enquiry to our team. If you use an
+            email link or open a draft instead, your email provider sends the message when you choose to send it.
           </p>
 
           <h2>Retention and your choices</h2>

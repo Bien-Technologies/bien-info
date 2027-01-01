@@ -27,15 +27,13 @@ export default function AccessibilityPage() {
         <div className="wrap wrap-narrow blog-prose" style={{ marginTop: 0 }}>
           <h2>Target</h2>
           <p>
-            We design this website towards WCAG 2.1 level AA. It has not had an independent audit and
-            we do not claim conformance.
+            We design towards WCAG 2.1 level AA. An independent audit and testing with screen reader users are still to be completed.
           </p>
 
           <h2>Keyboard support</h2>
           <p>
-            Menus, walkthroughs, the architecture diagram and the contact form can be used with a
-            keyboard. A skip link leads to the main content, focus is visible and Escape closes the
-            navigation menus.
+            Use the skip link to reach the main content. You can navigate the menu and form with a keyboard.
+            Escape closes the mobile menu.
           </p>
 
           <h2>Screen readers</h2>
@@ -46,13 +44,11 @@ export default function AccessibilityPage() {
 
           <h2>Reduced motion</h2>
           <p>
-            Walkthroughs never start on their own and can be paused. If your device asks for reduced
-            motion, transitions are turned off.
+            When reduced motion is enabled, the homepage illustration shows its final state without playing the approval sequence.
           </p>
 
           <h2>Known limitations</h2>
           <ul>
-            <li>We have not completed testing with screen reader users.</li>
             <li>Images and diagrams inside older blog articles may have brief descriptions.</li>
             <li>External sites, including bienelevate.com, are outside this statement.</li>
           </ul>
