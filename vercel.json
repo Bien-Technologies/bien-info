@@ -14,16 +14,6 @@
       "statusCode": 301
     },
     {
-      "source": "/skilluna",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/skilluna/:path(.*)",
-      "destination": "/",
-      "permanent": true
-    },
-    {
       "source": "/elevate",
       "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
       "statusCode": 301

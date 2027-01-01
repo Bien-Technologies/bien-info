@@ -8,8 +8,6 @@
 /demo /contact/?type=demo 302
 
 
-/skilluna /  301
-/skilluna/* /  301
 
 /platform /responsible-ai/ 301
 /platform/ /responsible-ai/ 301
