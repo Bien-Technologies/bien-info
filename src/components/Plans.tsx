@@ -1,5 +1,4 @@
 import { review } from '@/data/pilot';
-import { SeatEstimate } from './SeatEstimate';
 
 type Product = 'elevate' | 'vitalis';
 type Plan = {
@@ -43,7 +42,6 @@ function Money({rates, units=1}: {rates:[number,number]; units?:number}) {
 
 export function Plans({id, overview=false}: {id:Product; overview?:boolean}) {
   const plans = visiblePlans(id);
-  const team = plans.find(p => p.seats);
   const elevate = id === 'elevate';
   const product = elevate ? 'Bien Elevate' : 'Bien Vitalis';
   const start = elevate ? 'https://bienelevate.com/#/signup' : 'https://www.bienvitalis.com/sign-up';
@@ -86,7 +84,6 @@ export function Plans({id, overview=false}: {id:Product; overview?:boolean}) {
           </article>;
         })}
       </div>
-      {team?.seats && Array.isArray(team.rate) && <SeatEstimate min={team.seats} rates={team.rate}/>}
     </> : <div className="plan-actions">
       <a className="btn" href={start}>{elevate ? 'Start free' : 'Start a free trial'} ↗</a>
       <a href={info}>Ask about pricing →</a>

@@ -22,7 +22,7 @@ Use development for commits and pushes. Publishing the corporate site from main 
 3. A pricing enquiry opens /contact/?type=information&product=elevate or the equivalent vitalis link. Preserve only a recognised, released plan for that product. A demo uses type=demo and lasts 20 minutes. A pilot uses type=pilot. None of these forms starts a subscription or takes payment.
 4. The hosting setting supplies the Web3Forms key. A successful HTTP response and service acknowledgement are both required before clearing the form. On failure retain the answers, allow a retry and offer the sales email. Service acceptance alone does not prove inbox delivery.
 5. The product handles checkout, subscription changes and entitlement checks. Before charging customers, match each offer to its actual billing code, published price book, currency, billing period, seat rules, included usage, tax treatment, effective date and verified checkout. An operator publishes the price book following review. A website change alone cannot change a subscription.
-6. Switch on each approved offer in Plans.tsx after sign-off. Check both currencies, the seat estimate, all actions and the plan passed to the contact form. Review mode displays pending offers. Keep the production export free of pending offers.
+6. Switch on each approved offer in Plans.tsx after sign-off. Check both currencies, the five-seat minimum, all actions and the plan passed to the contact form. Review mode displays pending offers. Keep the production export free of pending offers.
 
 ## Subscription model
 
@@ -95,7 +95,7 @@ The owner explicitly approved the subscription model and publication of all seve
 
 Beta subscriptions are monthly. The annual option and advanced team tier were withdrawn. Vitalis Respond supersedes the 100-monitor draft. Record the Vitalis wallet as a product decision, without claiming availability on the site. Email and supported integrations are intended to be included. SMS, WhatsApp and calls share one prepaid currency balance across channels, with deductions by channel and destination. Show history and remaining alert estimates in the product. Purchased credit does not expire. Use manual top-ups and low-balance reminders during beta. Automatic top-up is a later option. Publish no channel rates.
 
-The pricing page compares both products side by side on desktop. Each overview and product page uses the same catalogue. Switches 46–52 are enabled in src/components/Plans.tsx. Both release and review show INR and USD rates and a Coach estimate with a five-seat minimum. Contact links carry the product, request type and eligible plan. Signup, trial, enquiry and pilot application are distinct from payment. Before activating checkout, reconcile the billing code, tax treatment, customer-facing terms, checkout and actual entitlements. No billing code or live charge changed.
+The pricing page compares both products side by side on desktop. Each overview and product page uses the same catalogue. Switches 46–52 are enabled in src/components/Plans.tsx. Both release and review show INR and USD rates and the five-seat minimum for Coach. Contact links carry the product, request type and eligible plan. Signup, trial, enquiry and pilot application are distinct from payment. Before activating checkout, reconcile the billing code, tax treatment, customer-facing terms, checkout and actual entitlements. No billing code or live charge changed.
 
 Release checks cover switches 1–45 for product details, responsible AI, agents and languages. Pilot entries 53–59 require an approved answer as well as a switch. Without answers, show the two product plan links. English, French, German, Spanish and Arabic are public. The seven additional Elevate languages are enabled as Beta options.
 
@@ -111,11 +111,11 @@ Both app builds passed again after the header changes. Elevate passed 19 focused
 
 ### Corporate site checks
 
-The release and review builds verified 38 canonical pages and 24 scenario links. The release browser pass covered 456 page, width and theme combinations. A separate forced-colour check found missing button borders, then passed on all 38 pages with corrected CSS. The review calculator passed INR and USD pricing, four-seat rejection, fifteen-seat totals and Coach enquiry routing on desktop and mobile. A final CSS pass aligned review labels and filled the last tablet row on Vitalis. Contact testing used simulated responses. Accessibility automation does not certify WCAG conformance. No live transactions, form submissions or deployments were made.
+The release and review builds verified 38 canonical pages and 24 scenario links. The release browser pass covered 456 page, width and theme combinations. A separate forced-colour check found missing button borders, then passed on all 38 pages with corrected CSS. Before removal, the review calculator passed INR and USD pricing, four-seat rejection, fifteen-seat totals and Coach enquiry routing on desktop and mobile. A final CSS pass aligned review labels and filled the last tablet row on Vitalis. Contact testing used simulated responses. Accessibility automation does not certify WCAG conformance. No live transactions, form submissions or deployments were made.
 
 ### Approved pricing verification
 
-The release build passed with review mode off. The exported HTML contained seven plans on /pricing/, four on /solutions/ and three on /vitalis/, with no pending labels. Chromium checks at 360 and 1440 px verified monthly INR and USD rates, the five-seat minimum and the 15-seat estimate (₹10,485 or US$225). The Coach enquiry retained its plan. No form was submitted and no billing settings changed.
+Before calculator removal, the release build passed with review mode off. The exported HTML contained seven plans on /pricing/, four on /solutions/ and three on /vitalis/, with no pending labels. Chromium checks at 360 and 1440 px verified monthly INR and USD rates, the five-seat minimum and the 15-seat estimate (₹10,485 or US$225). The Coach enquiry retained its plan. No form was submitted and no billing settings changed.
 
 ### Customer-created practice and manager coaching
 
@@ -152,3 +152,7 @@ Audited Elevate backend 8b9b11509, Vitalis b15807b9, frontend 0e5c93081 and mobi
 No approved answers were found for 53 duration, 54 fee, 55 capacity, 56 included support, 57 response time, 58 permitted data or 59 withdrawal. The enquiry form and account controls do not establish pilot commitments. Keep these entries disabled until the business supplies answers. Product subscriptions and trials do not determine pilot terms.
 
 The release export passed sitemap, discovery and internal link checks across 38 canonical pages. Chromium passed 84 combinations across seven pages, four widths and three themes, including 62 dialog cases and 44 automated accessibility scans. The two tall phone images now fit before zooming. These tests did not exercise live AI providers, alert delivery, production tenants, physical devices or regulatory filing.
+
+### Coach pricing display
+
+The owner requested removal of the interactive seat calculator from the shared website pricing component. Keep the monthly price of ₹699 or US$15 per seat and the five-seat minimum of ₹3,495 or US$75 visible on /pricing/ and /solutions/. Seat entitlements, billing, enquiry routing and the Vitalis alert delay calculator are unchanged.

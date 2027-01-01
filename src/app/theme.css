@@ -79,7 +79,7 @@ input::placeholder, textarea::placeholder {color:var(--ink-3);opacity:1}
 .pricing-intro a {border-bottom:2px solid var(--line-2);padding:8px 0;}
 .plans {padding-block:clamp(40px,4vw,60px);--accent:light-dark(#a63450,#ffadbc);}
 .plans.vitalis {--accent:var(--vitalis);}
-.plan-top,.seat-estimate {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:20px;}
+.plan-top {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:20px;}
 .plan-top {margin-bottom:30px;}
 .plan-top h2 {font-size:clamp(32px,3vw,46px);}
 .plan-top p {margin-top:10px;max-width:65ch;}
@@ -108,19 +108,13 @@ input::placeholder, textarea::placeholder {color:var(--ink-3);opacity:1}
 .plan li {position:relative;padding-left:20px;margin-bottom:10px;}
 .plan li::before {content:'';position:absolute;left:0;top:.57em;width:7px;height:7px;background:var(--accent);border-radius:50%;}
 .plan small {margin-top:0;align-self:flex-start;}
-.seat-estimate {background:var(--surface);padding:18px 26px;border-radius:14px;border:1px solid var(--line);margin-top:16px;}
-.seat-estimate label,.seat-estimate output {font-weight:650;color:var(--heading);}
-.seat-estimate input {width:5em;font:inherit;padding:8px 12px;border:1px solid var(--outline);border-radius:6px;}
-.seat-estimate output {font-size:22px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
 .plans .plan-note {margin:18px 0 0;max-width:none;font-size:16px;}
 @media (min-width:600px) and (max-width:1175px) {
   .elevate .plan-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media (max-width:599px) {
   .plan p {min-height:0;}
-  .seat-estimate {padding:18px;}
   .plan-grid {grid-template-columns:1fr;}
-  .seat-estimate {gap:12px;}
 }
 @media(forced-colors:active) {
   .currencies label:has(:checked) {border:3px solid Highlight;text-decoration:underline;}
