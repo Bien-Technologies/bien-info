@@ -34,7 +34,7 @@
       "statusCode": 301
     },
     {
-      "source": "/elevate/:path*",
+      "source": "/elevate/:path((?!.*\\.).*)",
       "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
       "statusCode": 301
     },
