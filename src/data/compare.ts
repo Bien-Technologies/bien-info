@@ -26,7 +26,7 @@ export const comparisons: Comparison[] = [
     slug: 'yoodli-alternative', product: 'elevate', name: 'Yoodli',
     title: 'Yoodli alternative for team practice | Bien Elevate',
     description: 'Comparing Yoodli alternatives? See Bien Elevate and Yoodli side by side: AI roleplay, free plans, prices and manager coaching, with official sources.',
-    keywords: ['Yoodli alternative', 'Yoodli vs Bien Elevate', 'AI roleplay software', 'AI speech coach for teams'],
+    keywords: ['AI roleplay software', 'AI speech coach for teams', 'sales roleplay practice'],
     intro: 'Both products let people practise conversations with AI. Here is how their published plans compare.',
     rows: [
       ['What it is', 'AI roleplays for revenue teams, AI tool training and coaching', bien.elevate.what],
@@ -41,7 +41,7 @@ export const comparisons: Comparison[] = [
     slug: 'second-nature-alternative', product: 'elevate', name: 'Second Nature',
     title: 'Second Nature alternative | Bien Elevate AI roleplay',
     description: 'Looking for a Second Nature alternative? Compare AI sales roleplay, free access and published pricing for Bien Elevate, with official sources.',
-    keywords: ['Second Nature alternative', 'Second Nature AI vs Bien Elevate', 'AI sales roleplay', 'AI sales training software'],
+    keywords: ['AI sales roleplay', 'AI sales training software', 'sales coaching'],
     intro: 'Both products offer AI roleplay for customer-facing teams. Here is what each one publishes.',
     rows: [
       ['What it is', 'AI sales training and coaching with voice and video personas', bien.elevate.what],
@@ -56,7 +56,7 @@ export const comparisons: Comparison[] = [
     slug: 'uptimerobot-alternative', product: 'vitalis', name: 'UptimeRobot',
     title: 'UptimeRobot alternative | Bien Vitalis monitoring',
     description: 'Weighing UptimeRobot alternatives? Compare free monitors, check intervals, prices and incident response with Bien Vitalis, using official sources.',
-    keywords: ['UptimeRobot alternative', 'UptimeRobot vs Bien Vitalis', 'uptime monitoring tool', 'website monitoring with on-call alerts'],
+    keywords: ['uptime monitoring tool', 'website monitoring with on-call alerts', 'status pages'],
     intro: 'UptimeRobot offers far more free monitors. Bien Vitalis focuses on what happens after a check fails.',
     rows: [
       ['What it is', 'Uptime monitoring for websites, APIs and other endpoints', bien.vitalis.what],
@@ -71,7 +71,7 @@ export const comparisons: Comparison[] = [
     slug: 'better-stack-alternative', product: 'vitalis', name: 'Better Stack',
     title: 'Better Stack Uptime alternative | Bien Vitalis',
     description: 'Comparing Better Stack Uptime alternatives? See free monitors, prices and on-call features next to Bien Vitalis, with links to official sources.',
-    keywords: ['Better Stack alternative', 'Better Uptime alternative', 'on-call alerting tool', 'incident management software'],
+    keywords: ['on-call alerting tool', 'incident management software', 'uptime monitoring'],
     intro: 'Better Stack covers monitoring, logs and more. Bien Vitalis keeps monitoring and response in flat monthly plans.',
     rows: [
       ['What it is', 'Uptime monitoring within a wider observability and incident platform', bien.vitalis.what],
