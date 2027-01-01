@@ -1,3 +1,5 @@
+import { ProductSeo } from '@/components/ProductSeo';
+import { vitalisSignUpUrl } from '@/data/site';
 import { vitalisFree } from '@/data/trials';
 import { ProductHighlights, ProductFeatures, ProductDetail } from '@/components/ProductFeatures';
 import { CompactPlans } from '@/components/Plans';
@@ -33,7 +35,7 @@ export default function Vitalis() {
         }
         action={
           <div className="product-next">
-            <a className="btn" href="https://www.bienvitalis.com/sign-up">Start free ↗</a>
+            <a className="btn" href={vitalisSignUpUrl('vitalis')}>Start free ↗</a>
             <div><a href="/contact/?type=pilot&product=vitalis">Apply for the pilot</a>
               <a href="/contact/?product=vitalis&type=demo">Book a demo</a></div>
           </div>
@@ -97,6 +99,7 @@ export default function Vitalis() {
           <a href="/guides/website-uptime-monitoring/">Test a website uptime monitor →</a>
         </div>
       </section>
+      <ProductSeo id="vitalis" />
       <Closing
         title="Review monitoring coverage and escalation rules."
         label="Request a technical review"

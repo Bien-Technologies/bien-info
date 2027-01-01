@@ -43,7 +43,7 @@ export function PlanLink({href, product, plan, trial, children}: {
 }) {
   const country = useContext(CountryContext);
   const query = new URLSearchParams({product, plan, billingCountry:country});
-  const target = trial ? href + '?' + query : href + '&plan=' + encodeURIComponent(plan) + '&billingCountry=' + encodeURIComponent(country);
+  const target = trial ? href + (href.split('#').pop()!.includes('?') ? '&' : '?') + query : href + '&plan=' + encodeURIComponent(plan) + '&billingCountry=' + encodeURIComponent(country);
   return <a className={trial ? 'btn' : 'second'} href={target}>{children}</a>;
 }
 

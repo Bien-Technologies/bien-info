@@ -58,7 +58,7 @@ export default async function ComparisonPage({ params }: Props) {
     <section className="editorial">
       <h2>Sources</h2>
       <div className="copy">
-        <p>Checked on {checked}. Plans change, so please confirm current details on the official pages.</p>
+        <p>We have not tested {page.name}; these statements come from its official pages. Checked on {checked}. Plans change, so please confirm current details on the official pages.</p>
         <ul>{page.sources.map(([name, url]) => <li key={url}><a href={url} rel="nofollow noopener" target="_blank">{name}</a></li>)}</ul>
         <p>{page.name} is a trademark of its owner. Bien Technologies is not affiliated with or endorsed by {page.name}.</p>
         <a href="/compare/">All comparisons →</a>

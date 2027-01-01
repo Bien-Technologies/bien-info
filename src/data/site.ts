@@ -17,6 +17,11 @@ export function elevateUrl(dest: ElevateDest, slot: string): string {
   return `https://bienelevate.com/?${qs}${dest === 'try' ? '#/signup' : ''}`;
 }
 
+/** Vitalis sign-up, tagged like the Elevate links so the product can tell where a visitor came from. */
+export function vitalisSignUpUrl(slot: string): string {
+  return `https://www.bienvitalis.com/sign-up?utm_source=bientechnologies.com&utm_medium=referral&utm_content=${encodeURIComponent(slot)}`;
+}
+
 export function contactHref(params: { product?: string; type?: string; industry?: string } = {}) {
   const qs = new URLSearchParams(params as Record<string, string>).toString();
   return qs ? `/contact/?${qs}` : '/contact/';

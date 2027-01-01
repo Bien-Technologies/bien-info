@@ -1,3 +1,4 @@
+import { SITE } from '@/data/site';
 import { IndustryTiles } from '@/components/IndustryTiles';
 import { visibleAgents } from '@/components/Agents';
 import { ApprovalIllustration, Hexagons, Products } from '@/components/Brand';
@@ -14,6 +15,10 @@ export const metadata = {
 export default function Home() {
   return (
     <>
+      {/* the name search engines show for this site */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.domain + '/',
+      }) }} />
       <div className="lead">
         <section className="hero">
           <div>

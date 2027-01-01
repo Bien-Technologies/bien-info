@@ -15,6 +15,7 @@ export default function Compare() {
     </Intro>
     <section className="editorial">
       <h2>Comparisons</h2>
+      <p>Two lists of tools from India and elsewhere, and four side by side pages on AI roleplay practice and uptime monitoring. Every statement about another product comes from its official site.</p>
       <ul>
         <li><a href="/compare/ai-roleplay-tools/">AI roleplay tools in India and worldwide</a></li>
         <li><a href="/compare/uptime-monitoring-tools/">Uptime monitoring tools in India and worldwide</a></li>

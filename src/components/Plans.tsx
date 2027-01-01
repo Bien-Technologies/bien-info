@@ -1,3 +1,4 @@
+import { vitalisSignUpUrl } from '@/data/site';
 import { trialDays, freeForever } from '@/data/trials';
 import { review } from '@/data/pilot';
 import { CurrencyScope, PlanLink } from './CurrencyScope';
@@ -81,7 +82,7 @@ export function Plans({id}: {id:Product}) {
   const plans = visiblePlans(id);
   const elevate = id === 'elevate';
   const product = elevate ? 'Bien Elevate' : 'Bien Vitalis';
-  const start = elevate ? 'https://bienelevate.com/#/signup' : 'https://www.bienvitalis.com/sign-up';
+  const start = elevate ? 'https://bienelevate.com/#/signup' : vitalisSignUpUrl('plans');
   const info = '/contact/?type=information&product=' + id;
   return <section className={'plans ' + id} id={id} aria-labelledby={id+'-heading'}>
     <div className="plan-top">

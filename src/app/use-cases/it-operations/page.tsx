@@ -1,3 +1,4 @@
+import { vitalisSignUpUrl } from '@/data/site';
 import { CaseBreadcrumb } from '@/components/SearchTrail';
 import { Intro } from '@/components/Editorial';
 import { outage } from '@/data/useCases';
@@ -13,7 +14,7 @@ export const metadata = {
 
 function Actions() {
   return <div className="actions">
-    <a className="btn" href="https://www.bienvitalis.com/sign-up">Start free</a>
+    <a className="btn" href={vitalisSignUpUrl('it-operations')}>Start free</a>
     <a className="second" href="/contact/?product=vitalis&type=demo&industry=it-operations">Book a demo</a>
   </div>;
 }

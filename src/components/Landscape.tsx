@@ -30,7 +30,7 @@ export function Landscape({ id }: { id: Id }) {
   const page = landscapes[id];
   return <>
     <Intro beta label="Comparisons" title={page.heading}>
-      A starting list, not a ranking. Each name links to the official page we read.
+      A starting list, not a ranking. We have not tested these products: each name links to the official page we read.
     </Intro>
     <Tools heading="Tools from India" tools={page.india} />
     <div className="wash"><Tools heading="International tools" tools={page.world} /></div>

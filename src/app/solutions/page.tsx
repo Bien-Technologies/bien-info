@@ -1,3 +1,4 @@
+import { ProductSeo } from '@/components/ProductSeo';
 import { trialSummary } from '@/data/trials';
 import { Audiences } from '@/components/Audiences';
 import { ProductShot } from '@/components/ProductShot';
@@ -110,6 +111,7 @@ export default function Solutions() {
       <div className="el-actions"><a className="btn" href="/pricing/">Compare plans</a><a className="second" href={signup}>Start free</a></div>
       <p>Available in 12 interface languages, seven in beta.</p>
     </section>
+    <ProductSeo id="elevate" />
     <div className="el-end"><section><h2>Which conversation should your team practise next?</h2><Actions /></section></div>
   </div>;
 }

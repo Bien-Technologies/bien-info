@@ -1,4 +1,3 @@
-import { trialSummary, vitalisFree } from '@/data/trials';
 import { caseGroups } from '@/data/useCases';
 import type { Metadata } from 'next';
 import React from 'react';
@@ -62,24 +61,6 @@ const JSON_LD = {
         postalCode: '201301',
         addressCountry: 'IN',
       },
-    },
-    {
-      '@type': 'SoftwareApplication',
-      name: 'Bien Elevate',
-      applicationCategory: 'BusinessApplication',
-      operatingSystem: 'Web',
-      url: 'https://bienelevate.com/',
-      description: 'AI conversation practice and coaching for enterprise teams. ' + trialSummary,
-      publisher: { '@id': `${SITE.domain}/#organization` },
-    },
-    {
-      '@type': 'SoftwareApplication',
-      name: 'Bien Vitalis',
-      applicationCategory: 'DeveloperApplication',
-      operatingSystem: 'Web',
-      url: `https://www.bienvitalis.com/`,
-      description: 'Uptime monitoring, on-call alerts, incident management and public status updates. ' + vitalisFree,
-      publisher: { '@id': `${SITE.domain}/#organization` },
     },
   ],
 };
