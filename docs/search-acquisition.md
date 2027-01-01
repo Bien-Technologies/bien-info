@@ -6,13 +6,17 @@ A search for a vendor's login or official support page belongs with that vendor.
 
 | Search intent | Best landing page | Next action |
 | --- | --- | --- |
-| Yoodli alternative, AI sales coaching evaluation | [/guides/ai-sales-roleplay/](https://www.bientechnologies.com/guides/ai-sales-roleplay/) | Score two attempts, then request an Elevate demonstration |
+| Yoodli alternative | /compare/yoodli-alternative/ | Compare, then start free |
+| Second Nature alternative | /compare/second-nature-alternative/ | Compare, then start free |
+| AI sales coaching evaluation | /guides/ai-sales-roleplay/ | Score two attempts, then request an Elevate demonstration |
 | Price objection handling and discovery questions | /roleplays/sales-discovery/ | Choose a response, review the buyer’s reply, change the budget constraint |
 | Repeat complaint call scripts | /roleplays/customer-support/ | Test whether the adviser recognises prior attempts |
 | New hire training for customer escalation | /roleplays/onboarding/ | Practise an exception request without promising approval |
 | Performance review disagreement | /roleplays/manager-feedback/ | Reconcile a missed deadline with new evidence |
 | Indian lending, insurance, dealership, placement interview and airline training | /solutions/ and its five industry pages | Choose an exercise from the relevant /roleplays/ workbook |
-| UptimeRobot alternative, HTTP monitoring intervals | /guides/website-uptime-monitoring/ | Model notification delay and review an API response test |
+| UptimeRobot alternative | /compare/uptimerobot-alternative/ | Compare, then start free |
+| Better Stack alternative | /compare/better-stack-alternative/ | Compare, then start free |
+| HTTP monitoring intervals | /guides/website-uptime-monitoring/ | Model notification delay and review an API response test |
 | On-call handover, incident communication exercise | /guides/incident-response-drill/ | Rehearse the checkout failure using the sample timeline and request a Vitalis demo |
 
 ## Research behind the content
