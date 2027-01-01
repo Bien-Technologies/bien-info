@@ -1,114 +1,21 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run build",
-  "outputDirectory": "out",
-  "trailingSlash": true,
-  "redirects": [
-    {
-      "source": "/platform",
-      "destination": "/responsible-ai/",
-      "statusCode": 301
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "nextjs"
     },
-    {
-      "source": "/platform/",
-      "destination": "/responsible-ai/",
-      "statusCode": 301
-    },
-    {
-      "source": "/skilluna",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/skilluna/:path*",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/elevate",
-      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
-      "statusCode": 301
-    },
-    {
-      "source": "/elevate/",
-      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
-      "statusCode": 301
-    },
-    {
-      "source": "/elevate/:path*",
-      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
-      "statusCode": 301
-    },
-    {
-      "source": "/bienelevate",
-      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
-      "statusCode": 301
-    },
-    {
-      "source": "/bienelevate/",
-      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
-      "statusCode": 301
-    },
-    {
-      "source": "/roleplay",
-      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
-      "statusCode": 301
-    },
-    {
-      "source": "/roleplay/",
-      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect",
-      "statusCode": 301
-    },
-    {
-      "source": "/try",
-      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect#/signup",
-      "statusCode": 302
-    },
-    {
-      "source": "/try/",
-      "destination": "https://bienelevate.com/?utm_source=bientechnologies.com&utm_medium=redirect#/signup",
-      "statusCode": 302
-    },
-    {
-      "source": "/vitals",
-      "destination": "/vitalis/",
-      "statusCode": 301
-    },
-    {
-      "source": "/vitals/",
-      "destination": "/vitalis/",
-      "statusCode": 301
-    },
-    {
-      "source": "/monitoring",
-      "destination": "/vitalis/",
-      "statusCode": 301
-    },
-    {
-      "source": "/monitoring/",
-      "destination": "/vitalis/",
-      "statusCode": 301
-    },
-    {
-      "source": "/demo",
-      "destination": "/contact/?type=demo",
-      "statusCode": 302
-    },
-    {
-      "source": "/demo/",
-      "destination": "/contact/?type=demo",
-      "statusCode": 302
+    "sanity": {
+      "root": "sanity",
+      "framework": "sanity"
     }
-  ],
-  "headers": [
+  },
+  "rewrites": [
     {
-      "source": "/(fonts|brand|elevate|editorial|art|og)/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400, stale-while-revalidate=604800"
-        }
-      ]
+      "source": "/(.*)",
+      "destination": {
+        "service": "app"
+      }
     }
   ]
 }
