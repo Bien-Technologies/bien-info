@@ -5,9 +5,9 @@ import './elevate-screens.css';
 
 import { productApprovals } from '@/data/productApprovals';
 const recording = productApprovals[38];
-export const scoring = 'Practice sessions are scored automatically. When a result needs review, a person decides.';
+export const scoring = 'Elevate scores practice against the scenario criteria and sends flagged results to a person for review.';
 export function RecordingNotice() {
-  return recording || review ? <p>Voice practice is recorded. Learners are asked to agree first and can practise by text instead. {!recording && <small className="preview-gap">Awaiting confirmation · 38</small>}</p> : null;
+  return recording || review ? <p>Before recording voice practice, Elevate asks for your consent. You can practise by text instead. {!recording && <small className="preview-gap">Awaiting confirmation · 38</small>}</p> : null;
 }
 export const screensReady = existsSync('public/elevate/manifest.json');
 const screens = {
@@ -51,4 +51,52 @@ export function Walkthrough() {
       <ScreenShot name={name} wide />
     </div>)}
   </section>;
+}
+
+const devices = {
+  'phone-scenarios': [640, 1387, 'Elevate practice recommendations on a phone'],
+  'phone-feedback': [640, 1387, 'Feedback on a phone with scores by skill'],
+  'car-coaching': [1280, 720, 'Coaching summaries available for playback in Android Auto'],
+  'watch-ready': [422, 514, 'Apple Watch showing today’s practice status'],
+} as const;
+
+function DeviceScreen({name}: {name: keyof typeof devices}) {
+  const [width, height, alt] = devices[name];
+  const source = '/elevate/' + name + '.webp';
+  return <ZoomImage name={name} alt={alt} width={width} height={height} source={source} mobile={null}>
+    <img src={source} width={width} height={height} alt={alt} loading="lazy" />
+  </ZoomImage>;
+}
+
+export function MobilePractice() {
+  return <div className="wash">
+    <section className="mobile-practice" aria-labelledby="mobile-practice-title">
+      <h2 id="mobile-practice-title">Keep practising away from your desk</h2>
+      <div className="practice-devices">
+        <div className="practice-phone">
+          <div className="practice-pair">
+            <DeviceScreen name="phone-scenarios" />
+            <DeviceScreen name="phone-feedback" />
+          </div>
+          <h3>On your phone</h3>
+          <p>Rehearse a conversation before your next meeting. Afterwards, review your feedback by skill and choose what to practise next.</p>
+        </div>
+        <div className="practice-playback">
+          <div>
+            <DeviceScreen name="car-coaching" />
+            <h3>In the car</h3>
+            <p>Enable playback in the app to listen to a practice recording or coaching summary through Android Auto on a compatible device.</p>
+          </div>
+          <div className="practice-watch">
+            <DeviceScreen name="watch-ready" />
+            <div>
+              <h3>On Apple Watch</h3>
+              <p>Check whether you started a practice session today (UTC). Turn on “Share with my watch” in the Elevate app’s settings on your iPhone and keep the page open. Elevate shares this status for up to 30 seconds.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p className="device-caption">Bien Elevate, beta. Sample data. Availability depends on your device and workspace.</p>
+    </section>
+  </div>;
 }

@@ -86,7 +86,7 @@ export default function BetaPilot() {
             <p><a href="/responsible-ai/">Review security and human approval →</a></p>
             <h3>Which languages are available?</h3>
             <p>Both products support {listLanguages(vitalisLanguages)}.</p>
-            {betaLanguages.length > 0 && <p>Bien Elevate also supports {listLanguages(betaLanguages)} (Beta). {betaLanguages.some(name => pendingLanguages.includes(name)) && <span className="preview-gap">Awaiting confirmation</span>}</p>}
+            {betaLanguages.length > 0 && <p>The Elevate interface is also available in {listLanguages(betaLanguages)} (Beta). Practice, voice and assessment options depend on the scenario and workspace. {betaLanguages.some(name => pendingLanguages.includes(name)) && <span className="preview-gap">Awaiting confirmation</span>}</p>}
           </div>
         </section>
       </div>

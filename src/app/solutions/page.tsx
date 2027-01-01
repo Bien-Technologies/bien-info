@@ -1,5 +1,5 @@
 import { ProductHighlights, ProductFeatures } from '@/components/ProductFeatures';
-import { screensReady, Walkthrough, VoicePractice } from '@/components/ElevateScreens';
+import { screensReady, Walkthrough, VoicePractice, MobilePractice } from '@/components/ElevateScreens';
 import { Agents } from '@/components/Agents';
 import { Plans } from '@/components/Plans';
 import { scripts, betaLanguages, elevateLanguages, pendingLanguages } from '@/data/pilot';
@@ -34,6 +34,7 @@ export default function Solutions() {
       </Intro>
       <ProductHighlights product="elevate" />
       <Walkthrough />
+      <MobilePractice />
       <Agents />
       <ProductFeatures product="elevate" />
       <div className="rose">
@@ -59,8 +60,9 @@ export default function Solutions() {
         </section>
       </div>
       <section className="editorial">
-        <h2>Practise in your language</h2>
+        <h2>Choose your interface language</h2>
         <div className="copy">
+          <p>Practice, voice and assessment options depend on your scenario and workspace.</p>
           <ul className="language-list">
             {[...elevateLanguages, ...betaLanguages].map(name => {
               const [code, local] = scripts[name];

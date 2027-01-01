@@ -60,7 +60,7 @@ Keep the company homepage free of product screenshots. Use the original six Elev
 - Keep NEXT_PUBLIC_WEB3FORMS_KEY aligned across the hosting project, the GitHub Pages repository variable and local builds in .env.local. Contact and beta pilot enquiries use the same live Web3Forms form. Its key determines the recipient. After any key change, rebuild and verify that both enquiry types reach sales@bientechnologies.com with the correct reply address. Without the key, the button opens an addressed draft and the visitor must send it.
 - Configure Sanity with the existing project and dataset. The public article snapshot is for offline review only. Existing articles have editorial supplements keyed by slug. Revisit the supplements if their subject changes. Do not add individual author or reviewer names without approval.
 - Use `npm run build:review` for a local preview only. Never publish its output. Run `npm run build` for a clean release export. The release check rejects visible review gaps. Pricing is shared by /pricing/, /solutions/ and /vitalis/. The seven plans are approved. Tax treatment remains outside the published copy. The pilot charge is a separate decision.
-- Enable approved agents individually in src/components/Agents.tsx. Keep the seven additional languages off in src/data/pilot.ts until release approval.
+- The shared productApprovals.ts flags control the agents and additional Beta languages. Keep the language list consistent across product, pilot and contact pages.
 - Keep the original screenshots outside public/. Use the voice and feedback phone crops below 640px. The desktop scenario and team images have enlarged views. Keep the sample data caption under every picture.
 - Voice recording and Vitalis incident drafting use switches 38 and 35 in src/data/productApprovals.ts. Set a pilot term in beta-pilot/page.tsx only once an approved answer is available. Approved plan prices and limits appear in both exports.
 - The release build checks sitemap and robots files, canonical paths, internal links, fragments, metadata and discovery. After deployment confirm /platform/ redirects to /responsible-ai/, and confirm the canonical www host and the updated XML in Search Console.
@@ -81,7 +81,7 @@ Before activation identify the provider, processing locations, data fields, rete
 
 ## Beta pricing and sign-off · 1 January 2027
 
-The owner explicitly approved the subscription model and publication of all seven plans (46–52). The development release build shows their monthly prices and allowances on /pricing/ and the matching product page. The public website offers Elevate free entry and paid plans, and a Vitalis free trial followed by paid plans. Do not offer Pulse. Keep tax claims and trial length unpublished. Custom scenarios (11) and practice paths (14) are enabled. The remaining 50 items are disabled.
+The owner explicitly approved the subscription model and publication of all seven plans (46–52). The development release build shows their monthly prices and allowances on /pricing/ and the matching product page. The public website offers Elevate free entry and paid plans, and a Vitalis free trial followed by paid plans. Do not offer Pulse. Keep tax claims and trial length unpublished. Custom scenarios (11) and practice paths (14) are enabled. Product items 1–45 are now enabled. Pilot items 53–59 remain disabled.
 
 | ID | Offer | India per month | Global per month | Allowance |
 | --- | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ Beta subscriptions are monthly. The annual option and advanced team tier were wi
 
 The pricing page compares both products side by side on desktop. Each overview and product page uses the same catalogue. Switches 46–52 are enabled in src/components/Plans.tsx. Both release and review show INR and USD rates and a Coach estimate with a five-seat minimum. Contact links carry the product, request type and eligible plan. Signup, trial, enquiry and pilot application are distinct from payment. Before activating checkout, reconcile the billing code, tax treatment, customer-facing terms, checkout and actual entitlements. No billing code or live charge changed.
 
-Release checks cover switches 1–45 for product details, responsible AI, agents and languages. Pilot entries 53–59 require an approved answer as well as a switch. Without answers, show the two product plan links. English, French, German, Spanish and Arabic are public. The seven additional languages are Elevate beta options under review.
+Release checks cover switches 1–45 for product details, responsible AI, agents and languages. Pilot entries 53–59 require an approved answer as well as a switch. Without answers, show the two product plan links. English, French, German, Spanish and Arabic are public. The seven additional Elevate languages are enabled as Beta options.
 
 ### Clean build evidence
 
@@ -119,8 +119,36 @@ The release build passed with review mode off. The exported HTML contained seven
 
 ### Customer-created practice and manager coaching
 
-The owner confirmed custom practice, manager review, coaching, recommendations and paths. Enable 11 (scenario goals and assessment criteria) and 14 (practice paths and due dates). Pricing 46–52 stays enabled. The other 50 switches stay off. The homepage, Elevate page, industry and workshop invitations, pilot, pricing and standalone welcome copy now lead with the customer's use case. The screenshot captions identify illustrative data to avoid implying customer outcomes.
+The owner confirmed custom practice, manager review, coaching, recommendations and paths. Enable 11 (scenario goals and assessment criteria) and 14 (practice paths and due dates). Pricing 46–52 stays enabled. The subsequent audit below supersedes the initial switch settings. The homepage, Elevate page, industry and workshop invitations, pilot, pricing and standalone welcome copy now lead with the customer's use case. The screenshot captions identify illustrative data to avoid implying customer outcomes.
 
 Learning managers and workspace administrators can design scenarios and build paths. Managers can review sessions in scope, use coaching plans and suggest or assign follow-up practice. Custom authoring is subject to plan limits. Do not promise every learner can publish scenarios or access recordings. Evidence in bien-roleplay-coach includes RoleplayRoles, ScenarioDraftSupport, ScenarioDimensionController, PracticePathController, EvaluationReviewController, ManagerRecommendationController and TeamAssignmentController.
 
 Verification covered the corporate release build, 38 canonical pages, 24 scenario links and 20 Chromium page and width combinations. The standalone build and 19 landing tests passed in the shared checkout. The 12 language files preserve newer device text on development.
+
+## Product claim audit · development
+
+The owner asked to enable every supported claim. All 43 outstanding product items are supported with the qualifications below. IDs 1–45 now appear alongside approved offers 46–52. These switches publish website copy. They do not change product settings, plan entitlements or billing. Code evidence does not verify a live tenant, provider configuration or app-store availability.
+
+| IDs | What buyers can expect | Implementation evidence |
+| --- | --- | --- |
+| 1, 2, 3, 36 | Two passes on scored criteria, learner quotes for positive ratings, human review of significant differences and an appeal to another reviewer | CriterionJudge, SessionScoring, PracticeResultController, AppealCard |
+| 4, 37 | View access history, download data and request deletion | LearnerDataController, AccessLogPage, DownloadPage, EraseLeavePage |
+| 5–8 | Interrupt voice replies, review character mood, ask for guided hints and retry a moment | InterruptedReplies, MoodJourney, SessionHelpController, MomentRetryFlow |
+| 9, 10 | Reflect on practice and follow up with a manager about applying the skill at work | ReflectionPanel, PracticeResultController, WorkCheckInDialog |
+| 12, 13, 20 | Draft scenarios from documents or permitted transcripts and request colleague approval | DraftingWorkerHandlers, CapturedCallDrafting, WorkspaceScenarioEditionController |
+| 15–17 | Compare team skills, export CSV, Excel and PDF reports, configure SSO and SCIM where available | TeamInsights.heatmap, ReportExportBuilder, SsoConfigurationsSection, monolith application.yml |
+| 18, 19, 21 | Coaching questions, optional reviewer-controlled feedback drafts and custom agents with configurable approval policy | CoachQuestionService, EvaluationReviewController.getEvaluationReviewDraft, agentsApi, kernel ApprovalPolicy |
+| 22–24 | Trace alert decisions with permission, prepare regulatory drafts and approve planned changes | PipelineAdminController, GroupExplainCard, RegulatoryClock, RegulatoryExport, MaintenanceController |
+| 25–27 | Multi-step API checks, certificate, domain, DNS and heartbeat monitoring, connected-host resource usage | FlowDefinitionValidator, FlowRuns, MonitorCheckType, HostMetric |
+| 28–30 | Configured alert channels, on-call schedules, cover, escalations, grouping and maintenance suppression | KernelEmailAlertNotifier, ConnectorChannelNotifiers, OnCallController, CoverRequestController, EscalationPolicyController, GroupingController, NmMaintenanceSuppression |
+| 31–35 | Follow-up actions, customer status pages, service objectives, scheduled reports, supported imports and reviewed AI drafts | IncidentFollowUpController, StatusPageController, SloController, ReportController, MonitorImportController, AiSuggestionController. NetworkMonitorProductCatalog restricts 23, 29 and 35 by plan. |
+| 38 | Consent for recorded voice practice and a text alternative | RecordingConsentStep, VoiceStreamWebSocketHandler |
+| 39–45 | Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati and Kannada in the Elevate interface (Beta). Scenario and workspace policy determine practice, voice and assessment options. | supportedLocales, createRoleplayBienApp, PlatformLanguages, PracticeLanguageRules |
+
+Audited Elevate backend 8b9b11509, Vitalis b15807b9, frontend 0e5c93081 and mobile 4836a9e. The corporate Elevate page uses four existing WebP captures from frontend b4ec08489. ElevateCarBrowserService handles compatible Android Auto playback. WatchPractice.swift and assets/locales/en/roleplay.json describe opt-in status sharing for up to 30 seconds while the iPhone settings page stays open. The watch shows whether practice started today in UTC.
+
+### Seven pilot terms remain unpublished
+
+No approved answers were found for 53 duration, 54 fee, 55 capacity, 56 included support, 57 response time, 58 permitted data or 59 withdrawal. The enquiry form and account controls do not establish pilot commitments. Keep these entries disabled until the business supplies answers. Product subscriptions and trials do not determine pilot terms.
+
+The release export passed sitemap, discovery and internal link checks across 38 canonical pages. Chromium passed 84 combinations across seven pages, four widths and three themes, including 62 dialog cases and 44 automated accessibility scans. The two tall phone images now fit before zooming. These tests did not exercise live AI providers, alert delivery, production tenants, physical devices or regulatory filing.

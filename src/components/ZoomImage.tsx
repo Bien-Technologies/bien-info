@@ -1,17 +1,18 @@
 'use client';
 import { useRef, useState, type ReactNode } from 'react';
 
-const labels = { scenario: 'scenario brief', team: 'team page', feedback: 'feedback page' };
+const labels = { scenario: 'scenario brief', team: 'team page', feedback: 'feedback page', 'phone-scenarios': 'phone scenario list', 'phone-feedback': 'phone feedback', 'watch-ready': 'Apple Watch display', 'car-coaching': 'Android Auto display' };
 type Props = {
   name: keyof typeof labels;
   alt: string;
   width: number;
   height: number;
   mobile: number[] | null;
+  source?: string;
   children: ReactNode;
 };
 
-export function ZoomImage({name,alt,width,height,mobile,children}: Props) {
+export function ZoomImage({name,alt,width,height,mobile,source,children}: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -40,7 +41,7 @@ export function ZoomImage({name,alt,width,height,mobile,children}: Props) {
         {open && <picture>
           {mobile && <source media="(max-width:639px)" width={mobile[0]} height={mobile[1]}
             srcSet={'/elevate/phone-'+name+'-960.webp'} />}
-          <img loading="eager" fetchPriority="high" width={width} height={height} src={'/elevate/'+name+'-1920.webp'} alt={alt}/>
+          <img loading="eager" fetchPriority="high" width={width} height={height} src={source ?? '/elevate/'+name+'-1920.webp'} alt={alt}/>
         </picture>}
       </div>
       <p>Bien Elevate, beta. Sample data.</p>

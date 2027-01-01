@@ -1,50 +1,50 @@
 // Stable review numbers. Change each decision independently of preview mode.
 export const productApprovals = {
-  1: false, // Two assessments
-  2: false, // Evidence from the learner
-  3: false, // Appeals
-  4: false, // Access history
-  5: false, // Interruptions
-  6: false, // Mood changes
-  7: false, // Guided hints
-  8: false, // Retry a moment
-  9: false, // Coaching questions
-  10: false, // Real conversation follow-up
+  1: true, // Two assessments
+  2: true, // Evidence from the learner
+  3: true, // Appeals
+  4: true, // Access history
+  5: true, // Interruptions
+  6: true, // Mood changes
+  7: true, // Guided hints
+  8: true, // Retry a moment
+  9: true, // Coaching questions
+  10: true, // Real conversation follow-up
   11: true, // Scenario criteria
-  12: false, // Document and transcript drafts
-  13: false, // Scenario approval
+  12: true, // Document and transcript drafts
+  13: true, // Scenario approval
   14: true, // Practice paths
-  15: false, // Team skills
-  16: false, // Report export
-  17: false, // Sign-on and provisioning
-  18: false, // Practice coach
-  19: false, // Feedback assistant
-  20: false, // Scenario assistant
-  21: false, // Custom agents
-  22: false, // Alert routing record
-  23: false, // Regulatory reports
-  24: false, // Maintenance approvals
-  25: false, // API journeys
-  26: false, // Certificates, domains, DNS and jobs
-  27: false, // Server resources
-  28: false, // Alert destinations
-  29: false, // On-call schedules
-  30: false, // Alert grouping
-  31: false, // Post-incident reviews
-  32: false, // Status page
-  33: false, // Service objectives and reports
-  34: false, // Monitor imports
-  35: false, // Incident AI help
-  36: false, // Scoring explanation
-  37: false, // Data rights
-  38: false, // Voice recording
-  39: false, // Hindi
-  40: false, // Bengali
-  41: false, // Tamil
-  42: false, // Telugu
-  43: false, // Marathi
-  44: false, // Gujarati
-  45: false, // Kannada
+  15: true, // Team skills
+  16: true, // Report export
+  17: true, // Sign-on and provisioning
+  18: true, // Practice coach
+  19: true, // Feedback assistant
+  20: true, // Scenario assistant
+  21: true, // Custom agents
+  22: true, // Alert routing record
+  23: true, // Regulatory reports
+  24: true, // Maintenance approvals
+  25: true, // API journeys
+  26: true, // Certificates, domains, DNS and jobs
+  27: true, // Server resources
+  28: true, // Alert destinations
+  29: true, // On-call schedules
+  30: true, // Alert grouping
+  31: true, // Post-incident reviews
+  32: true, // Status page
+  33: true, // Service objectives and reports
+  34: true, // Monitor imports
+  35: true, // Incident AI help
+  36: true, // Scoring explanation
+  37: true, // Data rights
+  38: true, // Voice recording
+  39: true, // Hindi
+  40: true, // Bengali
+  41: true, // Tamil
+  42: true, // Telugu
+  43: true, // Marathi
+  44: true, // Gujarati
+  45: true, // Kannada
 };
 
 export type ProductApproval = keyof typeof productApprovals;

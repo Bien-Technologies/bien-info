@@ -5,7 +5,7 @@ import { Intro, Closing, More } from '@/components/Editorial';
 export const metadata = {
   title: 'Website and API uptime monitoring with Bien Vitalis',
   description:
-    'Check website and API availability, response times and expected content with Bien Vitalis. See who acknowledged an incident and follow its timeline.',
+    'Monitor websites, APIs and servers with Bien Vitalis. Trace alert routing, coordinate the on-call response and publish incident updates for customers.',
   openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/vitalis/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/vitalis/' },
 };
@@ -32,21 +32,20 @@ export default function Vitalis() {
         }
         action={
           <div className="product-next">
-            <a className="btn" href="/contact/?type=pilot&product=vitalis">Apply for the pilot</a>
-            <div><a href="https://www.bienvitalis.com/sign-up">Start a free trial ↗</a>
+            <a className="btn" href="https://www.bienvitalis.com/sign-up">Start a free trial ↗</a>
+            <div><a href="/contact/?type=pilot&product=vitalis">Apply for the pilot</a>
               <a href="/contact/?product=vitalis&type=demo">Book a demo</a></div>
           </div>
         }
       >
-        Bien Vitalis checks websites and APIs, routes alerts to on-call teams and records how incidents
-        progress from acknowledgement to recovery.
+        Catch a failed API call, alert the right person on call and keep customers informed as your team restores service.
       </Intro>
       <div className="mint" id="overview">
         <section className="editorial">
           <h2>Check the services your customers use</h2>
           <div className="copy">
             <p>
-              Check whether your website or API returns the content your customers expect.
+              A checkout page can load even when orders fail. Test the API calls behind the page and check the response at each step.
             </p>
 
             <a href="/blog/customers-found-the-outage-first/">Read the monitoring guide →</a>
