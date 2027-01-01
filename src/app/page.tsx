@@ -2,7 +2,7 @@ import { IndustryTiles } from '@/components/IndustryTiles';
 import { visibleAgents } from '@/components/Agents';
 import { ApprovalIllustration, Hexagons, Products } from '@/components/Brand';
 const title = 'Bien Technologies | AI products for enterprises';
-const description = 'Explore AI roleplay for workplace conversations with Bien Elevate and uptime monitoring with Bien Vitalis. Apply for the Bien Technologies beta pilot.';
+const description = 'Try Bien Elevate for AI roleplay and Bien Vitalis for uptime monitoring free for 30 days. Keep practising free on Elevate after the trial.';
 const images = ['/og/bien-enterprise.png'];
 export const metadata = {
   title: { absolute: title }, description,

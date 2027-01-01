@@ -1,3 +1,4 @@
+import { vitalisTrial } from '@/data/trials';
 import { ProductHighlights, ProductFeatures, ProductDetail } from '@/components/ProductFeatures';
 import { CompactPlans } from '@/components/Plans';
 import { listLanguages, vitalisLanguages } from '@/data/pilot';
@@ -5,7 +6,7 @@ import { Intro, Closing, More } from '@/components/Editorial';
 export const metadata = {
   title: { absolute: 'Uptime monitoring and incident response | Bien Technologies' },
   description:
-    'Monitor websites, APIs and servers with Bien Vitalis. Compare monthly plans, trace alerts and coordinate incident response with your on-call team.',
+    'Try Bien Vitalis free for 30 days. Monitor websites, APIs and servers, trace alerts and coordinate incident response with your on-call team.',
   openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/vitalis/', images: ['/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/vitalis/' },
 };
@@ -66,6 +67,7 @@ export default function Vitalis() {
       </section>
       <section id="pricing" className="vitalis-pricing" aria-labelledby="pricing-heading">
         <h2 id="pricing-heading">Bien Vitalis plans</h2>
+        <p>{vitalisTrial}</p>
         <CompactPlans id="vitalis" />
         <a className="btn" href="/pricing/#vitalis">Compare plans</a>
         <p>Available in {listLanguages(vitalisLanguages)}.</p>

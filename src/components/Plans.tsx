@@ -1,3 +1,4 @@
+import { trialDays, elevateTrial, vitalisTrial, callLimit, freeAccount } from '@/data/trials';
 import { review } from '@/data/pilot';
 import { CurrencyScope, PlanLink } from './CurrencyScope';
 import './pricing.css';
@@ -13,16 +14,15 @@ type Plan = {
 };
 
 // Monthly beta offers for the public site. Each product manages its own checkout.
-export const trialDays = 14;
 export const coachMinutes = 70;
 export const plusMinimum = 15;
 export const coachMinimum = 5;
-const trialTerms = `${trialDays} days, for up to 5 people`;
+const trialTerms = `${trialDays} days`;
 const topUp: [number, number] = [1999, 22.99];
 const catalogue: Record<Product, Plan[]> = {
   elevate: [
     /* 46 */ {enabled:true, name:'Explore', audience:'Try a conversation and get feedback.', rate:'Free trial',
-      features:['Practise by voice or text', 'Review your feedback and try again']},
+      features:[callLimit, freeAccount, 'Practise by voice or text', 'Review your feedback and try again']},
     /* 47 */ {enabled:true, name:'Practice', audience:'Practise regularly and follow your progress.', rate:[699,7.99],
       features:['For one person', '40 voice minutes each month']},
     /* 48 */ {enabled:true, name:'Coach', audience:'Review sessions, assign practice and coach your team.', rate:[1299,14.99], seats:coachMinimum,
@@ -79,7 +79,7 @@ export function Plans({id}: {id:Product}) {
       <div>
         <h2 id={id+'-heading'}>{product} <small className="beta-label">Beta</small></h2>
         <p>{elevate ? 'Create AI roleplays around your team’s goals and coach people using feedback from their practice sessions.' : 'For IT and operations teams responsible for websites, APIs and incident response.'}</p>
-        <p>{elevate ? 'Start a free trial. Choose a paid plan to practise more often or coach your team.' : 'Start a free trial, then choose a paid plan by monitor count and check frequency.'}</p>
+        <p>{elevate ? elevateTrial : vitalisTrial + ' Choose a paid plan by monitor count and check frequency.'}</p>
       </div>
     </div>
     {plans.length > 0 ? <>

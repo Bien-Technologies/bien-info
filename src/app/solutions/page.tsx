@@ -1,3 +1,4 @@
+import { trialSummary } from '@/data/trials';
 import { Audiences } from '@/components/Audiences';
 import { ProductShot } from '@/components/ProductShot';
 import { Agents } from '@/components/Agents';
@@ -6,7 +7,7 @@ import { IndustryTiles } from '@/components/IndustryTiles';
 import './elevate.css';
 
 const title = 'AI roleplay and coaching for sales and support teams';
-const description = 'Help sales and support teams practise conversations with AI, build scenarios, review feedback and compare monthly coaching plans.';
+const description = 'Try Elevate free for 30 days with 5 practice sessions and 30 voice minutes. Then practise free with one voice and one text session each month.';
 export const metadata = {
   title: { absolute: title + ' | Bien' }, description,
   openGraph: { title, description, type: 'website', siteName: 'Bien Technologies', url: '/solutions/', images: ['/elevate/share.png'] },
@@ -105,7 +106,8 @@ export default function Solutions() {
     </section></div>
     <IndustryTiles elevate />
     <section id="pricing">
-      <h2 id="pricing-heading">Start a free trial, then choose a plan for your team</h2>
+      <h2 id="pricing-heading">Try Elevate and keep practising free</h2>
+      <p>{trialSummary}</p>
       <CompactPlans id="elevate" />
       <div className="el-actions"><a className="btn" href="/pricing/">Compare plans</a><a className="second" href={signup}>Start a free trial</a></div>
       <p>Available in 12 interface languages, seven in beta.</p>

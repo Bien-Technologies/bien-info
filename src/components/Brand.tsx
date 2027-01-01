@@ -1,3 +1,4 @@
+import { trialSummary, vitalisTrial } from '@/data/trials';
 export function ApprovalIllustration() {
   return (
     <figure
@@ -61,6 +62,7 @@ export function Products() {
             <li>Build practice from your own documents</li>
             <li>Coach each person on what to practise next</li>
           </ul>
+          <p>{trialSummary}</p>
           <span>Explore Bien Elevate</span>
         </a>
         <a className="panel" href="/vitalis/">
@@ -73,6 +75,7 @@ export function Products() {
             <li>See which services are affected</li>
             <li>Alert the right people and update customers</li>
           </ul>
+          <p>{vitalisTrial}</p>
           <span>Explore Bien Vitalis</span>
         </a>
       </div>

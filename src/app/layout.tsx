@@ -1,3 +1,4 @@
+import { trialSummary, vitalisTrial } from '@/data/trials';
 import { caseGroups } from '@/data/useCases';
 import type { Metadata } from 'next';
 import React from 'react';
@@ -66,7 +67,7 @@ const JSON_LD = {
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
       url: 'https://bienelevate.com/',
-      description: 'AI conversation practice and coaching for enterprise teams.',
+      description: 'AI conversation practice and coaching for enterprise teams. ' + trialSummary,
       publisher: { '@id': `${SITE.domain}/#organization` },
     },
     {
@@ -75,7 +76,7 @@ const JSON_LD = {
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Web',
       url: `https://www.bienvitalis.com/`,
-      description: 'Uptime monitoring, on-call alerts, incident management and public status updates.',
+      description: 'Uptime monitoring, on-call alerts, incident management and public status updates. ' + vitalisTrial,
       publisher: { '@id': `${SITE.domain}/#organization` },
     },
   ],
