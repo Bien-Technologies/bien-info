@@ -350,11 +350,16 @@ h1 em {
   object-fit: contain;
   object-position: left center;
 }
-.panel p {
+.panel ul {
+  list-style: disc;
+  padding-inline-start: 1.2em;
   font-weight: 400;
   color: var(--copy);
   margin: 20px 0 18px;
   text-wrap: pretty;
+}
+.panel li + li {
+  margin-top: 8px;
 }
 .panel > span {
   margin-top: auto;
@@ -601,7 +606,7 @@ a:focus-visible {
     width: 164px;
     height: 70px;
   }
-  .panel p {
+  .panel ul {
     margin: 14px 0;
   }
   #about section > div:first-child p,
@@ -677,7 +682,7 @@ a:focus-visible {
   .panel {
     padding: 24px 6%;
   }
-  .panel p {
+  .panel ul {
     margin: 14px 0 12px;
     font-size: 18px;
   }
@@ -798,11 +803,11 @@ button {
   }
 }
 
-.panel p {
+.panel ul {
   font-size: 20px;
 }
 @media (max-width: 880px) {
-  .panel p {
+  .panel ul {
     font-size: 18px;
   }
 }

@@ -1,0 +1,30 @@
+.price-comparison { padding-block: 0; }
+.price-comparison .product-pricing { width: 100%; max-width: none; margin-top: 24px; }
+.price-comparison .currency-scope > p { font-size: 17px; margin-top: 8px; }
+.price-comparison .currency-scope > p a { text-decoration: underline; text-underline-offset: .18em; }
+.currency-scope .usd,
+.currency-scope[data-currency="USD"] .inr,
+.currency-scope:has([value="USD"]:checked) .inr { display: none; }
+.currency-scope[data-currency="USD"] .usd,
+.currency-scope:has([value="USD"]:checked) .usd { display: inline; }
+.compact-plans {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 1px;
+  background: var(--line-2);
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+  margin: 24px 0;
+  overflow: hidden;
+}
+.compact-plans > div { background: var(--bg-cool); padding: clamp(16px, 2vw, 28px); }
+.compact-plans dt { font-weight: 650; color: var(--heading); }
+.compact-plans dd { font-size: 17px; color: var(--ink-2); margin: 6px 0 0; }
+.vitalis-pricing { padding-block: clamp(36px, 4vw, 60px); }
+.vitalis-pricing > p { margin-top: 20px; font-size: 18px; }
+@media (max-width: 760px) {
+  .compact-plans { grid-auto-flow: row; }
+  .compact-plans > div { display: flex; align-items: baseline; gap: 12px; justify-content: space-between; }
+  .compact-plans dd { text-align: end; margin: 0; }
+}

@@ -1,0 +1,46 @@
+{
+  "web-voice-practice": [
+    2160,
+    1142
+  ],
+  "web-my-team": [
+    2160,
+    887
+  ],
+  "web-feedback": [
+    2160,
+    1226
+  ],
+  "web-scenario-brief": [
+    2076,
+    1014
+  ],
+  "phone-my-team": [
+    1080,
+    1312
+  ],
+  "phone-text-practice": [
+    960,
+    2080
+  ],
+  "phone-feedback": [
+    960,
+    2080
+  ],
+  "phone-progress": [
+    960,
+    2080
+  ],
+  "phone-recording-transcript": [
+    960,
+    2080
+  ],
+  "car-coaching-summary": [
+    1536,
+    864
+  ],
+  "watch-my-practice": [
+    422,
+    514
+  ]
+}

@@ -29,6 +29,26 @@ for (const [, url] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
     .filter(link => link.origin === new URL(url).origin);
   pages.set(path, { html, links });
 }
+const featuresPath = '/solutions/features/';
+assert(pages.has(featuresPath), 'Missing Elevate features in sitemap');
+assert(pages.get('/').links.some(link => link.pathname === featuresPath), 'Features missing from homepage navigation');
+const groups = [...pages.get(featuresPath).html.matchAll(/<details\b([^>]*)>\s*<summary>([^<]+)<\/summary>/g)];
+assert.deepEqual(groups.map(group => group[2]), [
+  'Practise', 'Feedback and progress', 'Coaching', 'Your content',
+  'Accessibility and languages', 'Administration and connections',
+], 'Expected all six Elevate feature groups in HTML');
+assert.deepEqual(groups.map(group => /\bopen\b/.test(group[1])), [true, false, false, false, false, false]);
+
+const elevate = pages.get('/solutions/').html;
+for (const id of ['managers', 'your-content', 'practice-on-the-go', 'mobile-practice-title', 'agents', 'ai-agents', 'pricing', 'pricing-heading']) {
+  assert(elevate.includes('id="' + id + '"'), 'Missing Elevate link target #' + id);
+}
+const pricing = pages.get('/pricing/').html;
+assert.equal(pricing.match(/name="currency"/g)?.length, 2, 'Expected one pair of currency options');
+for (const html of [pricing, elevate]) {
+  assert.doesNotMatch(html, /seat calculator|seat-calculator|<input[^>]+type="(?:number|range)"/i);
+}
+
 const discovered = new Set(['/']);
 let exercises = 0;
 for (const path of discovered) {

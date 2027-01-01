@@ -1,0 +1,66 @@
+.el-page section { padding-block:clamp(36px,3.8vw,56px); width:var(--grid); max-width:none }
+.el-page h2 { font-size:clamp(32px,3.1vw,46px); margin-bottom:24px }
+.el-page h3 { font-size:24px; margin-bottom:10px }
+.el-page figure { margin:0 }
+.el-hero,.audience-panel:not([hidden]) { display:grid; align-items:center; grid-template-columns:minmax(0,40fr) minmax(0,56fr); gap:4% }
+.el-hero h1 { font-size:clamp(39px,4.1vw,62px); margin:16px 0 22px }
+.el-actions,.el-industries { display:flex; flex-wrap:wrap; gap:14px; margin:24px 0 14px; align-items:center }
+.el-industries { column-gap:26px }
+.el-page .second,.el-nav a { display:inline-flex; align-items:center; min-height:44px }
+.el-page .el-note { color:var(--ink-2); font-size:16px; margin-top:16px }
+.el-nav { background:var(--bg); border-block:1px solid var(--line-2) }
+.el-nav>div { width:var(--grid); margin:auto; display:flex; justify-content:space-between; padding-block:8px }
+.el-nav a { color:var(--n); font-size:17px; font-weight:600 }
+.el-nav a:hover { text-decoration:underline }
+@media(min-width:881px) {
+  .el-nav { position:sticky; top:0; z-index:5 }
+  html:has(.el-page) { scroll-padding-top:82px }
+}
+.el-audiences button { background:transparent; color:var(--n); font:inherit; font-weight:600; padding:12px 20px; cursor:pointer; border:0; border-bottom:3px solid transparent }
+.el-audiences [role=tablist] { display:flex; border-bottom:1px solid var(--line-2) }
+.el-audiences button:is(:hover,[aria-selected=true],[aria-expanded=true]) { background:var(--bg); border-color:currentColor }
+.audience-panel { padding-top:24px }
+.audience-panel ul { padding-left:1.2em }
+.audience-panel li+li { margin-top:14px }
+.el-cards,.el-devices,.el-reasons { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px }
+.el-cards article { padding:24px; background:var(--wash); border-radius:16px }
+.el-cards article:nth-child(2) { background:var(--plum) }
+.el-cards article:nth-child(3) { background:var(--green) }
+.el-devices { margin-top:28px; grid-template-columns:1fr 1.18fr .8fr }
+.el-devices>div { display:grid; grid-template-rows:clamp(210px,24vw,340px) auto; gap:18px }
+.el-pair { display:flex; gap:12px; justify-content:center }
+.el-pair>div { max-width:min(45%,11vw,156px) }
+.el-devices .product-shot { align-self:center }
+.el-devices>div:last-child .product-shot { max-width:180px; margin:auto }
+.el-devices+figcaption { margin:24px 0 16px; font-size:16px; color:var(--ink-2) }
+.el-agents,.el-reasons { list-style:none; padding:0 }
+.el-agents li { display:grid; grid-template-columns:32px 210px 1fr; gap:16px; align-items:center; padding:14px 0; border-bottom:1px solid var(--line-2) }
+.el-agents svg { color:var(--n) }
+.el-reasons { grid-template-columns:repeat(4,1fr); margin-bottom:24px }
+.el-reasons li { border-left:3px solid var(--n); padding-left:16px }
+.el-end { background:var(--band) }
+.el-end h2 { color:var(--on-band) }
+.el-end .second,.el-end .btn { background:white; color:#081f61; border-color:white }
+.el-end .second { background:transparent; color:white }
+.el-end a:hover { text-decoration:underline }
+@media(max-width:880px) {
+  .el-hero,.audience-panel:not([hidden]),.el-cards,.el-devices { grid-template-columns:1fr; gap:24px }
+  .el-nav>div { display:grid; grid-template-columns:repeat(3,1fr) }
+  .el-reasons { grid-template-columns:repeat(2,1fr) }
+  .el-devices>div { grid-template-rows:auto; grid-template-columns:40% 1fr; align-items:center }
+  .el-devices>div:first-child { grid-template-columns:1fr }
+  .el-pair>div { max-width:min(48%,200px) }
+  .el-devices>div:last-child .product-shot { width:80% }
+  .el-agents li { grid-template-columns:30px 1fr; gap:6px 12px }
+  .el-agents span { grid-column:2 }
+}
+@media(max-width:639px) {
+  .el-hero .product-shot,#practice-1 .product-shot { width:min(100%,260px); margin:auto }
+  .el-audiences h3 { margin:10px 0 0 }
+  .el-audiences h3 button { display:flex; justify-content:space-between; width:100%; padding:14px 8px; font-size:20px }
+  .audience-panel { padding-block:14px }
+  .el-reasons { grid-template-columns:1fr }
+  .el-nav>div { grid-template-columns:1fr 1fr }
+  .el-actions a { justify-content:center; text-align:center; flex:auto }
+  .el-devices>div { gap:12px }
+}

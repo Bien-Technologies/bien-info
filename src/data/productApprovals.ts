@@ -33,7 +33,7 @@ export const productApprovals = {
   31: true, // Post-incident reviews
   32: true, // Status page
   33: true, // Service objectives and reports
-  34: true, // Monitor imports
+  34: false, // Monitor imports withdrawn
   35: true, // Incident AI help
   36: true, // Scoring explanation
   37: true, // Data rights
@@ -45,6 +45,21 @@ export const productApprovals = {
   43: true, // Marathi
   44: true, // Gujarati
   45: true, // Kannada
+  dependencyMap: true,
+  providerStatus: true,
+  draftCheck: true,
+  internalChecks: true,
+  browserJourneys: true,
+  alertIntake: true,
+  routeTest: true,
+  incidentRoles: true,
+  aiInvestigation: true,
+  privateStatus: true,
+  downtimeRecord: true,
+  wallboards: true,
+  clientWorkspaces: true,
+  apiAndCli: true,
+  integrations: true,
 };
 
 export type ProductApproval = keyof typeof productApprovals;

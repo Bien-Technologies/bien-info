@@ -155,4 +155,16 @@ The release export passed sitemap, discovery and internal link checks across 38 
 
 ### Coach pricing display
 
-The owner requested removal of the interactive seat calculator from the shared website pricing component. Keep the monthly price of ₹699 or US$15 per seat and the five-seat minimum of ₹3,495 or US$75 visible on /pricing/ and /solutions/. Seat entitlements, billing, enquiry routing and the Vitalis alert delay calculator are unchanged.
+The owner requested removal of the interactive seat calculator from the shared website pricing component. Keep the monthly price of ₹699 or US$15 per seat and the five-seat minimum of ₹3,495 or US$75 visible on /pricing/. The compact /solutions/ row shows the unit price and five-seat minimum. Seat entitlements, billing, enquiry routing and the Vitalis alert delay calculator are unchanged.
+
+### Approved website revision for development
+
+The owner’s instruction to remove the Coach seat calculator supersedes the calculator line in the website brief. Keep the five-seat minimum on both surfaces and the monthly minimum total on /pricing/. One INR or USD selection there applies to both products and persists on the product pages when browser storage is available. Rates, allowances, billing and the seven unanswered pilot terms remain unchanged.
+
+- Home shows three benefits per product. Elevate has eight sections with a desktop section menu, role tabs and a phone accordion. The old agent, mobile and pricing anchors remain available.
+- The Products menu and sitemap link to /solutions/features/. Six expandable groups keep details in the HTML, with Enterprise and On request labels. Industry pages and the buyer’s guide remain linked.
+- Vitalis uses expandable monitoring, alerting, response and improvement groups. Monitor imports (34) are withdrawn. Report drafts (23) are Enterprise with a legal disclaimer. Selected plans are labelled. The alert delay calculator remains available.
+- Eleven original screens from Archive.zip are delivered as AVIF with WebP fallback in public/elevate/screens. The hero pairs web voice with phone text. Managers see web or phone team activity, learners see web or phone feedback and administrators see the web scenario brief. The device row reuses phone text and feedback with Android coaching playback and Apple Watch practice status. Features uses phone recording with transcript and phone progress. Scores in these screens are sample data.
+- Release scope is bien-info on development. No deployment, billing activation, pilot commitments or live enquiries.
+
+The release build verified 39 canonical pages and 24 scenario links. Local Chrome passed 75 page, width and theme combinations across 360, 390, 768, 1024 and 1440 px, 50 automated accessibility scans, 60 image dialog checks and 84 interaction checks. Elevate measured 4,331 px at 1440 and 7,102 px at 390. Vitalis measured 3,943 px at 1440. Twenty full-page PNGs cover Home, Elevate, Features, Vitalis and Pricing in both themes at 1440 and 390. Physical devices and manual assistive technology testing remain outstanding. Automated results do not establish WCAG conformance.

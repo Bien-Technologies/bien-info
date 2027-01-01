@@ -17,6 +17,11 @@
 .feature-groups ul { list-style: disc; margin: 14px 0 0; padding-inline-start: 1.1em; }
 .feature-groups li::marker { color: var(--n); }
 .feature-groups li + li { margin-top: 16px; }
+.feature-groups.expandable-groups { display: block; border-bottom: 1px solid var(--line); margin-block: 24px; }
+.expandable-groups summary { color: var(--heading); cursor: pointer; }
+.expandable-groups summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.expandable-groups ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,370px),1fr)); margin: 0 0 24px; gap: 12px 48px; }
+.feature-groups.expandable-groups li { margin: 0; font-size: 18px; }
 :is(.feature-points,.feature-groups,.product-detail) :is(.preview-gap,.beta-label) {
   display: inline-block;
   margin: 8px 8px 0 0;

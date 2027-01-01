@@ -60,6 +60,7 @@ export function SiteHeader() {
               onClick={() => setProducts(!products)}>Products <span aria-hidden="true">⌄</span></button>
             <div id="product-links" hidden={!products}>
               <a href="/solutions/">Bien Elevate · Beta</a>
+              <a href="/solutions/features/">Bien Elevate features</a>
               <a href="/vitalis/">Bien Vitalis · Beta</a>
             </div>
           </div>

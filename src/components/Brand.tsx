@@ -56,9 +56,11 @@ export function Products() {
             <span className="brand-pair" role="img" aria-label="Bien Elevate"><img src="/brand/elevate-mark.webp" alt="" /><img src="/brand/elevate-dark.webp" alt="" /></span>
             <small className="beta-label">Beta</small>
           </div>
-          <p>
-            Create AI roleplays for the conversations your team faces and use feedback to guide coaching.
-          </p>
+          <ul>
+            <li>Practise by voice or text, at your desk or on your phone</li>
+            <li>Build practice from your own documents</li>
+            <li>Coach each person on what to practise next</li>
+          </ul>
           <span>Explore Bien Elevate</span>
         </a>
         <a className="panel" href="/vitalis/">
@@ -66,7 +68,11 @@ export function Products() {
             <span className="brand-pair" role="img" aria-label="Bien Vitalis"><img src="/brand/vitalis-mark.webp" alt="" /><img src="/brand/vitalis-dark.webp" alt="" /></span>
             <small className="beta-label">Beta</small>
           </div>
-          <p>Monitor website and API availability, alert on-call teams and coordinate incident response.</p>
+          <ul>
+            <li>Monitor websites, APIs and servers</li>
+            <li>See which services are affected</li>
+            <li>Alert the right people and update customers</li>
+          </ul>
           <span>Explore Bien Vitalis</span>
         </a>
       </div>

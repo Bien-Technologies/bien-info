@@ -10,6 +10,7 @@ export const dynamic = 'force-static';
 const CORE_ROUTES = [
   '/',
   '/solutions/',
+  '/solutions/features/',
   '/vitalis/',
   '/responsible-ai/',
   '/company/',
@@ -25,14 +26,23 @@ const CORE_ROUTES = [
   '/blog/',
 ] as const;
 
+const productImages: Record<string, string[]> = {
+  '/solutions/': [
+    'web-voice-practice', 'phone-text-practice', 'web-my-team', 'phone-my-team',
+    'web-feedback', 'phone-feedback', 'web-scenario-brief', 'car-coaching-summary', 'watch-my-practice',
+  ],
+  '/solutions/features/': ['phone-recording-transcript', 'phone-progress'],
+};
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogPosts = await getPublishedPosts();
   const coreEntries: MetadataRoute.Sitemap = CORE_ROUTES.map((route) => ({
     url: `${SITE.domain}${route}`,
-    ...(existsSync('public/elevate/manifest.json') && (route === '/solutions/' || route === '/beta-pilot/') ? {
-      images: (route === '/solutions/' ? ['voice','scenario','feedback','team'] : ['feedback'])
-        .map(name=>SITE.domain+'/elevate/'+name+'-1920.webp'),
-    } : {}),
+    ...(productImages[route] ? {
+      images: productImages[route].map(name => SITE.domain + '/elevate/screens/' + name + '.webp'),
+    } : route === '/beta-pilot/' && existsSync('public/elevate/manifest.json')
+      ? { images: [SITE.domain + '/elevate/feedback-1920.webp'] }
+      : {}),
     changeFrequency: route === '/' || route === '/solutions/' ? 'weekly' : 'monthly',
     priority:
       route === '/'

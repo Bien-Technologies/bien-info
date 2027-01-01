@@ -1,4 +1,5 @@
 import { Plans } from '@/components/Plans';
+import { CurrencyScope } from '@/components/CurrencyScope';
 import { Closing } from '@/components/Editorial';
 
 const title = 'Pricing and plans for Bien Elevate and Bien Vitalis';
@@ -16,10 +17,16 @@ export default function Pricing() {
         <a href="#elevate">Bien Elevate ↓</a><a href="#vitalis">Bien Vitalis ↓</a>
       </nav>
     </section>
-    <div className="product-pricing">
-      <div className="rose"><Plans id="elevate" overview /></div>
-      <div className="mint"><Plans id="vitalis" overview /></div>
-    </div>
+    <section className="price-comparison" aria-label="Monthly plans">
+      <CurrencyScope picker>
+        <p>Taxes are added where they apply.</p>
+        <p>Features marked <strong>Selected plans</strong> vary by plan. <a href="/contact/?type=information">Ask us which plan fits your team.</a></p>
+        <div className="product-pricing">
+          <div className="rose"><Plans id="elevate" /></div>
+          <div className="mint"><Plans id="vitalis" /></div>
+        </div>
+      </CurrencyScope>
+    </section>
     <section className="editorial"><h2>How to choose</h2><p>For Elevate, consider who needs to practise and how often. For Vitalis, list the services you need to monitor and how quickly you need to detect an outage.</p></section>
     <Closing title="Try a product with your team." label="Explore the beta pilot" href="/beta-pilot/" />
   </>;

@@ -1,4 +1,6 @@
 import { review } from '@/data/pilot';
+import { CurrencyScope } from './CurrencyScope';
+import './pricing.css';
 
 type Product = 'elevate' | 'vitalis';
 type Plan = {
@@ -40,25 +42,33 @@ function Money({rates, units=1}: {rates:[number,number]; units?:number}) {
   return <><span className="inr">₹{(rates[0]*units).toLocaleString('en-IN')}</span><span className="usd">${(rates[1]*units).toLocaleString('en-US')}</span></>;
 }
 
-export function Plans({id, overview=false}: {id:Product; overview?:boolean}) {
+export function CompactPlans({id}: {id:Product}) {
+  return <CurrencyScope>
+    <dl className="compact-plans">
+      {visiblePlans(id).map(({name, rate, seats}) =>
+        <div key={name}>
+          <dt>{name}</dt>
+          <dd>{Array.isArray(rate)
+            ? <><Money rates={rate} />{seats ? ` / seat / month, ${seats} seats minimum` : ' / month'}</>
+            : rate}</dd>
+        </div>)}
+    </dl>
+  </CurrencyScope>;
+}
+
+export function Plans({id}: {id:Product}) {
   const plans = visiblePlans(id);
   const elevate = id === 'elevate';
   const product = elevate ? 'Bien Elevate' : 'Bien Vitalis';
   const start = elevate ? 'https://bienelevate.com/#/signup' : 'https://www.bienvitalis.com/sign-up';
   const info = '/contact/?type=information&product=' + id;
-  const heading = overview ? id : 'pricing';
-  return <section className={'plans ' + id} id={heading} aria-labelledby={heading+'-heading'}>
+  return <section className={'plans ' + id} id={id} aria-labelledby={id+'-heading'}>
     <div className="plan-top">
       <div>
-        <h2 id={heading+'-heading'}>{product} <small className="beta-label">Beta</small></h2>
-        {overview && <p>{elevate ? 'Create AI roleplays around your team’s goals and coach people using feedback from their practice sessions.' : 'For IT and operations teams responsible for websites, APIs and incident response.'}</p>}
+        <h2 id={id+'-heading'}>{product} <small className="beta-label">Beta</small></h2>
+        <p>{elevate ? 'Create AI roleplays around your team’s goals and coach people using feedback from their practice sessions.' : 'For IT and operations teams responsible for websites, APIs and incident response.'}</p>
         <p>{elevate ? 'Start free. Choose a paid plan to practise more often or coach your team.' : 'Start a free trial, then choose a paid plan by monitor count and check frequency.'}</p>
       </div>
-      {plans.some(p => Array.isArray(p.rate)) && <fieldset className="currencies">
-        <legend>Monthly billing</legend>
-        <label><input type="radio" name={id+'-currency'} value="INR" defaultChecked />₹ INR</label>
-        <label><input type="radio" name={id+'-currency'} value="USD" />$ USD</label>
-      </fieldset>}
     </div>
     {plans.length > 0 ? <>
       <div className="plan-grid">

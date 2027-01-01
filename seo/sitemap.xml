@@ -11,6 +11,11 @@
 <priority>0.95</priority>
 </url>
 <url>
+<loc>https://www.bientechnologies.com/solutions/features/</loc>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
 <loc>https://www.bientechnologies.com/vitalis/</loc>
 <changefreq>monthly</changefreq>
 <priority>0.85</priority>

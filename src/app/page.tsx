@@ -41,7 +41,7 @@ export default function Home() {
             AI agents for enterprise work, <em>with people in control.</em>
           </h2>
           <p>Our agents help with everyday tasks and suggest the next step. When an action needs approval, a person decides.</p>
-          {visibleAgents.length >= 2 && <a className="agent-link" href="/solutions/#agents">Meet the agents in Bien Elevate →</a>}
+          {visibleAgents.length >= 2 && <a className="agent-link" href="/solutions/#ai-agents">Meet the agents in Bien Elevate →</a>}
         </section>
       </div>
       <Products />

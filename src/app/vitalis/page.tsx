@@ -1,9 +1,9 @@
 import { ProductHighlights, ProductFeatures, ProductDetail } from '@/components/ProductFeatures';
-import { Plans } from '@/components/Plans';
+import { CompactPlans } from '@/components/Plans';
 import { listLanguages, vitalisLanguages } from '@/data/pilot';
 import { Intro, Closing, More } from '@/components/Editorial';
 export const metadata = {
-  title: 'Website and API uptime monitoring with Bien Vitalis',
+  title: { absolute: 'Uptime monitoring and incident response | Bien Technologies' },
   description:
     'Monitor websites, APIs and servers with Bien Vitalis. Trace alert routing, coordinate the on-call response and publish incident updates for customers.',
   openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/vitalis/', images: ['/og/bien-og-1200x630.png'] },
@@ -23,7 +23,7 @@ export default function Vitalis() {
       <Intro
         beta
         label="Bien Vitalis"
-        title="Uptime monitoring and incident response."
+        title="Find service problems early and respond together."
         visual={
           <figure className="on-call-art">
             <img className="rotation-art" src="/art/vitalis/on_call.webp" alt="An on-call alert passes to the next responder in the rotation." width={1920} height={800} />
@@ -61,10 +61,12 @@ export default function Vitalis() {
           {exercises.map(([id, title]) => <a key={id} id={id} href={'/guides/incident-response-drill/#' + id}>{title}</a>)}
         </nav>
       </section>
-      <section className="editorial"><h2>Available languages</h2>
-        <p>Bien Vitalis supports {listLanguages(vitalisLanguages)}.</p>
+      <section id="pricing" className="vitalis-pricing" aria-labelledby="pricing-heading">
+        <h2 id="pricing-heading">Bien Vitalis plans</h2>
+        <CompactPlans id="vitalis" />
+        <a className="btn" href="/pricing/#vitalis">Compare plans</a>
+        <p>Available in {listLanguages(vitalisLanguages)}.</p>
       </section>
-      <Plans id="vitalis" />
       <div id="faq" className="wash">
         <More
           title="Planning a pilot"

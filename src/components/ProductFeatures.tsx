@@ -3,7 +3,7 @@ import { productApprovals, type ProductApproval } from '@/data/productApprovals'
 import './product-features.css';
 
 type Product = 'elevate' | 'vitalis';
-type Line = { text: string; id?: ProductApproval; selected?: boolean };
+type Line = { text: string; id?: ProductApproval; selected?: boolean; enterprise?: boolean };
 type Point = Line & { title: string; path: string };
 const points: Record<Product, Point[]> = {
   elevate: [
@@ -13,9 +13,9 @@ const points: Record<Product, Point[]> = {
     {id: 4, title: 'Clear about access', text: 'Learners can see who has opened their practice data.', path: 'M2 12Q12-3 22 12Q12 27 2 12Z M15 12a3 3 0 11-6 0 3 3 0 016 0'},
   ],
   vitalis: [
-    {id: 22, title: 'See why an alert was sent', text: 'See which rule matched, who was notified or why an alert was held back.', path: 'M3 17l2-4v-3a7 7 0 0114 0v3l2 4H3M10 20q2 3 4 0'},
-    {id: 23, title: 'Prepare regulatory reports', selected: true, text: 'Draft NIS2, DORA and CERT-In incident reports and follow their deadlines. Your team reviews and submits them.', path: 'M5 3h9l5 5v13H5zM14 3v5h5M9 12h6M9 16h4'},
-    {id: 24, title: 'Keep planned work clear', text: 'Approve planned changes, schedule maintenance and record downtime.', path: 'M3 5h18v16H3zM8 3v4M16 3v4M3 10h18M9 15l2 2 4-4'},
+    {id: 22, title: 'Clear alert history', text: 'See where an alert went or why it was held back.', path: 'M3 17l2-4v-3a7 7 0 0114 0v3l2 4H3M10 20q2 3 4 0'},
+    {id: 'dependencyMap', title: 'See what is affected', text: 'Keep services and their dependencies on one map.', path: 'M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4'},
+    {id: 24, title: 'Plan changes together', text: 'Put changes, approvals and freezes on one calendar.', path: 'M3 5h18v16H3zM8 3v4M16 3v4M3 10h18M9 15l2 2 4-4'},
   ],
 };
 const groups: Record<Product, Record<string, Line[]>> = {
@@ -51,29 +51,43 @@ const groups: Record<Product, Record<string, Line[]>> = {
       {id: 25, text: 'Test a sequence of API calls, such as signing in and retrieving an order.'},
       {id: 26, text: 'Track certificates, domains and DNS. Detect when a scheduled job misses a check-in.'},
       {id: 27, text: 'Track CPU, memory and disk use on connected servers.'},
+      {id: 'providerStatus', text: 'Follow your cloud and payment providers’ status'},
+      {id: 'draftCheck', text: 'Draft a check from plain language', selected: true},
+      {id: 'internalChecks', text: 'Run checks inside your network', selected: true},
+      {id: 'browserJourneys', text: 'Browser journeys', enterprise: true},
     ],
     Alert: [
       {id: 28, text: 'Send alerts by email, Slack, Microsoft Teams or webhook.'},
       {id: 29, text: 'Set on-call schedules, cover and escalation.', selected: true},
       {id: 30, text: 'Group related alerts and silence planned work.'},
+      {id: 'alertIntake', text: 'Receive alerts from your existing monitoring tools'},
+      {id: 'routeTest', text: 'Test which route an alert would take'},
     ],
     Respond: [
       {text: 'Record who acknowledged an incident and follow its timeline.'},
       {id: 31, text: 'Write post-incident reviews with follow-up actions.'},
       {id: 32, text: 'Publish a status page for your customers.'},
+      {id: 'incidentRoles', text: 'Assign incident roles'},
+      {id: 'aiInvestigation', text: 'Investigate with AI', selected: true},
+      {id: 'privateStatus', text: 'Private status pages and custom domains', selected: true},
     ],
     Improve: [
       {id: 33, text: 'Set service level objectives and schedule reports.'},
-      {id: 34, text: 'Import monitors from supported export files.'},
+      {id: 23, text: 'NIS2, DORA and CERT-In report drafts', enterprise: true},
+      {id: 'downtimeRecord', text: 'Downtime record'},
+      {id: 'wallboards', text: 'Wallboards'},
+      {id: 'clientWorkspaces', text: 'Client workspaces for service providers', selected: true},
+      {id: 'apiAndCli', text: 'Public API and command line tool'},
     ],
   },
 };
 
-const visible = ({id}: Line) => !id || review || productApprovals[id];
+const visible = ({id}: Pick<Line, 'id'>) => !id || review || productApprovals[id];
 
-function Labels({id, selected}: Pick<Line, 'id' | 'selected'>) {
+function Labels({id, selected, enterprise}: Omit<Line, 'text'>) {
   return <>
     {selected && <small className="beta-label">Selected plans</small>}
+    {enterprise && <small className="beta-label">Enterprise</small>}
     {id && !productApprovals[id] && <small className="preview-gap">Awaiting confirmation · {id}</small>}
   </>;
 }
@@ -83,7 +97,7 @@ export function ProductHighlights({product}: {product: Product}) {
   if (!items.length) return null;
   const elevate = product === 'elevate';
   return <section className="product-highlights">
-    <h2>{elevate ? 'Feedback your team can check and question' : 'Trace an alert from the check to the response'}</h2>
+    <h2>{elevate ? 'Feedback your team can check and question' : 'Know why an alert was sent, and why it wasn’t'}</h2>
     {elevate && <p>Bien Elevate shows what a score is based on and gives people a say in the result.</p>}
     <div className="feature-points">{items.map(point =>
       <article key={point.id}>
@@ -92,7 +106,6 @@ export function ProductHighlights({product}: {product: Product}) {
         <p>{point.text}</p>
         <Labels {...point} />
       </article>)}</div>
-    {items.some(item => item.id === 23) && <p><small>Report templates support your process and are not legal advice.</small></p>}
   </section>;
 }
 
@@ -102,11 +115,14 @@ export function ProductFeatures({product}: {product: Product}) {
   return <section className="product-features">
     <h2>What you can do with Bien {product === 'elevate' ? 'Elevate' : 'Vitalis'}</h2>
     <p>Available features depend on your plan, workspace settings and role.</p>
-    <div className="feature-groups">{items.map(({title,lines}) =>
-      <div key={title}>
-        <h3>{title}</h3>
+    <div className="feature-groups expandable-groups">{items.map(({title,lines}, index) =>
+      <details key={title} open={index === 0}>
+        <summary>{title}</summary>
         <ul>{lines.map(line => <li key={line.text}>{line.text} <Labels {...line} /></li>)}</ul>
-      </div>)}</div>
+        {lines.some(line => line.id === 23) && <p><small>Report templates support your process and are not legal advice.</small></p>}
+      </details>)}</div>
+    {product === 'vitalis' && visible({id: 'integrations'}) &&
+      <p>Works with Slack, Microsoft Teams, Google Chat, Discord, PagerDuty, ServiceNow, Jira Service Management, Datadog, Splunk and webhooks.</p>}
   </section>;
 }
 
