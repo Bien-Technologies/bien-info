@@ -12,9 +12,9 @@ export function RecordingNotice() {
 export const screensReady = existsSync('public/elevate/manifest.json');
 const screens = {
   voice: { w:2700, h:1430, mobile:[1190,1625], title:'Practise a realistic conversation', text:'Speak or write with an AI character who responds to what you say.', alt:'A practice conversation in Bien Elevate with Sarah Whitfield, an AI-generated operations director, about late deliveries.' },
-  scenario: { w:2080, h:1000, mobile:null, title:'Start with a clear brief', text:'Each scenario explains the situation, your goals and what you can offer.', alt:'A Bien Elevate scenario brief with three goals for a customer renewal conversation.' },
+  scenario: { w:2080, h:1000, mobile:null, title:'Create your own practice session', text:'Managers and workspace admins can write the brief and set the assessment criteria. For a renewal call, the goal might be to agree a next step before Friday.', alt:'A Bien Elevate scenario brief with three goals for a customer renewal conversation.' },
   feedback: { w:2980, h:1390, mobile:[1230,1110], title:'See what went well and what to try next', text:'Review the score, the criteria and the transcript after each session.', alt:'A Bien Elevate feedback page showing a practice score of 84 out of 100.' },
-  team: { w:2980, h:1210, mobile:[1210,1470], title:"Follow your team's practice", text:'Managers can assign practice and see which sessions need a review.', alt:'The My team page in Bien Elevate with sample figures for reviews and assignments.' }
+  team: { w:2980, h:1210, mobile:[1210,1470], title:"Coach each person on what to practise next", text:'Managers can review their team’s practice sessions, agree a coaching plan and recommend a follow-up conversation. Managers and workspace admins can combine lessons and roleplays into a practice path, assign it and set due dates.', alt:'The My team page in Bien Elevate with sample figures for reviews and assignments.' }
 };
 type Screen = keyof typeof screens;
 export function ScreenShot({name, wide=false}:{name:Screen; wide?:boolean}) {
@@ -40,7 +40,7 @@ export function VoicePractice() {
   return <div className="voice-practice"><ScreenShot name="voice" /><h2>{screens.voice.title}</h2><p>{screens.voice.text}</p><RecordingNotice /></div>;
 }
 export function Walkthrough() {
-  return <section className="walkthrough"><h2>See Bien Elevate</h2>
+  return <section className="walkthrough"><h2>From practice to coaching</h2>
     {(['scenario','feedback','team'] as const).map(name => <div className="screen-step" key={name}>
       <div><h3>{screens[name].title}</h3><p>{screens[name].text}</p>{name==='feedback' && <p>{scoring}</p>}</div>
       {name === 'scenario' && <ol className="brief-goals">

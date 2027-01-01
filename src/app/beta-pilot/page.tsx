@@ -34,7 +34,7 @@ export default function BetaPilot() {
           <div className="pilot-products">
             <div className="copy">
               <h3>Bien Elevate <small className="beta-label">Beta</small></h3>
-              <p>Sales, support and people teams can practise a pricing discussion, a repeat complaint or a feedback conversation with AI. Review the feedback and try another approach.</p>
+              <p>Bring a conversation your team finds difficult. Create a practice session around it, rehearse with AI and use the feedback to plan your next coaching session.</p>
               <p>{scoring}</p>
               <a href="/solutions/">Explore Elevate use cases →</a>
             </div>

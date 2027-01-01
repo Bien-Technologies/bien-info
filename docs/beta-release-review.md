@@ -81,7 +81,7 @@ Before activation identify the provider, processing locations, data fields, rete
 
 ## Beta pricing and sign-off · 1 January 2027
 
-The owner explicitly approved the subscription model and publication of all seven plans (46–52). The development release build shows their monthly prices and allowances on /pricing/ and the matching product page. The public website offers Elevate free entry and paid plans, and a Vitalis free trial followed by paid plans. Do not offer Pulse. Keep tax claims and trial length unpublished. The 52 remaining items (1–45 and 53–59) are disabled.
+The owner explicitly approved the subscription model and publication of all seven plans (46–52). The development release build shows their monthly prices and allowances on /pricing/ and the matching product page. The public website offers Elevate free entry and paid plans, and a Vitalis free trial followed by paid plans. Do not offer Pulse. Keep tax claims and trial length unpublished. Custom scenarios (11) and practice paths (14) are enabled. The remaining 50 items are disabled.
 
 | ID | Offer | India per month | Global per month | Allowance |
 | --- | --- | --- | --- | --- |
@@ -116,3 +116,11 @@ The release and review builds verified 38 canonical pages and 24 scenario links.
 ### Approved pricing verification
 
 The release build passed with review mode off. The exported HTML contained seven plans on /pricing/, four on /solutions/ and three on /vitalis/, with no pending labels. Chromium checks at 360 and 1440 px verified monthly INR and USD rates, the five-seat minimum and the 15-seat estimate (₹10,485 or US$225). The Coach enquiry retained its plan. No form was submitted and no billing settings changed.
+
+### Customer-created practice and manager coaching
+
+The owner confirmed custom practice, manager review, coaching, recommendations and paths. Enable 11 (scenario goals and assessment criteria) and 14 (practice paths and due dates). Pricing 46–52 stays enabled. The other 50 switches stay off. The homepage, Elevate page, industry and workshop invitations, pilot, pricing and standalone welcome copy now lead with the customer's use case. The screenshot captions identify illustrative data to avoid implying customer outcomes.
+
+Learning managers and workspace administrators can design scenarios and build paths. Managers can review sessions in scope, use coaching plans and suggest or assign follow-up practice. Custom authoring is subject to plan limits. Do not promise every learner can publish scenarios or access recordings. Evidence in bien-roleplay-coach includes RoleplayRoles, ScenarioDraftSupport, ScenarioDimensionController, PracticePathController, EvaluationReviewController, ManagerRecommendationController and TeamAssignmentController.
+
+Verification covered the corporate release build, 38 canonical pages, 24 scenario links and 20 Chromium page and width combinations. The standalone build and 19 landing tests passed in the shared checkout. The 12 language files preserve newer device text on development.

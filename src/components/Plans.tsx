@@ -53,7 +53,7 @@ export function Plans({id, overview=false}: {id:Product; overview?:boolean}) {
     <div className="plan-top">
       <div>
         <h2 id={heading+'-heading'}>{product} <small className="beta-label">Beta</small></h2>
-        {overview && <p>{elevate ? 'For sales, support and people teams preparing for difficult conversations.' : 'For IT and operations teams responsible for websites, APIs and incident response.'}</p>}
+        {overview && <p>{elevate ? 'Create AI roleplays around your team’s goals and coach people using feedback from their practice sessions.' : 'For IT and operations teams responsible for websites, APIs and incident response.'}</p>}
         <p>{elevate ? 'Start free. Choose a paid plan to practise more often or coach your team.' : 'Start a free trial, then choose a paid plan by monitor count and check frequency.'}</p>
       </div>
       {plans.some(p => Array.isArray(p.rate)) && <fieldset className="currencies">

@@ -33,13 +33,13 @@ const groups: Record<Product, Record<string, Line[]>> = {
       {id: 10, text: 'Check in later on how the real conversation went.'},
     ],
     Create: [
-      {id: 11, text: 'Build scenarios with your own criteria.'},
+      {id: 11, text: 'Define the situation, the learner’s goals and how you will assess their response.'},
       {id: 12, text: 'Draft a scenario from your documents or call transcripts.'},
       {id: 13, text: 'Ask a colleague to approve a scenario before it is published.'},
     ],
     Manage: [
       {text: 'Assign practice and see which sessions need a review.'},
-      {id: 14, text: 'Create practice paths with due dates.'},
+      {id: 14, text: 'Build practice paths with lessons, roleplays and due dates.'},
       {id: 15, text: 'See team strengths and skills to work on.'},
       {id: 16, text: 'Export reports to CSV, Excel or PDF.'},
       {id: 17, text: 'Connect single sign-on and user provisioning.'},

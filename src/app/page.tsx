@@ -80,7 +80,7 @@ export default function Home() {
             <dd>
               <h3>Where do teams need more practice?</h3>
               <p>
-                Bien Elevate helps you use practice feedback to identify which skills to coach next.</p>
+                With Bien Elevate, managers can review team practice sessions and recommend what each person should practise next.</p>
             </dd>
           </div>
           <div>

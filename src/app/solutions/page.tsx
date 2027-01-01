@@ -6,9 +6,9 @@ import { scripts, betaLanguages, elevateLanguages, pendingLanguages } from '@/da
 import { FUNCTIONS, INDUSTRIES } from '@/data/solutions';
 import { Intro, Closing } from '@/components/Editorial';
 export const metadata = {
-  title: 'AI roleplay for sales and customer service training',
+  title: 'Custom AI roleplay for team training and coaching',
   description:
-    'Explore Bien Elevate AI roleplay scenarios for sales objection handling, customer service training and manager feedback across five industries.',
+    'Create AI roleplay sessions for the conversations your team faces. Review practice, coach each person and build a path to their next goal with Bien Elevate.',
   openGraph: { type: 'website', siteName: 'Bien Technologies', url: '/solutions/', images: [screensReady ? '/elevate/share.png' : '/og/bien-og-1200x630.png'] },
   alternates: { canonical: '/solutions/' },
 };
@@ -20,17 +20,17 @@ export default function Solutions() {
         beta
         label="Bien Elevate"
         visual={<VoicePractice />}
-        title="AI roleplay for workplace conversations."
+        title="Practise the conversations your team faces."
         action={
           <div className="product-next">
-            <a className="btn" href="/contact/?type=pilot&product=elevate">Apply for the pilot</a>
-            <div><a href="https://bienelevate.com/#/signup">Start free ↗</a>
+            <a className="btn" href="https://bienelevate.com/#/signup">Start free ↗</a>
+            <div><a href="/contact/?type=pilot&product=elevate">Apply for the pilot</a>
               <a href="/contact/?product=elevate&type=demo">Book a demo</a></div>
           </div>
         }
       >
-        Employees can rehearse a pricing discussion, respond to a complaint or prepare for a performance
-        review with Bien Elevate.
+        Create your own AI roleplay sessions around a difficult renewal, a complaint or a performance review.
+        Set the goals, rehearse the conversation and coach each person on what to try next.
       </Intro>
       <ProductHighlights product="elevate" />
       <Walkthrough />
@@ -40,10 +40,10 @@ export default function Solutions() {
         <section className="spot">
           <div>
             <span className="kicker">Enterprise teams</span>
-            <h2>Prepare for pricing conversations</h2>
+            <h2>Coach your team through a price objection</h2>
             <p>
-              A buyer may be concerned about the upfront cost, the full contract value or both. Ask the sales
-              team to clarify the constraint before proposing a change.
+              Set a goal for the call. Can the rep find out whether the buyer is worried about the upfront cost
+              or the total contract value? Review how they responded, then recommend another attempt with a tighter budget.
             </p>
             <a href={'/solutions/' + team.slug + '/'}>Explore enterprise team roleplays →</a>
           </div>
@@ -71,7 +71,7 @@ export default function Solutions() {
         </div>
       </section>
       <section className="industry-library">
-        <h2>Choose an industry</h2>
+        <h2>How teams use Elevate in their industry</h2>
         <div className="industry-grid">
           {INDUSTRIES.map((s) => (
             <a className="industry-story" href={'/solutions/' + s.slug + '/'} key={s.slug}>
@@ -92,9 +92,9 @@ export default function Solutions() {
       </section>
       <Plans id="elevate" />
       <Closing
-        title="Explore roleplay and feedback in Bien Elevate."
-        label="Visit Bien Elevate"
-        href="https://bienelevate.com/"
+        title="Which conversation should your team practise next?"
+        label="Book a demo"
+        href="/contact/?product=elevate&type=demo"
       />
     </>
   );

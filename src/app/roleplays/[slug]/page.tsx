@@ -103,7 +103,7 @@ export default async function Workshop({params}: Props) {
           </a>)}
         <a href="/solutions/">All industries →</a>
       </section>
-      <Closing title="See how teams practise with Bien Elevate." href={'/contact/?product=elevate&type=demo&industry=' + parent.slug} />
+      <Closing title="See how to create a practice session for your team." href={'/contact/?product=elevate&type=demo&industry=' + parent.slug} />
     </>
   );
 }

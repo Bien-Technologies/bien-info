@@ -10,10 +10,10 @@ export const productApprovals = {
   8: false, // Retry a moment
   9: false, // Coaching questions
   10: false, // Real conversation follow-up
-  11: false, // Scenario criteria
+  11: true, // Scenario criteria
   12: false, // Document and transcript drafts
   13: false, // Scenario approval
-  14: false, // Practice paths
+  14: true, // Practice paths
   15: false, // Team skills
   16: false, // Report export
   17: false, // Sign-on and provisioning

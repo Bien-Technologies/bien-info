@@ -57,8 +57,7 @@ export function Products() {
             <small className="beta-label">Beta</small>
           </div>
           <p>
-            Practise sales, support and management conversations with AI and review feedback after the
-            session.
+            Create AI roleplays for the conversations your team faces and use feedback to guide coaching.
           </p>
           <span>Explore Bien Elevate</span>
         </a>

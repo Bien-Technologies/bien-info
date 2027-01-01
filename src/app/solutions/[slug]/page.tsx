@@ -104,7 +104,7 @@ export default async function Solution({ params }: Props) {
           </a>
         ))}
       </section>
-      <Closing title="Review a sample session with our team." href={demo} />
+      <Closing title="Bring a conversation from your industry to the demo." href={demo} />
     </>
   );
 }
