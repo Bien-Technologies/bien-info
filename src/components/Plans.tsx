@@ -14,21 +14,21 @@ type Plan = {
 // Monthly beta offers for the public site. Each product manages its own checkout.
 const catalogue: Record<Product, Plan[]> = {
   elevate: [
-    /* 46 */ {enabled:false, name:'Explore', audience:'Try AI roleplay', rate:'Free',
+    /* 46 */ {enabled:true, name:'Explore', audience:'Try AI roleplay', rate:'Free',
       features:['5 sessions that never expire', '1 extra session each month on your signup date. Unused extras expire each month.', 'Up to 5 minutes per session. Voice and text share the same allowance.']},
-    /* 47 */ {enabled:false, name:'Practice', audience:'Practise on your own', rate:[399,9],
+    /* 47 */ {enabled:true, name:'Practice', audience:'Practise on your own', rate:[399,9],
       features:['8 sessions each month', '10 minutes per session', 'For one person']},
-    /* 48 */ {enabled:false, name:'Coach', audience:'Coach a team', rate:[699,15], seats:5,
+    /* 48 */ {enabled:true, name:'Coach', audience:'Coach a team', rate:[699,15], seats:5,
       features:['Each seat adds 20 sessions and 150 voice minutes per month', 'Your team shares both allowances']},
-    /* 49 */ {enabled:false, name:'Enterprise', audience:'Set organisation-wide terms', rate:'Custom',
+    /* 49 */ {enabled:true, name:'Enterprise', audience:'Set organisation-wide terms', rate:'Custom',
       features:['Discuss single sign-on', 'Agree on workspace access', 'Set usage limits with our team']},
   ],
   vitalis: [
-    /* 50 */ {enabled:false, name:'Watch', audience:'Monitor essential services', rate:[299,5],
+    /* 50 */ {enabled:true, name:'Watch', audience:'Monitor essential services', rate:[299,5],
       features:['10 monitors', 'Checks every 2 minutes']},
-    /* 51 */ {enabled:false, name:'Respond', audience:'Check more services more often', rate:[999,19],
+    /* 51 */ {enabled:true, name:'Respond', audience:'Check more services more often', rate:[999,19],
       features:['50 monitors', 'Checks every minute']},
-    /* 52 */ {enabled:false, name:'Enterprise', audience:'Set your monitoring requirements', rate:'Custom',
+    /* 52 */ {enabled:true, name:'Enterprise', audience:'Set your monitoring requirements', rate:'Custom',
       features:['Agree on the number of monitors', 'Choose check intervals with our team']},
   ],
 };

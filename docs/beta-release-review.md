@@ -21,12 +21,12 @@ Use development for commits and pushes. Publishing the corporate site from main 
 2. Elevate offers **Start free** and paid plans. Start free opens https://bienelevate.com/#/signup. Vitalis offers **Start a free trial** followed by a paid plan. Start a free trial opens https://www.bienvitalis.com/sign-up. Vitalis has no public free tier.
 3. A pricing enquiry opens /contact/?type=information&product=elevate or the equivalent vitalis link. Preserve only a recognised, released plan for that product. A demo uses type=demo and lasts 20 minutes. A pilot uses type=pilot. None of these forms starts a subscription or takes payment.
 4. The hosting setting supplies the Web3Forms key. A successful HTTP response and service acknowledgement are both required before clearing the form. On failure retain the answers, allow a retry and offer the sales email. Service acceptance alone does not prove inbox delivery.
-5. The product handles checkout, subscription changes and entitlement checks. Before releasing prices, match each offer to its actual billing code, published price book, currency, billing period, seat rules, included usage, tax treatment, effective date and verified checkout. An operator publishes the price book following review. A website change alone cannot change a subscription.
+5. The product handles checkout, subscription changes and entitlement checks. Before charging customers, match each offer to its actual billing code, published price book, currency, billing period, seat rules, included usage, tax treatment, effective date and verified checkout. An operator publishes the price book following review. A website change alone cannot change a subscription.
 6. Switch on each approved offer in Plans.tsx after sign-off. Check both currencies, the seat estimate, all actions and the plan passed to the contact form. Review mode displays pending offers. Keep the production export free of pending offers.
 
 ## Subscription model
 
-See the numbered commercial decisions below. The underlying product records document different implementation names. Verify the actual checkout before enabling a plan.
+See the numbered commercial decisions below. The underlying product records document different implementation names. Verify checkout separately before taking payments.
 
 **Elevate product decision record.** See course-forge-workspace/.cursor/plans/elevate_subscription_model_20261228.plan.md, especially the applied changes and subsequent corrections. The record describes the following model. Verify the active deployment and price book before quoting it.
 
@@ -59,10 +59,10 @@ Keep the company homepage free of product screenshots. Use the original six Elev
 
 - Keep NEXT_PUBLIC_WEB3FORMS_KEY aligned across the hosting project, the GitHub Pages repository variable and local builds in .env.local. Contact and beta pilot enquiries use the same live Web3Forms form. Its key determines the recipient. After any key change, rebuild and verify that both enquiry types reach sales@bientechnologies.com with the correct reply address. Without the key, the button opens an addressed draft and the visitor must send it.
 - Configure Sanity with the existing project and dataset. The public article snapshot is for offline review only. Existing articles have editorial supplements keyed by slug. Revisit the supplements if their subject changes. Do not add individual author or reviewer names without approval.
-- Use `npm run build:review` for a local preview only. Never publish its output. Run `npm run build` for a clean release export. The release check rejects visible review gaps. Pricing is shared by /pricing/, /solutions/ and /vitalis/. Confirm each plan and its tax treatment in src/components/Plans.tsx. The pilot charge is a separate decision.
+- Use `npm run build:review` for a local preview only. Never publish its output. Run `npm run build` for a clean release export. The release check rejects visible review gaps. Pricing is shared by /pricing/, /solutions/ and /vitalis/. The seven plans are approved. Tax treatment remains outside the published copy. The pilot charge is a separate decision.
 - Enable approved agents individually in src/components/Agents.tsx. Keep the seven additional languages off in src/data/pilot.ts until release approval.
 - Keep the original screenshots outside public/. Use the voice and feedback phone crops below 640px. The desktop scenario and team images have enlarged views. Keep the sample data caption under every picture.
-- Voice recording and Vitalis incident drafting have separate switches in ElevateScreens.tsx and vitalis/page.tsx. Set a pilot term in beta-pilot/page.tsx only once an approved answer is available. Prices and limits stay hidden in both exports until approved.
+- Voice recording and Vitalis incident drafting use switches 38 and 35 in src/data/productApprovals.ts. Set a pilot term in beta-pilot/page.tsx only once an approved answer is available. Approved plan prices and limits appear in both exports.
 - The release build checks sitemap and robots files, canonical paths, internal links, fragments, metadata and discovery. After deployment confirm /platform/ redirects to /responsible-ai/, and confirm the canonical www host and the updated XML in Search Console.
 
 ## Search ownership proposal awaiting approval
@@ -81,7 +81,7 @@ Before activation identify the provider, processing locations, data fields, rete
 
 ## Beta pricing and sign-off · 1 January 2027
 
-The owner's subscription answers set the commercial model below. The later website brief places the plan details behind review switches. Publication and checkout are separate decisions. The public website offers Elevate free entry and paid plans, and a Vitalis free trial followed by paid plans. Do not offer Pulse. Keep price figures, limits, tax claims and trial length out of release content pending sign-off.
+The owner explicitly approved the subscription model and publication of all seven plans (46–52). The development release build shows their monthly prices and allowances on /pricing/ and the matching product page. The public website offers Elevate free entry and paid plans, and a Vitalis free trial followed by paid plans. Do not offer Pulse. Keep tax claims and trial length unpublished. The 52 remaining items (1–45 and 53–59) are disabled.
 
 | ID | Offer | India per month | Global per month | Allowance |
 | --- | --- | --- | --- | --- |
@@ -95,7 +95,7 @@ The owner's subscription answers set the commercial model below. The later websi
 
 Beta subscriptions are monthly. The annual option and advanced team tier were withdrawn. Vitalis Respond supersedes the 100-monitor draft. Record the Vitalis wallet as a product decision, without claiming availability on the site. Email and supported integrations are intended to be included. SMS, WhatsApp and calls share one prepaid currency balance across channels, with deductions by channel and destination. Show history and remaining alert estimates in the product. Purchased credit does not expire. Use manual top-ups and low-balance reminders during beta. Automatic top-up is a later option. Publish no channel rates.
 
-The pricing page compares both products side by side on desktop. Each overview and product page uses the same catalogue. Switches 46–52 control plan details independently, defaulting off. Review shows pending terms, INR and USD and a Coach estimate. Contact links carry the product, request type and eligible plan. Signup, trial, enquiry and pilot application are distinct from payment. Before enabling a paid offer, reconcile the billing code, tax treatment, customer-facing terms, checkout and actual entitlements. No billing code or live charge changed.
+The pricing page compares both products side by side on desktop. Each overview and product page uses the same catalogue. Switches 46–52 are enabled in src/components/Plans.tsx. Both release and review show INR and USD rates and a Coach estimate with a five-seat minimum. Contact links carry the product, request type and eligible plan. Signup, trial, enquiry and pilot application are distinct from payment. Before activating checkout, reconcile the billing code, tax treatment, customer-facing terms, checkout and actual entitlements. No billing code or live charge changed.
 
 Release checks cover switches 1–45 for product details, responsible AI, agents and languages. Pilot entries 53–59 require an approved answer as well as a switch. Without answers, show the two product plan links. English, French, German, Spanish and Arabic are public. The seven additional languages are Elevate beta options under review.
 
@@ -112,3 +112,7 @@ Both app builds passed again after the header changes. Elevate passed 19 focused
 ### Corporate site checks
 
 The release and review builds verified 38 canonical pages and 24 scenario links. The release browser pass covered 456 page, width and theme combinations. A separate forced-colour check found missing button borders, then passed on all 38 pages with corrected CSS. The review calculator passed INR and USD pricing, four-seat rejection, fifteen-seat totals and Coach enquiry routing on desktop and mobile. A final CSS pass aligned review labels and filled the last tablet row on Vitalis. Contact testing used simulated responses. Accessibility automation does not certify WCAG conformance. No live transactions, form submissions or deployments were made.
+
+### Approved pricing verification
+
+The release build passed with review mode off. The exported HTML contained seven plans on /pricing/, four on /solutions/ and three on /vitalis/, with no pending labels. Chromium checks at 360 and 1440 px verified monthly INR and USD rates, the five-seat minimum and the 15-seat estimate (₹10,485 or US$225). The Coach enquiry retained its plan. No form was submitted and no billing settings changed.
