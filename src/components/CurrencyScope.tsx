@@ -1,6 +1,7 @@
 'use client';
 
 import { SegmentedChoice } from './SegmentedChoice';
+import { siteCopy } from '@/data/siteCopy';
 import { createContext, useContext, useCallback, useEffect, useState, type ReactNode } from 'react';
 
 const CountryContext = createContext('Outside India');
@@ -50,10 +51,10 @@ export function PlanLink({href, product, plan, trial, children}: {
 export function CurrencyScope({children}: {children: ReactNode}) {
   const {country,select} = useBillingCountry();
   return <div className="currency-scope">
-    <SegmentedChoice name="billingCountry" label="Billing country" options={countries}
+    <SegmentedChoice name="billingCountry" label={siteCopy.billing.label} options={countries}
       value={country} onSelect={select}/>
-    <noscript>Billed in India? <a className="link" href="/contact/?type=information&amp;topic=plan">Contact us for INR prices.</a></noscript>
-    <p className="plan-note">We confirm your billing country before you pay. Taxes are added where they apply.</p>
+    <noscript>{siteCopy.billing.noScript} <a className="link" href="/contact/?type=information&amp;topic=plan">{siteCopy.billing.contact}</a></noscript>
+    <p className="plan-note">{siteCopy.billing.note}</p>
     <CountryContext.Provider value={country}>{children}</CountryContext.Provider>
   </div>;
 }

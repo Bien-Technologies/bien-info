@@ -1,4 +1,5 @@
 import { elevateUrl } from '@/data/site';
+import { siteCopy } from '@/data/siteCopy';
 import type { ReactNode } from 'react';
 import { Hexagons } from './Brand';
 
@@ -22,7 +23,7 @@ export function Intro({
       <section>
         <div>
           <span className="kicker">
-            {label} {beta && <small className="beta-label">Beta</small>}
+            {label} {beta && <small className="beta-label">{siteCopy.shell.beta}</small>}
           </span>
           <h1>{title}</h1>
           <div className="lede">{children}</div>
@@ -48,7 +49,7 @@ export function Closing({
     <div className="close">
       <section>
         <h2>{title}</h2>
-        {signup && <a className="btn" href={typeof signup === 'string' ? signup : elevateUrl('try', 'closing')}>Start free</a>}
+        {signup && <a className="btn" href={typeof signup === 'string' ? signup : elevateUrl('try', 'closing')}>{siteCopy.shell.start}</a>}
         <a className="btn" href={href}>
           {label}
         </a>

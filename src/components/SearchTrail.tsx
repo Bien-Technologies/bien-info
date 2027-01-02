@@ -1,4 +1,5 @@
 import { SITE } from '@/data/site';
+import { siteCopy } from '@/data/siteCopy';
 
 export function SearchTrail({ parent, title, path }: {
   parent?: [string, string];
@@ -8,7 +9,7 @@ export function SearchTrail({ parent, title, path }: {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [['Home', '/'], ...(parent ? [parent] : []), [title, path]].map(([name, route], index) => ({
+    itemListElement: [[siteCopy.discovery.home, '/'], ...(parent ? [parent] : []), [title, path]].map(([name, route], index) => ({
       '@type': 'ListItem', position: index + 1, name, item: SITE.domain + route,
     })),
   };
@@ -19,10 +20,10 @@ export function SearchTrail({ parent, title, path }: {
 
 export function CaseBreadcrumb({title, path}: {title:string; path:string}) {
   return <>
-    <SearchTrail parent={['Use cases', '/use-cases/']} title={title} path={path} />
-    <nav className="case-trail" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">/</span>
-      <a href="/use-cases/">Use cases</a><span aria-hidden="true">/</span>
+    <SearchTrail parent={[siteCopy.discovery.useCases, '/use-cases/']} title={title} path={path} />
+    <nav className="case-trail" aria-label={siteCopy.discovery.breadcrumb}>
+      <a href="/">{siteCopy.discovery.home}</a><span aria-hidden="true">/</span>
+      <a href="/use-cases/">{siteCopy.discovery.useCases}</a><span aria-hidden="true">/</span>
       <span aria-current="page">{title}</span>
     </nav>
   </>;

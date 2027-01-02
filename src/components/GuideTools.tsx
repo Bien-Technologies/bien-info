@@ -1,12 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import { siteCopy } from '@/data/siteCopy';
 
-const criteria = [
-  'Asked which part of the price was a concern',
-  'Confirmed the buyer’s constraint before proposing terms',
-  'Agreed a next step that addressed that constraint',
-];
+const criteria = siteCopy.scorecard.criteria;
 
 export function RoleplayScorecard() {
   const [marks, setMarks] = useState<boolean[]>(Array(6).fill(false));
@@ -14,14 +11,13 @@ export function RoleplayScorecard() {
   return (
     <section className="editorial" id="scorecard">
       <div>
-        <h2>Sales roleplay scorecard</h2>
-        <p>Tick the points you heard. Have a second reviewer score the same two attempts independently,
-          then discuss the exact words behind any disagreement.</p>
+        <h2>{siteCopy.scorecard.title}</h2>
+        <p>{siteCopy.scorecard.description}</p>
       </div>
       <div className="worksheet">
         {[0, 1].map(attempt => (
           <fieldset key={attempt}>
-            <legend>{attempt ? 'Attempt two · annual cost' : 'Attempt one · payment timing'}</legend>
+            <legend>{attempt ? siteCopy.scorecard.second : siteCopy.scorecard.first}</legend>
             {criteria.map((criterion, i) => {
               const key = 3 * attempt + i;
               return (
@@ -34,15 +30,15 @@ export function RoleplayScorecard() {
             })}
           </fieldset>
         ))}
-        <output>Attempt one {count(0)}/3 · Attempt two {count(1)}/3</output>
-        <button type="button" onClick={() => setMarks(Array(6).fill(false))}>Clear scorecard</button>
-        <p>This worksheet stays in this tab and clears on reload.</p>
+        <output>{siteCopy.scorecard.count(count(0), count(1))}</output>
+        <button type="button" onClick={() => setMarks(Array(6).fill(false))}>{siteCopy.scorecard.clear}</button>
+        <p>{siteCopy.scorecard.note}</p>
       </div>
     </section>
   );
 }
 
-const fields = ['Check interval', 'Confirmation time', 'Notification delivery time'];
+const fields = siteCopy.calculator.fields;
 function duration(seconds: number) {
   return [Math.floor(seconds / 60) ? Math.floor(seconds / 60) + ' min' : '',
     seconds % 60 || !seconds ? seconds % 60 + ' sec' : ''].filter(Boolean).join(' ');
@@ -57,13 +53,12 @@ export function DelayCalculator() {
   return (
     <section className="editorial" id="calculator">
       <div>
-        <h2>Uptime alert delay calculator</h2>
-        <p>Enter your own timings in seconds. The example assumes regular checks, a continuing failure
-          and fixed confirmation and delivery times. It excludes missed checks and the time to acknowledge an alert.</p>
+        <h2>{siteCopy.calculator.title}</h2>
+        <p>{siteCopy.calculator.description}</p>
       </div>
       <div className="worksheet">
         {fields.map((field, i) => (
-          <label key={field}>{field} (seconds)
+          <label key={field}>{field} {siteCopy.calculator.seconds}
             <input type="number" inputMode="numeric" min={i ? 0 : 1} max={86400} required
               value={values[i]} onChange={event => {
                 const next = [...values];
@@ -73,10 +68,9 @@ export function DelayCalculator() {
           </label>
         ))}
         <output>{valid
-          ? 'Estimated time to alert: ' + duration(minimum) + ' to ' + duration(interval + minimum)
-          : 'Use whole seconds up to 86,400. The interval must be positive and other times at least zero.'}</output>
-        <p>Add confirmation and delivery time to the wait for the next check, which can take up to one interval.
-          These are planning estimates, not a service guarantee.</p>
+          ? siteCopy.calculator.estimate(duration(minimum), duration(interval + minimum))
+          : siteCopy.calculator.invalid}</output>
+        <p>{siteCopy.calculator.note}</p>
       </div>
     </section>
   );

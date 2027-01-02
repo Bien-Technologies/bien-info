@@ -1,10 +1,11 @@
 import { freeForever } from '@/data/trials';
+import { siteCopy } from '@/data/siteCopy';
 export function ApprovalIllustration() {
   return (
     <figure
       className="approval-art"
       role="img"
-      aria-label="An AI agent suggests a next step. A person reviews and approves it."
+      aria-label={siteCopy.brand.illustration}
     >
       <svg aria-hidden="true" focusable="false" viewBox="0 0 670 548.623">
         <path d="M146 118H532L683 380" fill="none" stroke="#699bd5" strokeWidth="2" />
@@ -14,23 +15,23 @@ export function ApprovalIllustration() {
       </svg>
       <div aria-hidden="true" className="approval-trail">
         <div className="approval-steps">
-          <span>Suggested</span>
-          <span>Reviewed</span>
-          <span className="before pending">Approved</span>
-          <span className="after confirmed">Approved</span>
+          <span>{siteCopy.brand.suggested}</span>
+          <span>{siteCopy.brand.reviewed}</span>
+          <span className="before pending">{siteCopy.brand.approved}</span>
+          <span className="after confirmed">{siteCopy.brand.approved}</span>
         </div>
       </div>
       <div aria-hidden="true" className="approval-sheet">
-        <span className="approval-label">Agent suggestion</span>
+        <span className="approval-label">{siteCopy.brand.suggestion}</span>
         <div className="before approval-state">
-          <strong>Next step ready for review</strong>
-          <span>The agent has prepared a suggestion for you to check.</span>
-          <div className="approval-controls"><span className="press">Approve</span><span>Edit</span></div>
+          <strong>{siteCopy.brand.ready}</strong>
+          <span>{siteCopy.brand.prepared}</span>
+          <div className="approval-controls"><span className="press">{siteCopy.brand.approve}</span><span>{siteCopy.brand.edit}</span></div>
         </div>
         <div className="after approval-state">
-          <strong>Next step approved</strong>
-          <span>You checked the agent’s suggestion and approved it.</span>
-          <div className="approval-person"><span>AK</span>Approved by you</div>
+          <strong>{siteCopy.brand.done}</strong>
+          <span>{siteCopy.brand.checked}</span>
+          <div className="approval-person"><span>AK</span>{siteCopy.brand.byYou}</div>
         </div>
       </div>
     </figure>
@@ -50,33 +51,33 @@ export function Hexagons() {
 export function Products() {
   return (
     <section id="products">
-      <h2>Our products</h2>
+      <h2>{siteCopy.brand.products}</h2>
       <div className="audiences">
         <a className="panel" href="/solutions/">
           <div className="product-lockup">
-            <span className="brand-pair" role="img" aria-label="Bien Elevate"><img src="/brand/elevate-mark.webp" alt="" width={700} height={318} loading="lazy" /><img src="/brand/elevate-dark.webp" alt="" width={720} height={328} loading="lazy" /></span>
-            <small className="beta-label">Beta</small>
+            <span className="brand-pair" role="img" aria-label={siteCopy.brand.elevate}><img src="/brand/elevate-mark.webp" alt="" width={700} height={318} loading="lazy" /><img src="/brand/elevate-dark.webp" alt="" width={720} height={328} loading="lazy" /></span>
+            <small className="beta-label">{siteCopy.shell.beta}</small>
           </div>
           <ul>
-            <li>Practise by voice or text, at your desk or on your phone</li>
-            <li>Build practice from your own documents</li>
-            <li>Coach each person on what to practise next</li>
+            <li>{siteCopy.brand.elevateVoice}</li>
+            <li>{siteCopy.brand.elevateBuild}</li>
+            <li>{siteCopy.brand.elevateCoach}</li>
           </ul>
           <p>{freeForever}</p>
-          <span>Explore Bien Elevate</span>
+          <span>{siteCopy.brand.exploreElevate}</span>
         </a>
         <a className="panel" href="/vitalis/">
           <div className="product-lockup">
-            <span className="brand-pair" role="img" aria-label="Bien Vitalis"><img src="/brand/vitalis-mark.webp" alt="" width={620} height={244} loading="lazy" /><img src="/brand/vitalis-dark.webp" alt="" width={600} height={236} loading="lazy" /></span>
-            <small className="beta-label">Beta</small>
+            <span className="brand-pair" role="img" aria-label={siteCopy.brand.vitalis}><img src="/brand/vitalis-mark.webp" alt="" width={620} height={244} loading="lazy" /><img src="/brand/vitalis-dark.webp" alt="" width={600} height={236} loading="lazy" /></span>
+            <small className="beta-label">{siteCopy.shell.beta}</small>
           </div>
           <ul>
-            <li>Monitor websites, APIs and servers</li>
-            <li>See which services are affected</li>
-            <li>Alert the right people and update customers</li>
+            <li>{siteCopy.brand.monitor}</li>
+            <li>{siteCopy.brand.affected}</li>
+            <li>{siteCopy.brand.alert}</li>
           </ul>
           <p>{freeForever}</p>
-          <span>Explore Bien Vitalis</span>
+          <span>{siteCopy.brand.exploreVitalis}</span>
         </a>
       </div>
     </section>

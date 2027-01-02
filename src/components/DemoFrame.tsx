@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { siteCopy } from '@/data/siteCopy';
 
 /** Step-through frame for an illustrative product walkthrough. Never autoplays with reduced motion. */
 export function DemoFrame({
@@ -49,7 +50,7 @@ export function DemoFrame({
         <div className="console-bar">
           <strong>{title}</strong>
           <span className="small">
-            Step {step + 1} of {steps.length}
+            {siteCopy.demo.step(step + 1, steps.length)}
           </span>
         </div>
         <div className="console-body" aria-live={playing ? 'off' : 'polite'}>
@@ -59,13 +60,13 @@ export function DemoFrame({
       </div>
       <div className="demo-controls">
         <button type="button" onClick={() => go(step - 1)}>
-          Previous step
+          {siteCopy.demo.previous}
         </button>
         <button type="button" onClick={() => go(step + 1)}>
-          Next step
+          {siteCopy.demo.next}
         </button>
         <button type="button" aria-pressed={playing} onClick={() => setPlaying((p) => !p)}>
-          {playing ? 'Pause walkthrough' : 'Play walkthrough'}
+          {playing ? siteCopy.demo.pause : siteCopy.demo.play}
         </button>
       </div>
     </div>
