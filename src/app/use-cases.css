@@ -87,7 +87,7 @@
   .footer-bar .segmented {grid-area:1/2/3/3}
 }
 @media(max-width:780px){
-  .foot .footer-bar {display:flex;flex-direction:column;align-items:start;gap:14px}
+  .foot .footer-bar {display:flex;flex-direction:column;align-items:flex-start;gap:14px}
   .footer-bar a[href^="mailto"] {flex-basis:100%}
 }
 @media(max-width:340px){
